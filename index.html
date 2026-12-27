@@ -21,8 +21,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Google Identity Services (non-blocking, for Google Sign-In, Drive Sync & Calendar API) -->
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <!-- Supabase JS v2 (non-blocking, simple Email/Password account & cloud sync) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -228,17 +228,15 @@
           <span id="header-streak">0 hr</span>
         </button>
 
-        <!-- Google Account & Sync Button (>=44px tap target) -->
-        <button id="btn-open-account" type="button" aria-label="Login dan sinkronisasi akun Google"
+        <!-- Simple Account Button (>=44px tap target) -->
+        <button id="btn-open-account" type="button" aria-label="Masuk atau kelola akun"
           class="relative min-h-[40px] px-3 py-1.5 rounded-full bg-paper-card hover:bg-pine-50 border border-paper-line text-pine-950 text-xs font-bold flex items-center gap-1.5 transition-colors shrink-0">
-          <img id="header-google-avatar" src="" alt="" width="20" height="20" class="w-5 h-5 rounded-full object-cover hidden shrink-0" />
-          <svg id="header-google-icon" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
-            <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/>
-            <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 0 0 0 10.76l3.98-3.09z"/>
-            <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+          <span id="header-account-initial" class="hidden w-5 h-5 rounded-full bg-pine-700 text-white text-[11px] font-bold flex items-center justify-center shrink-0"></span>
+          <svg id="header-account-icon" class="w-4 h-4 text-pine-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/>
           </svg>
-          <span id="header-google-label" class="max-w-[78px] sm:max-w-[110px] truncate">Masuk</span>
+          <span id="header-account-label" class="max-w-[78px] sm:max-w-[110px] truncate">Masuk</span>
           <span id="header-sync-dot" class="hidden w-2 h-2 rounded-full bg-emerald-600 shrink-0" aria-hidden="true"></span>
         </button>
       </div>
@@ -259,7 +257,7 @@
         </div>
         <div class="min-w-0">
           <p class="text-xs sm:text-sm font-bold text-sun-700 leading-tight">Masuk untuk menyimpan progres</p>
-          <p class="text-[11px] sm:text-xs text-slate-700 mt-0.5 leading-snug">Login Google agar centang belajar, catatan, dan jadwal kalender tersimpan di akun Anda.</p>
+          <p class="text-[11px] sm:text-xs text-slate-700 mt-0.5 leading-snug">Buat akun simpel atau masuk agar centang belajar, catatan, dan skor tryout tersimpan di semua HP.</p>
         </div>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
@@ -525,12 +523,12 @@
 
           <div class="p-3.5 rounded-xl bg-pine-50 border border-pine-200 flex items-center justify-between gap-3">
             <div class="min-w-0">
-              <p class="text-sm font-bold text-pine-950">Akun Google & Cloud Sync</p>
-              <p id="pola-google-status" class="text-xs text-slate-700 truncate">Simpan progres & hubungkan kalender HP</p>
+              <p class="text-sm font-bold text-pine-950">Akun & Simpan Cloud</p>
+              <p id="pola-account-status" class="text-xs text-slate-700 truncate">Sinkronkan progres ke semua HP</p>
             </div>
             <button id="btn-open-account-2" type="button"
               class="min-h-[44px] px-4 py-2 rounded-xl bg-pine-700 hover:bg-pine-800 text-white text-xs font-bold transition-colors shrink-0">
-              Atur
+              Masuk
             </button>
           </div>
 
@@ -555,8 +553,8 @@
               Ekspor .ics ke HP
             </button>
           </div>
-          <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-            File <code class="px-1.5 py-0.5 rounded bg-paper-muted dark:bg-night-muted font-semibold">.ics</code> berisi 18 tahapan resmi CASN 2026 untuk langsung dibuka di aplikasi kalender HP Anda.
+          <p class="text-xs text-slate-600 leading-relaxed">
+            File <code class="px-1.5 py-0.5 rounded bg-paper-muted font-semibold">.ics</code> berisi <strong>18 tahapan resmi BKN 2026</strong> + <strong>jadwal belajar harian 30 hari ke depan</strong> lengkap dengan alarm pengingat HP (1 hari sebelumnya & 10 menit sebelum sesi).
           </p>
         </div>
       </div>
@@ -769,130 +767,102 @@
     </div>
   </nav>
 
-  <!-- Google Account & Calendar Sync Modal (mobile bottom-sheet style) -->
+  <!-- Simple Account & Cloud Sync Modal (mobile bottom-sheet style) -->
   <div id="account-modal" role="dialog" aria-modal="true" aria-labelledby="account-modal-title"
     class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/45">
-    <div id="account-modal-panel" class="w-full sm:max-w-lg max-h-[90dvh] overflow-y-auto bg-paper-card rounded-t-3xl sm:rounded-2xl border border-paper-line shadow-xl p-5 sm:p-6 space-y-5">
+    <div id="account-modal-panel" class="w-full sm:max-w-md max-h-[92dvh] overflow-y-auto bg-paper-card rounded-t-3xl sm:rounded-2xl border border-paper-line shadow-xl p-5 sm:p-6 space-y-5">
       <div class="flex items-start justify-between gap-3 border-b border-paper-line pb-3.5">
         <div>
-          <h2 id="account-modal-title" class="text-base sm:text-lg font-bold text-pine-950">Akun Google & Sinkronisasi</h2>
-          <p class="text-xs text-slate-600 mt-0.5">Simpan progres di Google Drive dan kirim pengingat ke Google Calendar HP.</p>
+          <h2 id="account-modal-title" class="text-base sm:text-lg font-bold text-pine-950">Akun Saya</h2>
+          <p class="text-xs text-slate-600 mt-0.5">Simpan progres belajar otomatis agar aman di semua HP Anda.</p>
         </div>
-        <button id="btn-close-account" type="button" aria-label="Tutup menu akun Google"
+        <button id="btn-close-account" type="button" aria-label="Tutup menu akun"
           class="w-11 h-11 -mt-1 -mr-1 rounded-xl text-slate-600 hover:bg-paper-muted flex items-center justify-center shrink-0">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
         </button>
       </div>
 
-      <!-- Signed-out View -->
+      <!-- Signed-out View (Simple Email + Password) -->
       <div id="account-signed-out" class="space-y-4">
-        <div class="p-3.5 rounded-xl bg-pine-50 border border-pine-200 text-xs text-pine-900 leading-relaxed space-y-1">
-          <p class="font-bold">Yang disinkronkan saat login:</p>
-          <p>1. Checklist harian, catatan pribadi, pola belajar, kutipan favorit, dan skor tryout tersimpan privat di Google Drive Anda.</p>
-          <p>2. Jadwal resmi BKN dan sesi belajar harian dapat langsung dikirim ke Google Calendar agar notifikasi muncul di HP.</p>
+        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-paper-muted" role="tablist" aria-label="Pilih mode akun">
+          <button id="auth-tab-login" type="button" role="tab" aria-selected="true"
+            class="min-h-[40px] rounded-lg text-xs font-bold bg-white text-pine-950 shadow-sm transition-colors">
+            Masuk
+          </button>
+          <button id="auth-tab-register" type="button" role="tab" aria-selected="false"
+            class="min-h-[40px] rounded-lg text-xs font-semibold text-slate-600 hover:text-pine-950 transition-colors">
+            Daftar Baru
+          </button>
         </div>
 
-        <!-- OAuth Client ID Setup (collapsible when already filled) -->
-        <details id="google-setup-details" class="rounded-xl border border-paper-line bg-paper p-3.5 space-y-3" open>
-          <summary class="text-xs font-bold text-pine-950 select-none">Pengaturan Google OAuth Client ID</summary>
-          <div class="space-y-2.5 pt-2">
-            <label for="google-client-id-input" class="block text-xs font-semibold text-slate-700">Client ID (Web Application)</label>
-            <input id="google-client-id-input" type="text" placeholder="123456789-xxxxx.apps.googleusercontent.com" autocomplete="off" spellcheck="false"
-              class="w-full min-h-[44px] rounded-xl border border-paper-line bg-paper-card px-3 py-2 text-xs text-pine-950 placeholder-slate-400 focus:border-pine-600" />
-            <div class="flex items-center gap-2">
-              <button id="btn-save-client-id" type="button"
-                class="min-h-[44px] px-4 py-2 rounded-xl bg-paper-muted hover:bg-paper-line text-xs font-bold text-pine-950 transition-colors">
-                Simpan Client ID
-              </button>
-              <button id="btn-copy-origin" type="button"
-                class="min-h-[44px] px-3 py-2 rounded-xl border border-paper-line bg-paper-card hover:bg-paper-muted text-xs font-semibold text-slate-700 transition-colors truncate">
-                Salin Origin URL
-              </button>
-            </div>
-            <p class="text-[11px] text-slate-600 leading-relaxed">
-              Buat di <strong>Google Cloud Console</strong>: aktifkan <em>Google Drive API</em> dan <em>Google Calendar API</em>, buat OAuth Client ID tipe <em>Web application</em>, lalu tambahkan origin <code id="current-origin-display" class="px-1 py-0.5 rounded bg-paper-muted font-semibold"></code> pada <em>Authorized JavaScript origins</em>.
-            </p>
+        <form id="auth-form" class="space-y-3">
+          <div id="auth-name-field" class="hidden">
+            <label for="auth-name-input" class="block text-xs font-semibold text-slate-700 mb-1">Nama Panggilan</label>
+            <input id="auth-name-input" type="text" autocomplete="name" placeholder="Contoh: Budi"
+              class="w-full min-h-[44px] rounded-xl border border-paper-line bg-paper px-3.5 py-2.5 text-sm text-pine-950 placeholder-slate-400 focus:border-pine-600" />
           </div>
-        </details>
+          <div>
+            <label for="auth-email-input" class="block text-xs font-semibold text-slate-700 mb-1">Email</label>
+            <input id="auth-email-input" type="email" required autocomplete="email" inputmode="email" placeholder="nama@email.com"
+              class="w-full min-h-[44px] rounded-xl border border-paper-line bg-paper px-3.5 py-2.5 text-sm text-pine-950 placeholder-slate-400 focus:border-pine-600" />
+          </div>
+          <div>
+            <label for="auth-password-input" class="block text-xs font-semibold text-slate-700 mb-1">Password</label>
+            <input id="auth-password-input" type="password" required minlength="6" autocomplete="current-password" placeholder="Minimal 6 karakter"
+              class="w-full min-h-[44px] rounded-xl border border-paper-line bg-paper px-3.5 py-2.5 text-sm text-pine-950 placeholder-slate-400 focus:border-pine-600" />
+          </div>
 
-        <button id="btn-google-signin" type="button"
-          class="w-full min-h-[48px] px-4 py-3 rounded-xl bg-pine-700 hover:bg-pine-800 active:bg-pine-900 text-white text-sm font-bold flex items-center justify-center gap-2.5 transition-colors">
-          <svg class="w-5 h-5 bg-white rounded-full p-0.5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
-            <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/>
-            <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 0 0 0 10.76l3.98-3.09z"/>
-            <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
-          </svg>
-          <span>Masuk dengan Google</span>
-        </button>
+          <button id="btn-auth-submit" type="submit"
+            class="w-full min-h-[48px] px-4 py-2.5 rounded-xl bg-pine-700 hover:bg-pine-800 active:bg-pine-900 text-white text-sm font-bold transition-colors">
+            Masuk
+          </button>
+        </form>
 
-        <p id="account-error-text" class="hidden text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl p-3"></p>
+        <p id="account-error-text" class="hidden text-xs font-semibold text-rose-800 bg-rose-50 border border-rose-200 rounded-xl p-3"></p>
+        <p id="account-info-text" class="hidden text-xs font-semibold text-pine-900 bg-pine-50 border border-pine-200 rounded-xl p-3"></p>
+
+        <p class="text-[11px] text-slate-600 text-center leading-relaxed">
+          Tanpa login Google, tanpa popup peringatan. Data Anda disimpan aman di cloud dan hanya bisa diakses oleh akun Anda sendiri.
+        </p>
       </div>
 
       <!-- Signed-in View -->
       <div id="account-signed-in" class="hidden space-y-4">
         <div class="p-3.5 rounded-xl bg-paper border border-paper-line flex items-center gap-3">
-          <img id="account-avatar" src="" alt="" width="44" height="44" class="w-11 h-11 rounded-full object-cover shrink-0 border border-paper-line" />
+          <div id="account-avatar-initial" class="w-11 h-11 rounded-full bg-pine-700 text-white text-base font-bold flex items-center justify-center shrink-0">A</div>
           <div class="min-w-0 flex-1">
             <p id="account-name" class="text-sm font-bold text-pine-950 truncate">-</p>
             <p id="account-email" class="text-xs text-slate-600 truncate">-</p>
-            <p id="account-sync-status" class="text-[11px] font-semibold text-pine-700 mt-0.5">Terhubung</p>
+            <p id="account-sync-status" class="text-[11px] font-semibold text-pine-700 mt-0.5">Terhubung ke Cloud</p>
           </div>
-          <button id="btn-google-signout" type="button"
+          <button id="btn-account-signout" type="button"
             class="min-h-[40px] px-3 py-1.5 rounded-xl border border-paper-line bg-paper-card hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 text-xs font-bold text-slate-700 transition-colors shrink-0">
             Keluar
           </button>
         </div>
 
-        <!-- Google Drive Sync Controls -->
         <div class="space-y-2">
-          <h3 class="text-xs font-bold text-slate-700">Backup Progres (Google Drive)</h3>
+          <h3 class="text-xs font-bold text-slate-700">Sinkronisasi Progres Cloud</h3>
           <div class="grid grid-cols-2 gap-2.5">
-            <button id="btn-drive-push" type="button"
+            <button id="btn-cloud-push" type="button"
               class="min-h-[44px] px-3 py-2 rounded-xl bg-pine-700 hover:bg-pine-800 text-white text-xs font-bold transition-colors">
-              Simpan ke Drive
+              Simpan Sekarang
             </button>
-            <button id="btn-drive-pull" type="button"
+            <button id="btn-cloud-pull" type="button"
               class="min-h-[44px] px-3 py-2 rounded-xl border border-paper-line bg-paper-card hover:bg-paper-muted text-pine-950 text-xs font-bold transition-colors">
-              Muat dari Drive
+              Muat dari Cloud
             </button>
           </div>
-          <p id="drive-last-synced" class="text-[11px] text-slate-600">Otomatis tersimpan setiap Anda mencentang sesi atau mencatat skor.</p>
+          <p id="cloud-last-synced" class="text-[11px] text-slate-600">Otomatis tersimpan setiap Anda mencentang sesi atau mencatat skor.</p>
         </div>
 
-        <!-- Google Calendar Sync Controls -->
-        <div class="space-y-3 pt-3 border-t border-paper-line">
-          <h3 class="text-xs font-bold text-slate-700">Sinkronkan ke Google Calendar (Notifikasi HP)</h3>
-          <label class="flex items-start gap-2.5 p-3 rounded-xl border border-paper-line bg-paper">
-            <input id="sync-opt-bkn" type="checkbox" checked class="session-checkbox mt-0.5" />
-            <div class="min-w-0">
-              <p class="text-xs font-bold text-pine-950">18 Tahapan Resmi BKN 2026</p>
-              <p class="text-[11px] text-slate-600">Pengingat otomatis 1 hari sebelum setiap tahapan.</p>
-            </div>
-          </label>
-          <label class="flex items-start gap-2.5 p-3 rounded-xl border border-paper-line bg-paper">
-            <input id="sync-opt-daily" type="checkbox" checked class="session-checkbox mt-0.5" />
-            <div class="min-w-0">
-              <p class="text-xs font-bold text-pine-950">Jadwal Belajar Harian (30 Hari ke Depan)</p>
-              <p class="text-[11px] text-slate-600">Mengikuti pola & jam pilihan Anda, dengan notifikasi HP 10 menit sebelumnya.</p>
-            </div>
-          </label>
-
-          <button id="btn-calendar-sync" type="button"
+        <div class="space-y-2 pt-3 border-t border-paper-line">
+          <h3 class="text-xs font-bold text-slate-700">Jadwal & Pengingat Kalender HP</h3>
+          <p class="text-[11px] text-slate-600 leading-relaxed">Unduh file jadwal untuk langsung dimasukkan ke Google Calendar atau Apple Calendar di HP Anda tanpa login tambahan.</p>
+          <button id="btn-export-ics-modal" type="button"
             class="w-full min-h-[48px] px-4 py-2.5 rounded-xl bg-sun-600 hover:bg-sun-700 text-white text-sm font-bold transition-colors">
-            Sinkronkan ke Google Calendar
+            Ekspor Jadwal + Alarm HP (.ics)
           </button>
-
-          <div id="calendar-sync-progress-wrap" class="hidden space-y-1.5">
-            <div class="flex justify-between text-[11px] font-semibold text-pine-950">
-              <span id="calendar-sync-label">Menyinkronkan...</span>
-              <span id="calendar-sync-count" class="tabular">0/0</span>
-            </div>
-            <div class="w-full h-2 rounded-full bg-paper-muted overflow-hidden">
-              <div id="calendar-sync-bar" class="h-full bg-sun-600 transition-all duration-200" style="width: 0%"></div>
-            </div>
-          </div>
-          <p id="calendar-sync-result" class="hidden text-xs font-semibold rounded-xl p-3"></p>
         </div>
       </div>
     </div>
@@ -942,11 +912,9 @@
       'use strict';
 
       const STORAGE_KEY = 'cpns2026_worker_planner_v1';
-      const GOOGLE_CLIENT_ID_KEY = 'cpns2026_google_client_id';
-      const DRIVE_FILE_NAME = 'cpns2026_progress.json';
-      // Client ID Web Application publik untuk Google Sign-In, Drive appDataFolder & Google Calendar API.
-      const DEFAULT_GOOGLE_CLIENT_ID = '990941051721-q3ig8l7nipsgm92dk9h96ihksdsuogje.apps.googleusercontent.com';
-      const GOOGLE_SCOPES = 'openid email profile https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/calendar.events';
+      // Supabase publishable key (aman untuk frontend, dilindungi RLS di tabel user_progress).
+      const SUPABASE_URL = 'https://xlafuiqmmgofmetmeayz.supabase.co';
+      const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_R27FCYknIkMG5RigxsbX7w_qRYfBWHT';
       const now = new Date();
       const TODAY_STR = formatDateISO(now);
 
@@ -1070,8 +1038,8 @@
         try {
           if (!skipCloudSync) state.updatedAt = Date.now();
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-          if (!skipCloudSync && googleAuth.accessToken) {
-            scheduleDriveUpload();
+          if (!skipCloudSync && cloudAuth.user) {
+            scheduleCloudUpload();
           }
         } catch (e) {
           console.error('Gagal menyimpan ke localStorage:', e);
@@ -1728,14 +1696,24 @@
           return formatICSDate(formatDateISO(d));
         };
 
+        const formatICSDateTime = (d) => {
+          const y = d.getFullYear();
+          const m = String(d.getMonth() + 1).padStart(2, '0');
+          const day = String(d.getDate()).padStart(2, '0');
+          const hh = String(d.getHours()).padStart(2, '0');
+          const mm = String(d.getMinutes()).padStart(2, '0');
+          return `${y}${m}${day}T${hh}${mm}00`;
+        };
+
         const ics = [
           'BEGIN:VCALENDAR',
           'VERSION:2.0',
           'PRODID:-//Kalender Belajar CPNS 2026//ID',
           'CALSCALE:GREGORIAN',
-          'X-WR-CALNAME:Jadwal Resmi CASN CPNS 2026'
+          'X-WR-CALNAME:Jadwal Belajar CPNS 2026'
         ];
 
+        // 18 Official BKN Stages (1-day-before phone reminder)
         BKN_STAGES.forEach(s => {
           ics.push(
             'BEGIN:VEVENT',
@@ -1744,22 +1722,56 @@
             `DTEND;VALUE=DATE:${addOneDay(s.end)}`,
             `SUMMARY:[CPNS 2026] ${s.name}`,
             'DESCRIPTION:Tahapan Resmi CASN 2026 (Surat Kepala BKN No. 9002/B-KS.04.01/SD/K/2026).',
+            'BEGIN:VALARM',
+            'ACTION:DISPLAY',
+            'TRIGGER:-P1D',
+            `DESCRIPTION:Besok: ${s.name}`,
+            'END:VALARM',
             'END:VEVENT'
           );
         });
+
+        // Next 30 days of personalized daily study sessions (10-minute-before phone reminder)
+        const startDate = parseDateISO(TODAY_STR);
+        for (let i = 0; i < 30; i++) {
+          const d = new Date(startDate);
+          d.setDate(startDate.getDate() + i);
+          const dateStr = formatDateISO(d);
+          const sessions = getSessionsForDate(dateStr);
+          const phaseInfo = getStudyPhaseAndTopic(dateStr);
+          sessions.forEach((s, idx) => {
+            const [hh, mm] = (s.time || '19:30').split(':').map(Number);
+            const sStart = new Date(d.getFullYear(), d.getMonth(), d.getDate(), hh, mm, 0);
+            const sEnd = new Date(sStart.getTime() + 45 * 60000);
+            ics.push(
+              'BEGIN:VEVENT',
+              `UID:cpns2026-daily-${dateStr.replace(/-/g, '')}-${idx + 1}@kalenderbelajar`,
+              `DTSTART:${formatICSDateTime(sStart)}`,
+              `DTEND:${formatICSDateTime(sEnd)}`,
+              `SUMMARY:[Belajar CPNS] ${s.title}`,
+              `DESCRIPTION:${phaseInfo.topic} - ${phaseInfo.tip}`,
+              'BEGIN:VALARM',
+              'ACTION:DISPLAY',
+              'TRIGGER:-PT10M',
+              `DESCRIPTION:10 menit lagi: ${s.title}`,
+              'END:VALARM',
+              'END:VEVENT'
+            );
+          });
+        }
 
         ics.push('END:VCALENDAR');
         const blob = new Blob([ics.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'Jadwal-CPNS-2026-BKN.ics';
+        a.download = 'Jadwal-CPNS-2026-Lengkap.ics';
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
 
-        showToast('File Kalender Diunduh', 'Buka Jadwal-CPNS-2026-BKN.ics untuk mengimpor ke kalender HP Anda.', 'success');
+        showToast('File Kalender Diunduh', 'Buka Jadwal-CPNS-2026-Lengkap.ics untuk memasukkan jadwal BKN + harian beserta alarm ke HP.', 'success');
       }
 
       const TIMER_MODES = {
@@ -1956,45 +1968,72 @@
       }, 30000);
 
       // ==========================================
-      // GOOGLE ACCOUNT, DRIVE APPDATA & CALENDAR SYNC
+      // SIMPLE ACCOUNT & CLOUD SYNC (SUPABASE)
       // ==========================================
-      const googleAuth = {
-        accessToken: null,
-        expiresAt: 0,
-        profile: null,
-        driveFileId: null,
+      const cloudAuth = {
+        client: null,
+        user: null,
+        mode: 'login', // 'login' | 'register'
         lastSynced: null,
-        tokenClient: null,
         syncTimer: null
       };
 
-      function getGoogleClientId() {
-        try {
-          return (localStorage.getItem(GOOGLE_CLIENT_ID_KEY) || DEFAULT_GOOGLE_CLIENT_ID || '').trim();
-        } catch (e) {
-          return DEFAULT_GOOGLE_CLIENT_ID;
+      function getSupabaseClient() {
+        if (cloudAuth.client) return cloudAuth.client;
+        if (!window.supabase || typeof window.supabase.createClient !== 'function') return null;
+        cloudAuth.client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+        return cloudAuth.client;
+      }
+
+      function setAccountMessage(errorMsg, infoMsg) {
+        const errEl = document.getElementById('account-error-text');
+        const infoEl = document.getElementById('account-info-text');
+        if (errEl) {
+          errEl.textContent = errorMsg || '';
+          errEl.classList.toggle('hidden', !errorMsg);
+        }
+        if (infoEl) {
+          infoEl.textContent = infoMsg || '';
+          infoEl.classList.toggle('hidden', !infoMsg);
         }
       }
 
-      function showAccountError(msg) {
-        const el = document.getElementById('account-error-text');
-        if (!el) return;
-        if (!msg) {
-          el.classList.add('hidden');
-          el.textContent = '';
-        } else {
-          el.textContent = msg;
-          el.classList.remove('hidden');
-        }
+      function setAuthMode(mode) {
+        cloudAuth.mode = mode;
+        const isReg = mode === 'register';
+        const loginTab = document.getElementById('auth-tab-login');
+        const regTab = document.getElementById('auth-tab-register');
+        loginTab.setAttribute('aria-selected', String(!isReg));
+        regTab.setAttribute('aria-selected', String(isReg));
+        loginTab.className = !isReg
+          ? 'min-h-[40px] rounded-lg text-xs font-bold bg-white text-pine-950 shadow-sm transition-colors'
+          : 'min-h-[40px] rounded-lg text-xs font-semibold text-slate-600 hover:text-pine-950 transition-colors';
+        regTab.className = isReg
+          ? 'min-h-[40px] rounded-lg text-xs font-bold bg-white text-pine-950 shadow-sm transition-colors'
+          : 'min-h-[40px] rounded-lg text-xs font-semibold text-slate-600 hover:text-pine-950 transition-colors';
+
+        document.getElementById('auth-name-field').classList.toggle('hidden', !isReg);
+        document.getElementById('auth-name-input').required = isReg;
+        document.getElementById('auth-password-input').setAttribute('autocomplete', isReg ? 'new-password' : 'current-password');
+        document.getElementById('btn-auth-submit').textContent = isReg ? 'Buat Akun' : 'Masuk';
+        setAccountMessage('', '');
       }
 
-      function renderGoogleUI() {
-        const signedIn = Boolean(googleAuth.accessToken && googleAuth.profile);
-        const headerLabel = document.getElementById('header-google-label');
-        const headerAvatar = document.getElementById('header-google-avatar');
-        const headerIcon = document.getElementById('header-google-icon');
+      function getDisplayName(user) {
+        if (!user) return 'Akun';
+        const metaName = user.user_metadata && user.user_metadata.display_name;
+        if (metaName && String(metaName).trim()) return String(metaName).trim();
+        return (user.email || 'Akun').split('@')[0];
+      }
+
+      function renderAccountUI() {
+        const signedIn = Boolean(cloudAuth.user);
+        const headerLabel = document.getElementById('header-account-label');
+        const headerInitial = document.getElementById('header-account-initial');
+        const headerIcon = document.getElementById('header-account-icon');
         const headerDot = document.getElementById('header-sync-dot');
-        const polaStatus = document.getElementById('pola-google-status');
+        const polaStatus = document.getElementById('pola-account-status');
+        const polaBtn = document.getElementById('btn-open-account-2');
 
         document.getElementById('account-signed-out').classList.toggle('hidden', signedIn);
         document.getElementById('account-signed-in').classList.toggle('hidden', !signedIn);
@@ -2004,45 +2043,39 @@
         try { bannerDismissed = sessionStorage.getItem('cpns2026_login_banner_dismissed') === '1'; } catch (e) {}
         if (banner) banner.classList.toggle('hidden', signedIn || bannerDismissed);
 
-        const originEl = document.getElementById('current-origin-display');
-        if (originEl) originEl.textContent = window.location.origin;
-
-        const cidInput = document.getElementById('google-client-id-input');
-        const savedCid = getGoogleClientId();
-        if (cidInput && !cidInput.value && savedCid) cidInput.value = savedCid;
-        const setupDetails = document.getElementById('google-setup-details');
-        if (setupDetails && savedCid) setupDetails.open = false;
-
         if (signedIn) {
-          const firstName = (googleAuth.profile.given_name || googleAuth.profile.name || 'Akun').split(' ')[0];
+          const displayName = getDisplayName(cloudAuth.user);
+          const firstName = displayName.split(' ')[0];
+          const initial = firstName.charAt(0).toUpperCase() || 'A';
           headerLabel.textContent = firstName;
           headerIcon.classList.add('hidden');
-          if (googleAuth.profile.picture) {
-            headerAvatar.src = googleAuth.profile.picture;
-            headerAvatar.classList.remove('hidden');
-          }
+          headerInitial.textContent = initial;
+          headerInitial.classList.remove('hidden');
           headerDot.classList.remove('hidden');
-          document.getElementById('account-name').textContent = googleAuth.profile.name || firstName;
-          document.getElementById('account-email').textContent = googleAuth.profile.email || '';
-          const av = document.getElementById('account-avatar');
-          if (googleAuth.profile.picture) av.src = googleAuth.profile.picture;
-          if (polaStatus) polaStatus.textContent = `Terhubung: ${googleAuth.profile.email || firstName}`;
-          if (googleAuth.lastSynced) {
-            const t = new Date(googleAuth.lastSynced).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-            document.getElementById('drive-last-synced').textContent = `Terakhir tersimpan di Google Drive pukul ${t}.`;
+
+          document.getElementById('account-avatar-initial').textContent = initial;
+          document.getElementById('account-name').textContent = displayName;
+          document.getElementById('account-email').textContent = cloudAuth.user.email || '';
+          if (polaStatus) polaStatus.textContent = `Terhubung: ${cloudAuth.user.email || firstName}`;
+          if (polaBtn) polaBtn.textContent = 'Akun';
+          if (cloudAuth.lastSynced) {
+            const t = new Date(cloudAuth.lastSynced).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+            document.getElementById('cloud-last-synced').textContent = `Terakhir tersimpan di cloud pukul ${t}.`;
           }
         } else {
           headerLabel.textContent = 'Masuk';
-          headerAvatar.classList.add('hidden');
+          headerInitial.classList.add('hidden');
           headerIcon.classList.remove('hidden');
           headerDot.classList.add('hidden');
-          if (polaStatus) polaStatus.textContent = 'Simpan progres & hubungkan kalender HP';
+          if (polaStatus) polaStatus.textContent = 'Sinkronkan progres ke semua HP';
+          if (polaBtn) polaBtn.textContent = 'Masuk';
         }
       }
 
-      function openAccountModal() {
-        renderGoogleUI();
-        showAccountError('');
+      function openAccountModal(preferredMode) {
+        if (preferredMode) setAuthMode(preferredMode);
+        renderAccountUI();
+        setAccountMessage('', '');
         document.getElementById('account-modal').classList.remove('hidden');
         document.body.style.overflow = 'hidden';
       }
@@ -2052,107 +2085,66 @@
         document.body.style.overflow = '';
       }
 
-      function scheduleDriveUpload() {
-        clearTimeout(googleAuth.syncTimer);
+      function scheduleCloudUpload() {
+        clearTimeout(cloudAuth.syncTimer);
         const statusEl = document.getElementById('account-sync-status');
-        if (statusEl) statusEl.textContent = 'Menyimpan ke Drive...';
-        googleAuth.syncTimer = setTimeout(() => {
-          uploadProgressToDrive(true);
-        }, 1800);
+        if (statusEl) statusEl.textContent = 'Menyimpan ke cloud...';
+        cloudAuth.syncTimer = setTimeout(() => {
+          uploadProgressToCloud(true);
+        }, 1200);
       }
 
-      async function googleFetch(url, options = {}) {
-        if (!googleAuth.accessToken || Date.now() >= googleAuth.expiresAt) {
-          throw new Error('Sesi Google berakhir. Silakan login kembali.');
-        }
-        const res = await fetch(url, {
-          ...options,
-          headers: {
-            Authorization: `Bearer ${googleAuth.accessToken}`,
-            ...(options.headers || {})
-          }
-        });
-        if (res.status === 401) {
-          googleAuth.accessToken = null;
-          renderGoogleUI();
-          throw new Error('Sesi Google berakhir. Silakan login kembali.');
-        }
-        return res;
-      }
-
-      async function findDriveProgressFile() {
-        const q = encodeURIComponent(`name='${DRIVE_FILE_NAME}' and trashed=false`);
-        const res = await googleFetch(`https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&fields=files(id,name,modifiedTime)&q=${q}`);
-        if (!res.ok) throw new Error('Gagal memeriksa Google Drive.');
-        const data = await res.json();
-        return data.files && data.files.length > 0 ? data.files[0].id : null;
-      }
-
-      async function uploadProgressToDrive(silent = false) {
-        if (!googleAuth.accessToken) return;
+      async function uploadProgressToCloud(silent = false) {
+        const sb = getSupabaseClient();
+        if (!sb || !cloudAuth.user) return;
         const statusEl = document.getElementById('account-sync-status');
         const dotEl = document.getElementById('header-sync-dot');
         try {
-          if (statusEl) statusEl.textContent = 'Menyimpan ke Google Drive...';
+          if (statusEl) statusEl.textContent = 'Menyimpan ke cloud...';
           if (dotEl) dotEl.className = 'w-2 h-2 rounded-full bg-amber-500 shrink-0';
 
-          if (!googleAuth.driveFileId) {
-            googleAuth.driveFileId = await findDriveProgressFile();
-          }
+          const { error } = await sb.from('user_progress').upsert({
+            user_id: cloudAuth.user.id,
+            display_name: getDisplayName(cloudAuth.user),
+            data: state,
+            updated_at: new Date().toISOString()
+          }, { onConflict: 'user_id' });
 
-          const payload = JSON.stringify(state);
-          const metadata = googleAuth.driveFileId
-            ? { name: DRIVE_FILE_NAME }
-            : { name: DRIVE_FILE_NAME, parents: ['appDataFolder'] };
-
-          const form = new FormData();
-          form.append('metadata', new Blob([JSON.stringify(metadata)], { type: 'application/json' }));
-          form.append('file', new Blob([payload], { type: 'application/json' }));
-
-          const url = googleAuth.driveFileId
-            ? `https://www.googleapis.com/upload/drive/v3/files/${googleAuth.driveFileId}?uploadType=multipart`
-            : 'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart';
-          const method = googleAuth.driveFileId ? 'PATCH' : 'POST';
-
-          const res = await googleFetch(url, { method, body: form });
-          if (!res.ok) throw new Error('Gagal mengunggah progres ke Google Drive.');
-          const fileData = await res.json();
-          googleAuth.driveFileId = fileData.id || googleAuth.driveFileId;
-          googleAuth.lastSynced = Date.now();
-
-          if (statusEl) statusEl.textContent = 'Tersinkron ke Google Drive';
+          if (error) throw error;
+          cloudAuth.lastSynced = Date.now();
+          if (statusEl) statusEl.textContent = 'Tersinkron ke cloud';
           if (dotEl) dotEl.className = 'w-2 h-2 rounded-full bg-emerald-600 shrink-0';
-          renderGoogleUI();
-          if (!silent) showToast('Tersimpan di Google Drive', 'Semua progres, catatan, dan skor tryout aman di akun Google Anda.', 'success');
+          renderAccountUI();
+          if (!silent) showToast('Progres Tersimpan', 'Semua centang, catatan, dan skor tryout aman di akun Anda.', 'success');
         } catch (err) {
           if (statusEl) statusEl.textContent = 'Gagal sinkronisasi';
           if (dotEl) dotEl.className = 'w-2 h-2 rounded-full bg-rose-600 shrink-0';
-          if (!silent) showToast('Gagal Sinkronisasi', err.message || 'Coba ulang beberapa saat lagi.', 'info');
+          if (!silent) showToast('Gagal Menyimpan', err.message || 'Periksa koneksi internet Anda.', 'info');
         }
       }
 
-      async function downloadProgressFromDrive(autoMerge = false) {
-        if (!googleAuth.accessToken) return;
+      async function downloadProgressFromCloud(autoMerge = false) {
+        const sb = getSupabaseClient();
+        if (!sb || !cloudAuth.user) return;
         const statusEl = document.getElementById('account-sync-status');
         try {
-          if (statusEl) statusEl.textContent = 'Memuat data dari Drive...';
-          const fileId = await findDriveProgressFile();
-          if (!fileId) {
-            if (autoMerge) {
-              await uploadProgressToDrive(true);
-            } else {
-              showToast('Belum Ada Backup', 'Belum ada data di Drive. Mengunggah progres saat ini...', 'info');
-              await uploadProgressToDrive(false);
-            }
+          if (statusEl) statusEl.textContent = 'Memuat data dari cloud...';
+          const { data: row, error } = await sb
+            .from('user_progress')
+            .select('data, updated_at')
+            .eq('user_id', cloudAuth.user.id)
+            .maybeSingle();
+
+          if (error) throw error;
+          if (!row || !row.data) {
+            await uploadProgressToCloud(autoMerge);
             return;
           }
-          googleAuth.driveFileId = fileId;
-          const res = await googleFetch(`https://www.googleapis.com/drive/v3/files/${fileId}?alt=media`);
-          if (!res.ok) throw new Error('Gagal membaca file progres dari Google Drive.');
-          const cloudState = await res.json();
 
+          const cloudState = row.data;
           const localUpdated = Number(state.updatedAt || 0);
           const cloudUpdated = Number(cloudState.updatedAt || 0);
+
           if (!autoMerge || cloudUpdated > localUpdated) {
             state = { ...defaultState, ...cloudState };
             saveState(true);
@@ -2164,205 +2156,113 @@
             renderPatterns();
             renderTimeline();
             renderStats();
-            googleAuth.lastSynced = Date.now();
-            if (statusEl) statusEl.textContent = 'Tersinkron dari Google Drive';
-            showToast('Progres Dimuat', 'Data terbaru dari akun Google Anda berhasil dipulihkan.', 'success');
+            cloudAuth.lastSynced = Date.now();
+            if (statusEl) statusEl.textContent = 'Tersinkron dari cloud';
+            showToast('Progres Dimuat', 'Data terbaru dari akun Anda berhasil dipulihkan.', 'success');
           } else if (localUpdated > cloudUpdated) {
-            await uploadProgressToDrive(true);
+            await uploadProgressToCloud(true);
           } else {
-            googleAuth.lastSynced = Date.now();
-            if (statusEl) statusEl.textContent = 'Sudah sinkron dengan Drive';
+            cloudAuth.lastSynced = Date.now();
+            if (statusEl) statusEl.textContent = 'Sudah sinkron dengan cloud';
           }
-          renderGoogleUI();
+          renderAccountUI();
         } catch (err) {
           if (statusEl) statusEl.textContent = 'Gagal memuat data';
-          showToast('Gagal Memuat', err.message || 'Pastikan Google Drive API sudah aktif.', 'info');
+          if (!autoMerge) showToast('Gagal Memuat', err.message || 'Coba ulang beberapa saat lagi.', 'info');
         }
       }
 
-      async function upsertCalendarEvent(eventBody) {
-        const res = await googleFetch('https://www.googleapis.com/calendar/v3/calendars/primary/events', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(eventBody)
-        });
-        if (res.status === 409) {
-          const putRes = await googleFetch(`https://www.googleapis.com/calendar/v3/calendars/primary/events/${encodeURIComponent(eventBody.id)}`, {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(eventBody)
-          });
-          if (!putRes.ok) throw new Error(`Gagal memperbarui event ${eventBody.summary}`);
-          return;
-        }
-        if (!res.ok) {
-          const errText = await res.text().catch(() => '');
-          throw new Error(errText.includes('accessNotConfigured')
-            ? 'Google Calendar API belum diaktifkan di Google Cloud Console.'
-            : `Gagal menyimpan event ${eventBody.summary}`);
-        }
+      function translateAuthError(msg) {
+        const lower = String(msg || '').toLowerCase();
+        if (lower.includes('invalid login credentials')) return 'Email atau password salah. Silakan cek kembali.';
+        if (lower.includes('user already registered')) return 'Email ini sudah terdaftar. Silakan pilih tab Masuk.';
+        if (lower.includes('email not confirmed')) return 'Email belum dikonfirmasi. Cek kotak masuk email Anda.';
+        if (lower.includes('password should be at least')) return 'Password minimal 6 karakter.';
+        if (lower.includes('rate limit')) return 'Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.';
+        return msg || 'Terjadi kendala. Coba lagi.';
       }
 
-      async function syncToGoogleCalendar() {
-        const includeBkn = document.getElementById('sync-opt-bkn').checked;
-        const includeDaily = document.getElementById('sync-opt-daily').checked;
-        const wrap = document.getElementById('calendar-sync-progress-wrap');
-        const bar = document.getElementById('calendar-sync-bar');
-        const countEl = document.getElementById('calendar-sync-count');
-        const resultEl = document.getElementById('calendar-sync-result');
-        const btn = document.getElementById('btn-calendar-sync');
-
-        if (!includeBkn && !includeDaily) {
-          showToast('Pilih Jadwal', 'Centang minimal satu jenis jadwal yang ingin disinkronkan.', 'info');
+      async function handleAuthSubmit(e) {
+        e.preventDefault();
+        setAccountMessage('', '');
+        const sb = getSupabaseClient();
+        if (!sb) {
+          setAccountMessage('Layanan akun masih dimuat. Pastikan internet aktif lalu coba lagi.', '');
           return;
         }
 
-        const events = [];
-        if (includeBkn) {
-          BKN_STAGES.forEach(s => {
-            const endD = parseDateISO(s.end);
-            endD.setDate(endD.getDate() + 1);
-            events.push({
-              id: `c2026bkn${String(s.id).padStart(4, '0')}`,
-              summary: `[CPNS 2026] ${s.name}`,
-              description: 'Tahapan Resmi CASN 2026 (Surat Kepala BKN No. 9002/B-KS.04.01/SD/K/2026).',
-              start: { date: s.start },
-              end: { date: formatDateISO(endD) },
-              reminders: { useDefault: false, overrides: [{ method: 'popup', minutes: 1440 }] }
-            });
-          });
-        }
+        const email = document.getElementById('auth-email-input').value.trim();
+        const password = document.getElementById('auth-password-input').value;
+        const displayName = document.getElementById('auth-name-input').value.trim();
+        const submitBtn = document.getElementById('btn-auth-submit');
 
-        if (includeDaily) {
-          const startDate = parseDateISO(TODAY_STR);
-          for (let i = 0; i < 30; i++) {
-            const d = new Date(startDate);
-            d.setDate(startDate.getDate() + i);
-            const dateStr = formatDateISO(d);
-            const sessions = getSessionsForDate(dateStr);
-            const phaseInfo = getStudyPhaseAndTopic(dateStr);
-            sessions.forEach((s, idx) => {
-              const [hh, mm] = (s.time || '19:30').split(':').map(Number);
-              const sStart = new Date(d.getFullYear(), d.getMonth(), d.getDate(), hh, mm, 0);
-              const sEnd = new Date(sStart.getTime() + 45 * 60000);
-              const cleanDate = dateStr.replace(/-/g, '');
-              events.push({
-                id: `c2026d${cleanDate}${idx + 1}`,
-                summary: `[Belajar CPNS] ${s.title}`,
-                description: `${phaseInfo.topic}\n${phaseInfo.tip}`,
-                start: { dateTime: sStart.toISOString(), timeZone: 'Asia/Jakarta' },
-                end: { dateTime: sEnd.toISOString(), timeZone: 'Asia/Jakarta' },
-                reminders: { useDefault: false, overrides: [{ method: 'popup', minutes: 10 }] }
-              });
-            });
-          }
-        }
-
-        btn.disabled = true;
-        btn.classList.add('opacity-60');
-        wrap.classList.remove('hidden');
-        resultEl.classList.add('hidden');
-        let done = 0;
-        let failed = 0;
-        let lastErr = '';
-
-        for (const ev of events) {
-          try {
-            await upsertCalendarEvent(ev);
-          } catch (e) {
-            failed++;
-            lastErr = e.message;
-            if (e.message.includes('belum diaktifkan') || e.message.includes('berakhir')) break;
-          }
-          done++;
-          const pct = Math.round((done / events.length) * 100);
-          bar.style.width = `${pct}%`;
-          countEl.textContent = `${done}/${events.length}`;
-        }
-
-        btn.disabled = false;
-        btn.classList.remove('opacity-60');
-
-        resultEl.classList.remove('hidden');
-        if (failed === 0) {
-          resultEl.className = 'text-xs font-semibold rounded-xl p-3 bg-pine-50 text-pine-900 border border-pine-200';
-          resultEl.textContent = `Berhasil menyinkronkan ${done} jadwal ke Google Calendar. Notifikasi akan muncul di HP Anda.`;
-          showToast('Kalender Tersinkron', `${done} jadwal CPNS 2026 masuk ke Google Calendar.`, 'success');
-        } else {
-          resultEl.className = 'text-xs font-semibold rounded-xl p-3 bg-rose-50 text-rose-900 border border-rose-200';
-          resultEl.textContent = `${done - failed} berhasil, ${failed} gagal. ${lastErr}`;
-        }
-      }
-
-      function startGoogleSignIn() {
-        showAccountError('');
-        const clientId = getGoogleClientId();
-        if (!clientId || !clientId.includes('.apps.googleusercontent.com')) {
-          openAccountModal();
-          document.getElementById('google-setup-details').open = true;
-          showAccountError('Masukkan Google OAuth Client ID yang valid terlebih dahulu (diakhiri .apps.googleusercontent.com).');
-          return;
-        }
-        if (!window.google || !window.google.accounts || !window.google.accounts.oauth2) {
-          openAccountModal();
-          showAccountError('Layanan login Google masih dimuat. Pastikan koneksi internet aktif lalu coba lagi.');
-          return;
-        }
-
+        submitBtn.disabled = true;
+        submitBtn.classList.add('opacity-60');
         try {
-          googleAuth.tokenClient = window.google.accounts.oauth2.initTokenClient({
-            client_id: clientId,
-            scope: GOOGLE_SCOPES,
-            callback: async (resp) => {
-              if (resp.error) {
-                showAccountError(`Login dibatalkan atau gagal: ${resp.error}`);
-                return;
-              }
-              googleAuth.accessToken = resp.access_token;
-              googleAuth.expiresAt = Date.now() + (Number(resp.expires_in || 3600) - 60) * 1000;
-              try {
-                const uRes = await googleFetch('https://www.googleapis.com/oauth2/v3/userinfo');
-                googleAuth.profile = uRes.ok ? await uRes.json() : { name: 'Pengguna Google', email: '' };
-                renderGoogleUI();
-                showToast('Berhasil Masuk', `Selamat datang, ${googleAuth.profile.name || 'Pejuang CPNS'}.`, 'success');
-                await downloadProgressFromDrive(true);
-              } catch (e) {
-                showAccountError(e.message || 'Gagal mengambil profil akun Google.');
-              }
+          if (cloudAuth.mode === 'register') {
+            const { data, error } = await sb.auth.signUp({
+              email,
+              password,
+              options: { data: { display_name: displayName || email.split('@')[0] } }
+            });
+            if (error) throw error;
+            if (data.session && data.user) {
+              cloudAuth.user = data.user;
+              renderAccountUI();
+              await uploadProgressToCloud(true);
+              showToast('Akun Berhasil Dibuat', `Selamat datang, ${getDisplayName(data.user)}.`, 'success');
+            } else {
+              setAccountMessage('', 'Akun dibuat! Cek kotak masuk email Anda untuk konfirmasi, lalu kembali ke tab Masuk.');
             }
+          } else {
+            const { data, error } = await sb.auth.signInWithPassword({ email, password });
+            if (error) throw error;
+            cloudAuth.user = data.user;
+            renderAccountUI();
+            showToast('Berhasil Masuk', `Selamat datang kembali, ${getDisplayName(data.user)}.`, 'success');
+            await downloadProgressFromCloud(true);
+          }
+          document.getElementById('auth-form').reset();
+        } catch (err) {
+          setAccountMessage(translateAuthError(err.message), '');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.classList.remove('opacity-60');
+        }
+      }
+
+      async function signOutAccount() {
+        const sb = getSupabaseClient();
+        if (sb) await sb.auth.signOut().catch(() => {});
+        cloudAuth.user = null;
+        cloudAuth.lastSynced = null;
+        renderAccountUI();
+        showToast('Keluar dari Akun', 'Progres lokal tetap aman tersimpan di perangkat ini.', 'info');
+      }
+
+      async function initSupabaseSession() {
+        const sb = getSupabaseClient();
+        if (!sb) return;
+        try {
+          const { data } = await sb.auth.getSession();
+          if (data && data.session && data.session.user) {
+            cloudAuth.user = data.session.user;
+            renderAccountUI();
+            await downloadProgressFromCloud(true);
+          }
+          sb.auth.onAuthStateChange((_event, session) => {
+            cloudAuth.user = session ? session.user : null;
+            renderAccountUI();
           });
-          googleAuth.tokenClient.requestAccessToken({ prompt: 'consent' });
         } catch (e) {
-          showAccountError(e.message || 'Tidak dapat memulai login Google.');
+          // Stay in offline/local mode gracefully
         }
       }
 
-      function signOutGoogle() {
-        if (googleAuth.accessToken && window.google && window.google.accounts && window.google.accounts.oauth2) {
-          window.google.accounts.oauth2.revoke(googleAuth.accessToken, () => {});
-        }
-        googleAuth.accessToken = null;
-        googleAuth.expiresAt = 0;
-        googleAuth.profile = null;
-        googleAuth.driveFileId = null;
-        googleAuth.lastSynced = null;
-        renderGoogleUI();
-        showToast('Keluar dari Akun Google', 'Progres lokal tetap aman tersimpan di browser ini.', 'info');
-      }
-
-      function handleAccountButtonClick() {
-        const signedIn = Boolean(googleAuth.accessToken && googleAuth.profile);
-        if (signedIn) {
-          openAccountModal();
-          return;
-        }
-        startGoogleSignIn();
-      }
-
-      // Google Account Modal & Sync Event Listeners
-      document.getElementById('btn-open-account').addEventListener('click', handleAccountButtonClick);
-      document.getElementById('btn-open-account-2').addEventListener('click', openAccountModal);
-      document.getElementById('btn-banner-signin').addEventListener('click', handleAccountButtonClick);
+      // Account & Donate Modal Event Listeners
+      document.getElementById('btn-open-account').addEventListener('click', () => openAccountModal());
+      document.getElementById('btn-open-account-2').addEventListener('click', () => openAccountModal());
+      document.getElementById('btn-banner-signin').addEventListener('click', () => openAccountModal('login'));
       document.getElementById('btn-banner-dismiss').addEventListener('click', () => {
         try { sessionStorage.setItem('cpns2026_login_banner_dismissed', '1'); } catch (e) {}
         document.getElementById('login-prompt-banner').classList.add('hidden');
@@ -2392,39 +2292,16 @@
         if (e.target.id === 'donate-modal') closeDonateModal();
       });
 
-      document.getElementById('btn-save-client-id').addEventListener('click', () => {
-        const val = document.getElementById('google-client-id-input').value.trim();
-        if (val && !val.includes('.apps.googleusercontent.com')) {
-          showAccountError('Format Client ID harus diakhiri .apps.googleusercontent.com');
-          return;
-        }
-        try {
-          if (val) localStorage.setItem(GOOGLE_CLIENT_ID_KEY, val);
-          else localStorage.removeItem(GOOGLE_CLIENT_ID_KEY);
-          showAccountError('');
-          showToast('Client ID Disimpan', 'Sekarang Anda dapat menekan Masuk dengan Google.', 'success');
-        } catch (e) {
-          showAccountError('Gagal menyimpan Client ID ke browser.');
-        }
-      });
-
-      document.getElementById('btn-copy-origin').addEventListener('click', async () => {
-        try {
-          await navigator.clipboard.writeText(window.location.origin);
-          showToast('Origin Disalin', `${window.location.origin} siap ditempel di Google Cloud Console.`, 'success');
-        } catch (e) {
-          showToast('Salin Manual', `Salin origin: ${window.location.origin}`, 'info');
-        }
-      });
-
-      document.getElementById('btn-google-signin').addEventListener('click', startGoogleSignIn);
-      document.getElementById('btn-google-signout').addEventListener('click', signOutGoogle);
-      document.getElementById('btn-drive-push').addEventListener('click', () => uploadProgressToDrive(false));
-      document.getElementById('btn-drive-pull').addEventListener('click', () => downloadProgressFromDrive(false));
-      document.getElementById('btn-calendar-sync').addEventListener('click', syncToGoogleCalendar);
+      document.getElementById('auth-tab-login').addEventListener('click', () => setAuthMode('login'));
+      document.getElementById('auth-tab-register').addEventListener('click', () => setAuthMode('register'));
+      document.getElementById('auth-form').addEventListener('submit', handleAuthSubmit);
+      document.getElementById('btn-account-signout').addEventListener('click', signOutAccount);
+      document.getElementById('btn-cloud-push').addEventListener('click', () => uploadProgressToCloud(false));
+      document.getElementById('btn-cloud-pull').addEventListener('click', () => downloadProgressFromCloud(false));
+      document.getElementById('btn-export-ics-modal').addEventListener('click', exportToICS);
 
       // Initial Render
-      renderGoogleUI();
+      renderAccountUI();
       renderQuote();
       renderCountdowns();
       renderTabs();
@@ -2434,6 +2311,7 @@
       renderTimeline();
       renderStats();
       updateTimerUI();
+      window.addEventListener('load', initSupabaseSession);
     })();
   </script>
 </body>
