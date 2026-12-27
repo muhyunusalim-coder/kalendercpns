@@ -315,8 +315,8 @@
       <div class="flex items-center gap-2 shrink-0">
         <!-- Streak Pill: visible on BOTH mobile & desktop for daily motivation -->
         <button id="btn-header-streak" type="button" aria-label="Lihat progres streak belajar"
-          class="min-h-[40px] px-3 py-1.5 rounded-full bg-sun-100 hover:bg-sun-200 dark:bg-sun-950 dark:hover:bg-sun-900 border border-sun-200 dark:border-sun-700/60 text-sun-700 dark:text-sun-200 text-xs font-bold tabular flex items-center gap-1.5 transition-colors">
-          <svg class="w-3.5 h-3.5 text-sun-600 dark:text-sun-400 shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+          class="min-h-[40px] px-3 py-1.5 rounded-full bg-sun-100 hover:bg-sun-200 border border-sun-200 text-sun-700 text-xs font-bold tabular flex items-center gap-1.5 transition-colors">
+          <svg class="w-3.5 h-3.5 text-sun-600 shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
             <path d="M10.5 1.8c.4 2.1-.6 3.7-1.6 5-1.1 1.4-2.1 2.7-1.9 5 .1 1.8 1.4 3.4 3.2 3.7-.9-.8-1.4-1.9-1.2-3.1.2-1.1.9-1.9 1.6-2.7.5 1.3 1.5 2.1 1.8 3.5.2.9 0 1.8-.5 2.5 2.3-.5 4.1-2.5 4.1-5.1 0-3.1-2.3-4.9-3.6-6.9-.6-.8-1.1-1.5-1.9-1.9z"/>
             <path d="M10 18.2c-3.9 0-6.5-2.7-6.5-6.1 0-2.7 1.7-4.5 3-6-.2 1.2.1 2.3.7 3.1.5-1.9 1.9-3.7 2.8-6.4 0 0 0-.6.5-1-.1 0 0 0 0 0" fill="none"/>
           </svg>
@@ -389,7 +389,7 @@
     </section>
 
     <!-- Desktop Navigation Tabs (hidden on mobile where bottom nav takes over) -->
-    <nav aria-label="Menu Utama Desktop" class="hidden lg:flex items-center gap-2 p-1.5 rounded-2xl bg-paper-card dark:bg-night-card border border-paper-line dark:border-night-line" role="tablist">
+    <nav aria-label="Menu Utama Desktop" class="hidden lg:flex items-center gap-2 p-1.5 rounded-2xl bg-paper-card border border-paper-line" role="tablist">
       <button data-tab="kalender" type="button" role="tab" class="tab-btn flex-1 min-h-[44px] px-4 py-2 rounded-xl text-sm font-semibold transition-colors flex items-center justify-center gap-2">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
         Kalender & Jadwal
@@ -416,7 +416,7 @@
     <section id="tab-kalender" class="tab-panel grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
 
       <!-- Left: Interactive Calendar (7 cols on desktop) -->
-      <div class="lg:col-span-7 bg-paper-card dark:bg-night-card rounded-2xl border border-paper-line dark:border-night-line p-3.5 sm:p-5 space-y-4">
+      <div class="lg:col-span-7 bg-paper-card rounded-2xl border border-paper-line p-3.5 sm:p-5 space-y-4">
         <!-- Calendar Header Controls -->
         <div class="flex items-center justify-between gap-2">
           <div class="min-w-0">
@@ -425,15 +425,15 @@
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <button id="btn-prev-month" type="button" aria-label="Bulan Sebelumnya"
-              class="w-11 h-11 rounded-xl border border-paper-line dark:border-night-line hover:bg-paper-muted dark:hover:bg-night-muted text-slate-700 dark:text-slate-200 flex items-center justify-center transition-colors">
+              class="w-11 h-11 rounded-xl border border-paper-line hover:bg-paper-muted text-slate-700 flex items-center justify-center transition-colors">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
             </button>
             <button id="btn-today-month" type="button"
-              class="min-h-[44px] px-3 rounded-xl border border-pine-600/30 bg-pine-50 hover:bg-pine-100 dark:bg-pine-900/50 dark:hover:bg-pine-900 text-xs font-bold text-pine-700 dark:text-pine-100 transition-colors">
+              class="min-h-[44px] px-3 rounded-xl border border-pine-600/30 bg-pine-50 hover:bg-pine-100 text-xs font-bold text-pine-700 transition-colors">
               Hari Ini
             </button>
             <button id="btn-next-month" type="button" aria-label="Bulan Berikutnya"
-              class="w-11 h-11 rounded-xl border border-paper-line dark:border-night-line hover:bg-paper-muted dark:hover:bg-night-muted text-slate-700 dark:text-slate-200 flex items-center justify-center transition-colors">
+              class="w-11 h-11 rounded-xl border border-paper-line hover:bg-paper-muted text-slate-700 flex items-center justify-center transition-colors">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
             </button>
           </div>
@@ -475,16 +475,16 @@
       </div>
 
       <!-- Right: Daily Detail Panel (5 cols on desktop) -->
-      <div id="daily-detail-card" class="lg:col-span-5 bg-paper-card dark:bg-night-card rounded-2xl border border-paper-line dark:border-night-line p-4 sm:p-5 space-y-5">
-        <div class="flex items-start justify-between gap-3 border-b border-paper-line dark:border-night-line pb-4">
+      <div id="daily-detail-card" class="lg:col-span-5 bg-paper-card rounded-2xl border border-paper-line p-4 sm:p-5 space-y-5">
+        <div class="flex items-start justify-between gap-3 border-b border-paper-line pb-4">
           <div class="space-y-1">
-            <span id="detail-day-type" class="inline-block px-2.5 py-1 rounded-lg text-[11px] font-bold bg-pine-50 text-pine-800 dark:bg-pine-900/70 dark:text-pine-100">
+            <span id="detail-day-type" class="inline-block px-2.5 py-1 rounded-lg text-[11px] font-bold bg-pine-50 text-pine-800">
               Hari Kerja
             </span>
-            <h3 id="detail-date-title" class="text-base sm:text-lg font-bold text-pine-950 dark:text-white leading-tight">
+            <h3 id="detail-date-title" class="text-base sm:text-lg font-bold text-pine-950 leading-tight">
               Minggu, 27 Desember 2026
             </h3>
-            <p id="detail-phase-label" class="text-xs text-slate-600 dark:text-slate-400">
+            <p id="detail-phase-label" class="text-xs text-slate-600">
               Fase 1: Fondasi SKD
             </p>
           </div>
@@ -496,18 +496,18 @@
         <!-- Daily Progress Bar (Immediate reward feedback) -->
         <div class="space-y-1.5">
           <div class="flex items-center justify-between text-xs">
-            <span class="font-semibold text-slate-700 dark:text-slate-300">Progres Target Hari Ini</span>
-            <span id="detail-checklist-progress" class="font-bold tabular text-pine-700 dark:text-pine-200">0/2</span>
+            <span class="font-semibold text-slate-700">Progres Target Hari Ini</span>
+            <span id="detail-checklist-progress" class="font-bold tabular text-pine-700">0/2</span>
           </div>
-          <div class="w-full h-2.5 rounded-full bg-paper-muted dark:bg-night-muted overflow-hidden" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="detail-progress-bar-wrap">
-            <div id="detail-progress-bar" class="h-full rounded-full bg-pine-600 dark:bg-pine-500 transition-all duration-300" style="width: 0%"></div>
+          <div class="w-full h-2.5 rounded-full bg-paper-muted overflow-hidden" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="detail-progress-bar-wrap">
+            <div id="detail-progress-bar" class="h-full rounded-full bg-pine-600 transition-all duration-300" style="width: 0%"></div>
           </div>
-          <p id="detail-progress-hint" class="text-[11px] text-slate-600 dark:text-slate-400">Mulai dari satu sesi kecil saja dulu.</p>
+          <p id="detail-progress-hint" class="text-[11px] text-slate-600">Mulai dari satu sesi kecil saja dulu.</p>
         </div>
 
         <!-- Daily Session Checklist -->
         <div class="space-y-2">
-          <h4 class="text-xs font-bold text-slate-700 dark:text-slate-300">Checklist Sesi Belajar</h4>
+          <h4 class="text-xs font-bold text-slate-700">Checklist Sesi Belajar</h4>
           <div id="detail-checklist" class="space-y-2">
             <!-- Populated by JS -->
           </div>
@@ -531,20 +531,20 @@
 
         <!-- BKN Official Schedule on this Day -->
         <div class="space-y-2">
-          <h4 class="text-xs font-bold text-slate-700 dark:text-slate-300">Tahapan Resmi BKN</h4>
+          <h4 class="text-xs font-bold text-slate-700">Tahapan Resmi BKN</h4>
           <div id="detail-bkn-events" class="space-y-1.5">
             <!-- Populated by JS -->
           </div>
         </div>
 
         <!-- Personal Notes -->
-        <div class="space-y-2 pt-2 border-t border-paper-line dark:border-night-line">
+        <div class="space-y-2 pt-2 border-t border-paper-line">
           <div class="flex items-center justify-between">
-            <label for="detail-note" class="text-xs font-bold text-slate-700 dark:text-slate-300">Catatan Pribadi</label>
-            <span id="note-saved-indicator" class="text-[11px] font-semibold text-pine-700 dark:text-pine-200 opacity-0 transition-opacity">Tersimpan</span>
+            <label for="detail-note" class="text-xs font-bold text-slate-700">Catatan Pribadi</label>
+            <span id="note-saved-indicator" class="text-[11px] font-semibold text-pine-700 opacity-0 transition-opacity">Tersimpan</span>
           </div>
           <textarea id="detail-note" rows="3" placeholder="Catat materi yang masih sulit, skor latihan, atau pengingat pribadi..."
-            class="w-full rounded-xl border border-paper-line dark:border-night-line bg-paper dark:bg-night-muted px-3.5 py-3 text-sm text-pine-950 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 focus:border-pine-600 transition-colors resize-none"></textarea>
+            class="w-full rounded-xl border border-paper-line bg-paper px-3.5 py-3 text-sm text-pine-950 placeholder-slate-500 focus:border-pine-600 transition-colors resize-none"></textarea>
         </div>
       </div>
     </section>
@@ -582,11 +582,11 @@
           </div>
 
           <!-- Timer Display -->
-          <div class="text-center py-4 rounded-2xl bg-paper dark:bg-night-muted border border-paper-line dark:border-night-line">
-            <div id="timer-display" class="text-5xl sm:text-6xl font-extrabold tracking-tight tabular text-pine-800 dark:text-pine-100">
+          <div class="text-center py-4 rounded-2xl bg-paper border border-paper-line">
+            <div id="timer-display" class="text-5xl sm:text-6xl font-extrabold tracking-tight tabular text-pine-800">
               25:00
             </div>
-            <p id="timer-label" class="text-xs font-medium text-slate-600 dark:text-slate-400 mt-2">Sesi Fokus Pomodoro (25 Menit)</p>
+            <p id="timer-label" class="text-xs font-medium text-slate-600 mt-2">Sesi Fokus Pomodoro (25 Menit)</p>
           </div>
 
           <!-- Timer Controls -->
@@ -596,17 +596,17 @@
               Mulai Fokus
             </button>
             <button id="btn-timer-reset" type="button"
-              class="min-h-[48px] px-4 py-2.5 rounded-xl border border-paper-line dark:border-night-line hover:bg-paper-muted dark:hover:bg-night-muted text-slate-700 dark:text-slate-200 text-sm font-semibold transition-colors">
+              class="min-h-[48px] px-4 py-2.5 rounded-xl border border-paper-line hover:bg-paper-muted text-slate-700 text-sm font-semibold transition-colors">
               Reset
             </button>
           </div>
         </div>
 
         <!-- Reminder & Calendar Export Card -->
-        <div class="bg-paper-card dark:bg-night-card rounded-2xl border border-paper-line dark:border-night-line p-4 sm:p-6 space-y-4">
+        <div class="bg-paper-card rounded-2xl border border-paper-line p-4 sm:p-6 space-y-4">
           <div>
-            <h3 class="text-base sm:text-lg font-bold text-pine-950 dark:text-white">Pengingat & Kalender HP</h3>
-            <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Impor jadwal resmi ke Google Calendar atau Apple Calendar.</p>
+            <h3 class="text-base sm:text-lg font-bold text-pine-950">Pengingat & Kalender HP</h3>
+            <p class="text-xs text-slate-600 mt-0.5">Impor jadwal resmi ke Google Calendar atau Apple Calendar.</p>
           </div>
 
           <div class="p-3.5 rounded-xl bg-pine-50 border border-pine-200 flex items-center justify-between gap-3">
@@ -620,10 +620,10 @@
             </button>
           </div>
 
-          <div class="p-4 rounded-xl bg-paper dark:bg-night-muted border border-paper-line dark:border-night-line flex items-center justify-between gap-3">
+          <div class="p-4 rounded-xl bg-paper border border-paper-line flex items-center justify-between gap-3">
             <div class="min-w-0">
-              <p class="text-sm font-bold text-pine-950 dark:text-white">Notifikasi Browser</p>
-              <p id="notif-status-text" class="text-xs text-slate-600 dark:text-slate-400">Belum diaktifkan</p>
+              <p class="text-sm font-bold text-pine-950">Notifikasi Browser</p>
+              <p id="notif-status-text" class="text-xs text-slate-600">Belum diaktifkan</p>
             </div>
             <button id="btn-enable-notif" type="button"
               class="min-h-[44px] px-4 py-2 rounded-xl bg-pine-700 hover:bg-pine-800 text-white text-xs font-bold transition-colors shrink-0">
@@ -633,7 +633,7 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <button id="btn-test-reminder" type="button"
-              class="min-h-[48px] px-4 py-2.5 rounded-xl border border-paper-line dark:border-night-line hover:bg-paper-muted dark:hover:bg-night-muted text-sm font-semibold text-slate-800 dark:text-slate-100 transition-colors">
+              class="min-h-[48px] px-4 py-2.5 rounded-xl border border-paper-line hover:bg-paper-muted text-sm font-semibold text-slate-800 transition-colors">
               Tes Pengingat
             </button>
             <button id="btn-export-ics" type="button"
@@ -648,10 +648,10 @@
       </div>
 
       <!-- Work-Study Pattern Selector -->
-      <div class="bg-paper-card dark:bg-night-card rounded-2xl border border-paper-line dark:border-night-line p-4 sm:p-6 space-y-5">
+      <div class="bg-paper-card rounded-2xl border border-paper-line p-4 sm:p-6 space-y-5">
         <div>
-          <h3 class="text-base sm:text-lg font-bold text-pine-950 dark:text-white">Pola Belajar Khusus Pekerja</h3>
-          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5">Pilih ritme Senin sampai Jumat. Akhir pekan otomatis dialokasikan untuk simulasi dan pemulihan.</p>
+          <h3 class="text-base sm:text-lg font-bold text-pine-950">Pola Belajar Khusus Pekerja</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Pilih ritme Senin sampai Jumat. Akhir pekan otomatis dialokasikan untuk simulasi dan pemulihan.</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3" id="pattern-cards">
@@ -670,11 +670,11 @@
           <div id="offdays-pills" class="grid grid-cols-7 gap-1.5" role="group" aria-label="Pilih hari libur mingguan"></div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 pt-4 border-t border-paper-line dark:border-night-line">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 pt-4 border-t border-paper-line">
           <div class="space-y-3">
             <div class="flex items-center justify-between">
-              <h4 class="text-sm font-bold text-pine-950 dark:text-white">Jadwal Hari Kerja (Senin sampai Jumat)</h4>
-              <span class="text-xs text-slate-600 dark:text-slate-400">Jam dapat diubah</span>
+              <h4 class="text-sm font-bold text-pine-950">Jadwal Hari Kerja (Senin sampai Jumat)</h4>
+              <span class="text-xs text-slate-600">Jam dapat diubah</span>
             </div>
             <div id="weekday-sessions-editor" class="space-y-2.5">
               <!-- Populated by JS -->
@@ -683,23 +683,23 @@
 
           <div class="space-y-3">
             <div class="flex items-center justify-between">
-              <h4 class="text-sm font-bold text-pine-950 dark:text-white">Jadwal Akhir Pekan (Sabtu & Minggu)</h4>
-              <span class="text-xs font-semibold text-pine-700 dark:text-pine-200">Anti-Burnout</span>
+              <h4 class="text-sm font-bold text-pine-950">Jadwal Akhir Pekan (Sabtu & Minggu)</h4>
+              <span class="text-xs font-semibold text-pine-700">Anti-Burnout</span>
             </div>
             <div class="space-y-2.5">
-              <div class="p-3.5 rounded-xl bg-pine-50 dark:bg-pine-950/60 border border-pine-200/70 dark:border-pine-800/60">
+              <div class="p-3.5 rounded-xl bg-pine-50 border border-pine-200/70">
                 <div class="flex items-center justify-between gap-2 mb-1">
-                  <span class="text-xs font-bold text-pine-800 dark:text-pine-100">Sabtu: Simulasi Tryout CAT</span>
-                  <span class="text-xs font-bold tabular text-pine-700 dark:text-pine-200">09:00 - 10:40</span>
+                  <span class="text-xs font-bold text-pine-800">Sabtu: Simulasi Tryout CAT</span>
+                  <span class="text-xs font-bold tabular text-pine-700">09:00 - 10:40</span>
                 </div>
-                <p class="text-xs text-slate-700 dark:text-slate-300">Kerjakan 1 paket Tryout SKD/SKB penuh (100 menit), lalu istirahat di sore hari.</p>
+                <p class="text-xs text-slate-700">Kerjakan 1 paket Tryout SKD/SKB penuh (100 menit), lalu istirahat di sore hari.</p>
               </div>
-              <div class="p-3.5 rounded-xl bg-sun-50 dark:bg-sun-950/40 border border-sun-200/80 dark:border-sun-700/40">
+              <div class="p-3.5 rounded-xl bg-sun-50 border border-sun-200/80">
                 <div class="flex items-center justify-between gap-2 mb-1">
-                  <span class="text-xs font-bold text-sun-700 dark:text-sun-200">Minggu: Evaluasi & Istirahat</span>
-                  <span class="text-xs font-bold tabular text-sun-700 dark:text-sun-200">09:30 - 11:00</span>
+                  <span class="text-xs font-bold text-sun-700">Minggu: Evaluasi & Istirahat</span>
+                  <span class="text-xs font-bold tabular text-sun-700">09:30 - 11:00</span>
                 </div>
-                <p class="text-xs text-slate-700 dark:text-slate-300">Review kesalahan tryout (90 menit) dan catat pola soal lemah. Sisanya untuk istirahat.</p>
+                <p class="text-xs text-slate-700">Review kesalahan tryout (90 menit) dan catat pola soal lemah. Sisanya untuk istirahat.</p>
               </div>
             </div>
           </div>
@@ -1012,11 +1012,11 @@
 
     <!-- ==================== TAB 3: TIMELINE RESMI BKN ==================== -->
     <section id="tab-timeline" class="tab-panel hidden space-y-4">
-      <div class="bg-paper-card dark:bg-night-card rounded-2xl border border-paper-line dark:border-night-line p-4 sm:p-6 space-y-4">
+      <div class="bg-paper-card rounded-2xl border border-paper-line p-4 sm:p-6 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 class="text-base sm:text-lg font-bold text-pine-950 dark:text-white">Timeline Resmi Seleksi CPNS 2026</h2>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">Surat Kepala BKN No. 9002/B-KS.04.01/SD/K/2026</p>
+            <h2 class="text-base sm:text-lg font-bold text-pine-950">Timeline Resmi Seleksi CPNS 2026</h2>
+            <p class="text-xs sm:text-sm text-slate-600">Surat Kepala BKN No. 9002/B-KS.04.01/SD/K/2026</p>
           </div>
           <button id="btn-export-ics-2" type="button"
             class="min-h-[44px] px-4 py-2 rounded-xl bg-pine-700 hover:bg-pine-800 text-white text-xs font-bold transition-colors self-start sm:self-auto">
@@ -1035,20 +1035,20 @@
 
       <!-- Summary Stats (2-col on mobile + wide best score, 3-col on sm+) -->
       <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
-        <div class="bg-paper-card dark:bg-night-card rounded-2xl border border-paper-line dark:border-night-line p-4 sm:p-5">
-          <p class="text-xs font-semibold text-slate-600 dark:text-slate-400">Streak Belajar</p>
-          <p id="stat-streak" class="text-2xl sm:text-3xl font-extrabold tabular text-sun-600 dark:text-sun-400 mt-1">0 Hari</p>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Konsisten tiap hari</p>
+        <div class="bg-paper-card rounded-2xl border border-paper-line p-4 sm:p-5">
+          <p class="text-xs font-semibold text-slate-600">Streak Belajar</p>
+          <p id="stat-streak" class="text-2xl sm:text-3xl font-extrabold tabular text-sun-600 mt-1">0 Hari</p>
+          <p class="text-[11px] text-slate-500 mt-1">Konsisten tiap hari</p>
         </div>
-        <div class="bg-paper-card dark:bg-night-card rounded-2xl border border-paper-line dark:border-night-line p-4 sm:p-5">
-          <p class="text-xs font-semibold text-slate-600 dark:text-slate-400">Sesi Selesai</p>
-          <p id="stat-sessions" class="text-2xl sm:text-3xl font-extrabold tabular text-pine-700 dark:text-pine-200 mt-1">0 Sesi</p>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Total checklist harian</p>
+        <div class="bg-paper-card rounded-2xl border border-paper-line p-4 sm:p-5">
+          <p class="text-xs font-semibold text-slate-600">Sesi Selesai</p>
+          <p id="stat-sessions" class="text-2xl sm:text-3xl font-extrabold tabular text-pine-700 mt-1">0 Sesi</p>
+          <p class="text-[11px] text-slate-500 mt-1">Total checklist harian</p>
         </div>
-        <div class="col-span-2 sm:col-span-1 bg-paper-card dark:bg-night-card rounded-2xl border border-paper-line dark:border-night-line p-4 sm:p-5">
-          <p class="text-xs font-semibold text-slate-600 dark:text-slate-400">Skor SKD Tertinggi</p>
-          <p id="stat-best-score" class="text-2xl sm:text-3xl font-extrabold tabular text-emerald-700 dark:text-emerald-400 mt-1">-</p>
-          <p id="stat-best-status" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">PG: TWK 65, TIU 80, TKP 166</p>
+        <div class="col-span-2 sm:col-span-1 bg-paper-card rounded-2xl border border-paper-line p-4 sm:p-5">
+          <p class="text-xs font-semibold text-slate-600">Skor SKD Tertinggi</p>
+          <p id="stat-best-score" class="text-2xl sm:text-3xl font-extrabold tabular text-emerald-700 mt-1">-</p>
+          <p id="stat-best-status" class="text-[11px] text-slate-500 mt-1">PG: TWK 65, TIU 80, TKP 166</p>
         </div>
       </div>
 
@@ -1065,37 +1065,37 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
 
         <!-- Form Add Tryout (5 cols) -->
-        <div class="lg:col-span-5 bg-paper-card dark:bg-night-card rounded-2xl border border-paper-line dark:border-night-line p-4 sm:p-6 space-y-4">
+        <div class="lg:col-span-5 bg-paper-card rounded-2xl border border-paper-line p-4 sm:p-6 space-y-4">
           <div>
-            <h3 class="text-base font-bold text-pine-950 dark:text-white">Catat Skor Tryout SKD</h3>
-            <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Passing Grade Umum: TWK 65, TIU 80, TKP 166</p>
+            <h3 class="text-base font-bold text-pine-950">Catat Skor Tryout SKD</h3>
+            <p class="text-xs text-slate-600 mt-0.5">Passing Grade Umum: TWK 65, TIU 80, TKP 166</p>
           </div>
           <form id="tryout-form" class="space-y-3.5">
             <div>
-              <label for="to-name" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nama Tryout / Paket</label>
+              <label for="to-name" class="block text-xs font-semibold text-slate-700 mb-1">Nama Tryout / Paket</label>
               <input id="to-name" type="text" required placeholder="Contoh: Tryout SKD #1"
-                class="w-full min-h-[44px] rounded-xl border border-paper-line dark:border-night-line bg-paper dark:bg-night-muted px-3.5 py-2.5 text-sm text-pine-950 dark:text-white placeholder-slate-500 focus:border-pine-600" />
+                class="w-full min-h-[44px] rounded-xl border border-paper-line bg-paper px-3.5 py-2.5 text-sm text-pine-950 placeholder-slate-500 focus:border-pine-600" />
             </div>
             <div>
-              <label for="to-date" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Tanggal</label>
+              <label for="to-date" class="block text-xs font-semibold text-slate-700 mb-1">Tanggal</label>
               <input id="to-date" type="date" required
-                class="w-full min-h-[44px] rounded-xl border border-paper-line dark:border-night-line bg-paper dark:bg-night-muted px-3.5 py-2.5 text-sm text-pine-950 dark:text-white focus:border-pine-600" />
+                class="w-full min-h-[44px] rounded-xl border border-paper-line bg-paper px-3.5 py-2.5 text-sm text-pine-950 focus:border-pine-600" />
             </div>
             <div class="grid grid-cols-3 gap-2.5">
               <div>
-                <label for="to-twk" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">TWK</label>
+                <label for="to-twk" class="block text-xs font-semibold text-slate-700 mb-1">TWK</label>
                 <input id="to-twk" type="number" inputmode="numeric" min="0" max="150" required placeholder="0-150"
-                  class="w-full min-h-[44px] rounded-xl border border-paper-line dark:border-night-line bg-paper dark:bg-night-muted px-3 py-2.5 text-sm tabular text-pine-950 dark:text-white focus:border-pine-600" />
+                  class="w-full min-h-[44px] rounded-xl border border-paper-line bg-paper px-3 py-2.5 text-sm tabular text-pine-950 focus:border-pine-600" />
               </div>
               <div>
-                <label for="to-tiu" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">TIU</label>
+                <label for="to-tiu" class="block text-xs font-semibold text-slate-700 mb-1">TIU</label>
                 <input id="to-tiu" type="number" inputmode="numeric" min="0" max="175" required placeholder="0-175"
-                  class="w-full min-h-[44px] rounded-xl border border-paper-line dark:border-night-line bg-paper dark:bg-night-muted px-3 py-2.5 text-sm tabular text-pine-950 dark:text-white focus:border-pine-600" />
+                  class="w-full min-h-[44px] rounded-xl border border-paper-line bg-paper px-3 py-2.5 text-sm tabular text-pine-950 focus:border-pine-600" />
               </div>
               <div>
-                <label for="to-tkp" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">TKP</label>
+                <label for="to-tkp" class="block text-xs font-semibold text-slate-700 mb-1">TKP</label>
                 <input id="to-tkp" type="number" inputmode="numeric" min="0" max="225" required placeholder="0-225"
-                  class="w-full min-h-[44px] rounded-xl border border-paper-line dark:border-night-line bg-paper dark:bg-night-muted px-3 py-2.5 text-sm tabular text-pine-950 dark:text-white focus:border-pine-600" />
+                  class="w-full min-h-[44px] rounded-xl border border-paper-line bg-paper px-3 py-2.5 text-sm tabular text-pine-950 focus:border-pine-600" />
               </div>
             </div>
             <button type="submit"
@@ -1106,10 +1106,10 @@
         </div>
 
         <!-- Chart & History (7 cols) -->
-        <div class="lg:col-span-7 bg-paper-card dark:bg-night-card rounded-2xl border border-paper-line dark:border-night-line p-4 sm:p-6 space-y-5">
+        <div class="lg:col-span-7 bg-paper-card rounded-2xl border border-paper-line p-4 sm:p-6 space-y-5">
           <div class="flex items-center justify-between">
-            <h3 class="text-base font-bold text-pine-950 dark:text-white">Grafik & Riwayat Skor SKD</h3>
-            <span class="text-xs font-medium text-slate-600 dark:text-slate-400">Maks 550</span>
+            <h3 class="text-base font-bold text-pine-950">Grafik & Riwayat Skor SKD</h3>
+            <span class="text-xs font-medium text-slate-600">Maks 550</span>
           </div>
 
           <div id="tryout-chart" class="space-y-3">
@@ -1119,7 +1119,7 @@
           <div class="overflow-x-auto -mx-1 px-1">
             <table class="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
-                <tr class="border-b border-paper-line dark:border-night-line text-slate-600 dark:text-slate-400">
+                <tr class="border-b border-paper-line text-slate-600">
                   <th class="py-2 pr-2 font-semibold">Tryout</th>
                   <th class="py-2 px-1.5 font-semibold text-center">TWK</th>
                   <th class="py-2 px-1.5 font-semibold text-center">TIU</th>
@@ -1129,7 +1129,7 @@
                   <th class="py-2 pl-1"><span class="sr-only">Hapus</span></th>
                 </tr>
               </thead>
-              <tbody id="tryout-table-body" class="divide-y divide-paper-line dark:divide-night-line">
+              <tbody id="tryout-table-body" class="divide-y divide-paper-line">
                 <!-- Populated by JS -->
               </tbody>
             </table>
@@ -1713,8 +1713,8 @@
           ? 'border-pine-600/50'
           : 'border-sun-500/50';
         const iconColor = type === 'success'
-          ? 'bg-pine-100 text-pine-700 dark:bg-pine-900 dark:text-pine-100'
-          : 'bg-sun-100 text-sun-700 dark:bg-sun-950 dark:text-sun-200';
+          ? 'bg-pine-100 text-pine-700'
+          : 'bg-sun-100 text-sun-700';
         const iconSvg = type === 'success'
           ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>'
           : '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>';
@@ -1760,22 +1760,22 @@
         document.getElementById('today-date-display').textContent = formatDateIndo(TODAY_STR);
         const grid = document.getElementById('countdown-grid');
         const badgeStyles = {
-          sky: 'text-sky-800 dark:text-sky-200 bg-sky-50 dark:bg-sky-950/70 border-sky-200 dark:border-sky-800',
-          rose: 'text-rose-800 dark:text-rose-200 bg-rose-50 dark:bg-rose-950/70 border-rose-200 dark:border-rose-800',
-          violet: 'text-violet-800 dark:text-violet-200 bg-violet-50 dark:bg-violet-950/70 border-violet-200 dark:border-violet-800'
+          sky: 'text-sky-800 bg-sky-50 border-sky-200',
+          rose: 'text-rose-800 bg-rose-50 border-rose-200',
+          violet: 'text-violet-800 bg-violet-50 border-violet-200'
         };
 
         grid.innerHTML = COUNTDOWN_TARGETS.map(item => {
           const diff = getDaysDiff(TODAY_STR, item.date);
           const badgeText = diff > 0 ? `H-${diff}` : diff === 0 ? 'Hari Ini' : 'Lewat';
           return `
-            <div class="bg-paper-card dark:bg-night-card rounded-2xl border border-paper-line dark:border-night-line p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-3">
+            <div class="bg-paper-card rounded-2xl border border-paper-line p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-3">
               <div class="min-w-0">
-                <p class="text-[11px] sm:text-xs font-bold text-pine-950 dark:text-white truncate">
+                <p class="text-[11px] sm:text-xs font-bold text-pine-950 truncate">
                   <span class="sm:hidden">${item.short}</span>
                   <span class="hidden sm:inline">${item.title}</span>
                 </p>
-                <p class="text-[10px] sm:text-xs text-slate-600 dark:text-slate-400 truncate">${item.subtitle}</p>
+                <p class="text-[10px] sm:text-xs text-slate-600 truncate">${item.subtitle}</p>
               </div>
               <div class="self-start sm:self-center px-2.5 py-1 rounded-lg border text-xs sm:text-base font-extrabold tabular shrink-0 ${badgeStyles[item.accent]}">
                 ${badgeText}
@@ -1791,15 +1791,15 @@
           btn.setAttribute('aria-selected', String(active));
           btn.className = active
             ? 'tab-btn flex-1 min-h-[44px] px-4 py-2 rounded-xl text-sm font-bold transition-colors flex items-center justify-center gap-2 bg-pine-700 text-white'
-            : 'tab-btn flex-1 min-h-[44px] px-4 py-2 rounded-xl text-sm font-semibold transition-colors flex items-center justify-center gap-2 text-slate-700 dark:text-slate-300 hover:bg-paper-muted dark:hover:bg-night-muted';
+            : 'tab-btn flex-1 min-h-[44px] px-4 py-2 rounded-xl text-sm font-semibold transition-colors flex items-center justify-center gap-2 text-slate-700 hover:bg-paper-muted';
         });
 
         document.querySelectorAll('.tab-btn-mobile').forEach(btn => {
           const active = btn.dataset.tab === state.activeTab;
           btn.setAttribute('aria-current', active ? 'page' : 'false');
           btn.className = active
-            ? 'tab-btn-mobile min-h-[52px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold bg-pine-50 text-pine-800 dark:bg-pine-900/70 dark:text-pine-100 transition-colors'
-            : 'tab-btn-mobile min-h-[52px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-slate-600 dark:text-slate-400 hover:bg-paper-muted dark:hover:bg-night-muted transition-colors';
+            ? 'tab-btn-mobile min-h-[52px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold bg-pine-50 text-pine-800 transition-colors'
+            : 'tab-btn-mobile min-h-[52px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-slate-600 hover:bg-paper-muted transition-colors';
         });
 
         document.querySelectorAll('.tab-panel').forEach(panel => {
@@ -1825,7 +1825,7 @@
           <button type="button" data-month-idx="${idx}" aria-pressed="${idx === state.selectedMonthIdx}"
             class="min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs font-semibold shrink-0 transition-colors ${idx === state.selectedMonthIdx
               ? 'bg-pine-700 text-white'
-              : 'bg-paper-muted text-slate-700 hover:bg-paper-line dark:bg-night-muted dark:text-slate-300 dark:hover:bg-night-line'}">
+              : 'bg-paper-muted text-slate-700 hover:bg-paper-line'}">
             ${m.label}
           </button>
         `).join('');
@@ -1853,7 +1853,7 @@
 
         let html = '';
         for (let i = 0; i < startOffset; i++) {
-          html += `<div class="min-h-[48px] sm:min-h-[58px] rounded-xl bg-paper-muted/50 dark:bg-night-muted/30" aria-hidden="true"></div>`;
+          html += `<div class="min-h-[48px] sm:min-h-[58px] rounded-xl bg-paper-muted/50" aria-hidden="true"></div>`;
         }
 
         for (let day = 1; day <= totalDays; day++) {
@@ -1920,15 +1920,15 @@
         const stages = getBknStagesForDate(dateStr);
         const bknEl = document.getElementById('detail-bkn-events');
         const badgeColor = {
-          sky: 'bg-sky-50 text-sky-900 border-sky-200 dark:bg-sky-950/60 dark:text-sky-200 dark:border-sky-800',
-          amber: 'bg-amber-50 text-amber-900 border-amber-200 dark:bg-amber-950/60 dark:text-amber-200 dark:border-amber-800',
-          rose: 'bg-rose-50 text-rose-900 border-rose-200 dark:bg-rose-950/60 dark:text-rose-200 dark:border-rose-800',
-          violet: 'bg-violet-50 text-violet-900 border-violet-200 dark:bg-violet-950/60 dark:text-violet-200 dark:border-violet-800',
-          emerald: 'bg-emerald-50 text-emerald-900 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-200 dark:border-emerald-800'
+          sky: 'bg-sky-50 text-sky-900 border-sky-200',
+          amber: 'bg-amber-50 text-amber-900 border-amber-200',
+          rose: 'bg-rose-50 text-rose-900 border-rose-200',
+          violet: 'bg-violet-50 text-violet-900 border-violet-200',
+          emerald: 'bg-emerald-50 text-emerald-900 border-emerald-200'
         };
 
         if (stages.length === 0) {
-          bknEl.innerHTML = `<p class="text-xs text-slate-600 dark:text-slate-400">Tidak ada tahapan resmi BKN hari ini. Fokus pada konsistensi belajar.</p>`;
+          bknEl.innerHTML = `<p class="text-xs text-slate-600">Tidak ada tahapan resmi BKN hari ini. Fokus pada konsistensi belajar.</p>`;
         } else {
           bknEl.innerHTML = stages.map(s => `
             <div class="px-3 py-2.5 rounded-xl border text-xs font-semibold ${badgeColor[s.color]}">
@@ -1958,12 +1958,12 @@
           const checked = Boolean(dayChecks[s.id]);
           return `
             <label class="flex items-start gap-3 min-h-[56px] p-3.5 rounded-xl border transition-colors ${checked
-              ? 'bg-pine-50 dark:bg-pine-950/60 border-pine-200 dark:border-pine-700'
-              : 'bg-paper dark:bg-night-muted border-paper-line dark:border-night-line hover:border-pine-600'}">
+              ? 'bg-pine-50 border-pine-200'
+              : 'bg-paper border-paper-line hover:border-pine-600'}">
               <input type="checkbox" data-session-id="${s.id}" ${checked ? 'checked' : ''} class="session-checkbox mt-0.5" />
               <div class="min-w-0 flex-1">
-                <p class="text-sm font-semibold ${checked ? 'line-through text-slate-500 dark:text-slate-400' : 'text-pine-950 dark:text-white'}">${s.title}</p>
-                <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5 leading-snug">${s.desc}</p>
+                <p class="text-sm font-semibold ${checked ? 'line-through text-slate-500' : 'text-pine-950'}">${s.title}</p>
+                <p class="text-xs text-slate-600 mt-0.5 leading-snug">${s.desc}</p>
               </div>
             </label>
           `;
@@ -1995,14 +1995,14 @@
           return `
             <button type="button" data-pattern="${p.id}" aria-pressed="${active}"
               class="text-left min-h-[108px] p-4 rounded-2xl border transition-colors ${active
-                ? 'border-pine-700 bg-pine-50 dark:bg-pine-900/60 dark:border-pine-200 ring-1 ring-pine-700 dark:ring-pine-200'
-                : 'border-paper-line dark:border-night-line hover:border-pine-600 bg-paper dark:bg-night-muted'}">
+                ? 'border-pine-700 bg-pine-50 ring-1 ring-pine-700'
+                : 'border-paper-line hover:border-pine-600 bg-paper'}">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-sm font-bold text-pine-950 dark:text-white">${p.name}</span>
+                <span class="text-sm font-bold text-pine-950">${p.name}</span>
                 ${active ? '<span class="px-2 py-0.5 rounded-md bg-pine-700 text-white text-[11px] font-bold">Aktif</span>' : ''}
               </div>
-              <p class="text-xs font-semibold text-pine-700 dark:text-pine-200 mt-1">${p.summary}</p>
-              <p class="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">${p.desc}</p>
+              <p class="text-xs font-semibold text-pine-700 mt-1">${p.summary}</p>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed">${p.desc}</p>
             </button>
           `;
         }).join('');
@@ -2024,14 +2024,14 @@
           const key = `${pattern.id}_${s.id}`;
           const val = state.customTimes[key] || s.time;
           return `
-            <div class="p-3.5 rounded-xl bg-paper dark:bg-night-muted border border-paper-line dark:border-night-line flex items-center justify-between gap-3">
+            <div class="p-3.5 rounded-xl bg-paper border border-paper-line flex items-center justify-between gap-3">
               <div class="min-w-0">
-                <p class="text-sm font-semibold text-pine-950 dark:text-white">${s.title}</p>
-                <p class="text-xs text-slate-600 dark:text-slate-400">${s.desc}</p>
+                <p class="text-sm font-semibold text-pine-950">${s.title}</p>
+                <p class="text-xs text-slate-600">${s.desc}</p>
               </div>
               <label class="sr-only" for="time-${key}">Jam ${s.title}</label>
               <input id="time-${key}" type="time" value="${val}" data-time-key="${key}"
-                class="min-h-[44px] rounded-xl border border-paper-line dark:border-night-line bg-paper-card dark:bg-night-card px-3 py-2 text-xs font-bold tabular text-pine-950 dark:text-white shrink-0" />
+                class="min-h-[44px] rounded-xl border border-paper-line bg-paper-card px-3 py-2 text-xs font-bold tabular text-pine-950 shrink-0" />
             </div>
           `;
         }).join('');
@@ -2054,7 +2054,7 @@
         } else if (Notification.permission === 'granted' && state.notifEnabled) {
           statusEl.textContent = 'Aktif, mengingatkan sesuai jam sesi';
           btnNotif.textContent = 'Aktif';
-          btnNotif.className = 'min-h-[44px] px-4 py-2 rounded-xl bg-pine-100 text-pine-900 dark:bg-pine-900 dark:text-pine-100 text-xs font-bold shrink-0';
+          btnNotif.className = 'min-h-[44px] px-4 py-2 rounded-xl bg-pine-100 text-pine-900 text-xs font-bold shrink-0';
         } else {
           statusEl.textContent = 'Belum diaktifkan';
           btnNotif.textContent = 'Aktifkan';
@@ -2066,10 +2066,10 @@
         const listEl = document.getElementById('bkn-timeline-list');
         listEl.innerHTML = BKN_STAGES.map(s => {
           let statusLabel = 'Akan Datang';
-          let statusClass = 'bg-paper-muted text-slate-700 dark:bg-night-muted dark:text-slate-300';
+          let statusClass = 'bg-paper-muted text-slate-700';
           if (TODAY_STR > s.end) {
             statusLabel = 'Selesai';
-            statusClass = 'bg-emerald-100 text-emerald-900 dark:bg-emerald-950/70 dark:text-emerald-200';
+            statusClass = 'bg-emerald-100 text-emerald-900';
           } else if (TODAY_STR >= s.start && TODAY_STR <= s.end) {
             statusLabel = 'Berlangsung';
             statusClass = 'bg-pine-700 text-white font-bold';
@@ -2077,13 +2077,13 @@
           const startFmt = parseDateISO(s.start).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
           const endFmt = parseDateISO(s.end).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
           return `
-            <div class="p-3.5 sm:p-4 rounded-xl border border-paper-line dark:border-night-line flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-paper/50 dark:bg-night-muted/40">
+            <div class="p-3.5 sm:p-4 rounded-xl border border-paper-line flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-paper/50">
               <div class="space-y-0.5 min-w-0">
                 <div class="flex items-start gap-2">
-                  <span class="text-xs font-bold tabular text-pine-700 dark:text-pine-200 shrink-0 mt-0.5">#${String(s.id).padStart(2, '0')}</span>
-                  <h4 class="text-sm font-bold text-pine-950 dark:text-white leading-snug">${s.name}</h4>
+                  <span class="text-xs font-bold tabular text-pine-700 shrink-0 mt-0.5">#${String(s.id).padStart(2, '0')}</span>
+                  <h4 class="text-sm font-bold text-pine-950 leading-snug">${s.name}</h4>
                 </div>
-                <p class="text-xs text-slate-600 dark:text-slate-400 pl-7 tabular">${startFmt} sampai ${endFmt}</p>
+                <p class="text-xs text-slate-600 pl-7 tabular">${startFmt} sampai ${endFmt}</p>
               </div>
               <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold self-start sm:self-center shrink-0 ml-7 sm:ml-0 ${statusClass}">
                 ${statusLabel}
@@ -2121,7 +2121,7 @@
 
         if (tryouts.length === 0) {
           if (avgCard) avgCard.classList.add('hidden');
-          chartEl.innerHTML = `<div class="text-xs text-slate-600 dark:text-slate-400 text-center py-6 px-4 bg-paper dark:bg-night-muted rounded-xl border border-dashed border-paper-line dark:border-night-line">Belum ada riwayat Tryout SKD. Isi formulir untuk mulai melacak perkembangan skormu.</div>`;
+          chartEl.innerHTML = `<div class="text-xs text-slate-600 text-center py-6 px-4 bg-paper rounded-xl border border-dashed border-paper-line">Belum ada riwayat Tryout SKD. Isi formulir untuk mulai melacak perkembangan skormu.</div>`;
           tbody.innerHTML = '';
           return;
         }
@@ -2156,10 +2156,10 @@
           return `
             <div class="space-y-1.5">
               <div class="flex justify-between gap-2 text-xs">
-                <span class="font-semibold text-pine-950 dark:text-slate-100 truncate">${t.name}</span>
-                <span class="tabular font-bold shrink-0 ${passed ? 'text-pine-700 dark:text-pine-200' : 'text-sun-700 dark:text-sun-300'}">${total} / 550</span>
+                <span class="font-semibold text-pine-950 truncate">${t.name}</span>
+                <span class="tabular font-bold shrink-0 ${passed ? 'text-pine-700' : 'text-sun-700'}">${total} / 550</span>
               </div>
-              <div class="w-full h-3 rounded-full bg-paper-muted dark:bg-night-muted overflow-hidden">
+              <div class="w-full h-3 rounded-full bg-paper-muted overflow-hidden">
                 <div class="h-full rounded-full transition-all duration-300 ${passed ? 'bg-pine-600' : 'bg-sun-500'}" style="width: ${pct}%"></div>
               </div>
             </div>
@@ -2188,7 +2188,7 @@
               </td>
               <td class="py-3 pl-1 text-right">
                 <button type="button" data-del-to="${t.id}" aria-label="Hapus ${t.name}"
-                  class="w-9 h-9 rounded-lg text-slate-500 hover:text-rose-700 hover:bg-rose-50 dark:hover:bg-rose-950/60 inline-flex items-center justify-center">
+                  class="w-9 h-9 rounded-lg text-slate-500 hover:text-rose-700 hover:bg-rose-50 inline-flex items-center justify-center">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
                 </button>
               </td>
@@ -2311,15 +2311,15 @@
         const statusBadge = document.getElementById('timer-status-badge');
         statusBadge.textContent = timerInterval ? 'Berjalan' : 'Siap';
         statusBadge.className = timerInterval
-          ? 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sun-100 text-sun-700 dark:bg-sun-950 dark:text-sun-200'
-          : 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-paper-muted dark:bg-night-muted text-slate-700 dark:text-slate-300';
+          ? 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sun-100 text-sun-700'
+          : 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-paper-muted text-slate-700';
 
         document.querySelectorAll('.timer-mode-btn').forEach(btn => {
           const active = btn.dataset.timerMode === timerMode;
           btn.setAttribute('aria-pressed', String(active));
           btn.className = active
-            ? 'timer-mode-btn min-h-[52px] px-2 py-2 rounded-xl text-xs font-bold border border-pine-700 bg-pine-50 text-pine-900 dark:bg-pine-900/70 dark:text-pine-100 dark:border-pine-200 transition-colors'
-            : 'timer-mode-btn min-h-[52px] px-2 py-2 rounded-xl text-xs font-semibold border border-paper-line dark:border-night-line text-slate-700 dark:text-slate-300 hover:bg-paper-muted dark:hover:bg-night-muted transition-colors';
+            ? 'timer-mode-btn min-h-[52px] px-2 py-2 rounded-xl text-xs font-bold border border-pine-700 bg-pine-50 text-pine-900 transition-colors'
+            : 'timer-mode-btn min-h-[52px] px-2 py-2 rounded-xl text-xs font-semibold border border-paper-line text-slate-700 hover:bg-paper-muted transition-colors';
         });
       }
 
