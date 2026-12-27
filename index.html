@@ -75,31 +75,33 @@
       -webkit-tap-highlight-color: transparent;
       -webkit-text-size-adjust: 100%;
       text-size-adjust: 100%;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: auto;
+      -moz-osx-font-smoothing: auto;
+      text-rendering: auto;
       overflow-x: clip;
     }
 
-    /* Global font sharpness across every heading, label, card, button, and table */
-    *, *::before, *::after {
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-    .tracking-tight {
+    /* Native subpixel font sharpness on mobile (no forced antialiased thinning) */
+    .tracking-tight,
+    .tracking-wide,
+    .tracking-wider {
       letter-spacing: 0 !important;
     }
     .text-\[10px\],
     .text-\[11px\] {
       font-size: 12px !important;
-      line-height: 1.35 !important;
+      line-height: 1.4 !important;
     }
+    .text-slate-400,
     .text-slate-500,
     .text-slate-600 {
-      color: #374151 !important;
+      color: #334155 !important;
     }
     .font-extrabold {
       font-weight: 700 !important;
+    }
+    .font-medium {
+      font-weight: 500;
     }
 
     /* Prevent iOS Safari zoom/blur when focusing inputs */
