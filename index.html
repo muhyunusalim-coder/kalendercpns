@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalender Belajar CPNS 2026 — Khusus Pekerja</title>
+  
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.55);
+    }
+    /* Hide scrollbar for horizontal tab bar on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Smooth panel fade */
+    .tab-panel {
+      animation: fadeIn 0.22s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200 antialiased selection:bg-indigo-100 selection:text-indigo-900 dark:selection:bg-indigo-900 dark:selection:text-indigo-100">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 left-4 sm:left-auto sm:w-96 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-30 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+          <!-- Calendar Icon -->
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-semibold tracking-tight text-slate-900 dark:text-white truncate">
+            Kalender Belajar CPNS 2026
+          </h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400 truncate">
+            Khusus Pekerja • Acuan BKN No. 9002/B-KS.04.01/SD/K/2026
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Quick Streak Pill -->
+        <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 dark:bg-amber-950/50 border border-amber-200/70 dark:border-amber-800/50 text-amber-700 dark:text-amber-300 text-xs font-medium" title="Streak belajar harian">
+          <span>🔥</span>
+          <span id="header-streak">0 Hari</span>
+        </div>
+
+        <!-- Theme Toggle Button -->
+        <button id="theme-toggle" type="button" aria-label="Ganti Mode Terang/Gelap"
+          class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors">
+          <svg id="icon-sun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="5"></circle>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+          </svg>
+          <svg id="icon-moon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Top Section: Motivational Quote + Countdown Cards -->
+    <section class="space-y-4">
+      <!-- Motivational Quote Banner -->
+      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-slate-800 dark:from-indigo-950 dark:via-slate-900 dark:to-slate-900 border border-indigo-500/20 dark:border-slate-800 p-5 sm:p-6 text-white shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-2 max-w-3xl">
+            <div class="flex items-center gap-2 text-xs font-medium text-indigo-200">
+              <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span id="today-date-display">Minggu, 27 Desember 2026</span>
+              <span class="opacity-50">•</span>
+              <span>Kutipan Penyemangat</span>
+            </div>
+            <blockquote id="quote-text" class="text-base sm:text-lg font-medium leading-relaxed text-white">
+              "Kurang cerdas dapat diperbaiki dengan belajar, kurang cakap dapat dihilangkan dengan pengalaman. Namun tidak jujur itu sulit diperbaiki."
+            </blockquote>
+            <p id="quote-author" class="text-xs sm:text-sm text-indigo-200 font-normal">— Mohammad Hatta</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button id="btn-next-quote" type="button"
+              class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-medium text-white backdrop-blur-sm transition-colors flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M23 4v6h-6M1 20v-6h6"></path>
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+              </svg>
+              Kutipan Lain
+            </button>
+            <button id="btn-fav-quote" type="button"
+              class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-medium text-white backdrop-blur-sm transition-colors flex items-center gap-1.5">
+              <span id="fav-quote-icon">🤍</span>
+              <span id="fav-quote-label">Simpan Favorit</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Countdown Cards Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4" id="countdown-grid">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav aria-label="Menu Utama" class="flex items-center gap-1.5 p-1.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 overflow-x-auto no-scrollbar shadow-sm">
+      <button data-tab="kalender" class="tab-btn flex-1 min-w-[140px] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all flex items-center justify-center gap-2">
+        <span>📅</span> Kalender & Jadwal
+      </button>
+      <button data-tab="pola" class="tab-btn flex-1 min-w-[160px] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all flex items-center justify-center gap-2">
+        <span>⏱️</span> Pola Kerja & Pengingat
+      </button>
+      <button data-tab="timeline" class="tab-btn flex-1 min-w-[150px] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all flex items-center justify-center gap-2">
+        <span>📋</span> Timeline Resmi BKN
+      </button>
+      <button data-tab="progres" class="tab-btn flex-1 min-w-[150px] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all flex items-center justify-center gap-2">
+        <span>📈</span> Progres & Tryout
+      </button>
+    </nav>
+
+    <!-- ==================== TAB 1: KALENDER & JADWAL ==================== -->
+    <section id="tab-kalender" class="tab-panel grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      
+      <!-- Left: Interactive Calendar (7 cols) -->
+      <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 sm:p-6 shadow-sm space-y-5">
+        <!-- Calendar Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 id="calendar-month-title" class="text-lg font-semibold text-slate-900 dark:text-white">Desember 2026</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Klik tanggal untuk membuka target & checklist belajar</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="btn-prev-month" type="button" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors" aria-label="Bulan Sebelumnya">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <button id="btn-today-month" type="button" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-200 transition-colors">
+              Hari Ini
+            </button>
+            <button id="btn-next-month" type="button" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors" aria-label="Bulan Berikutnya">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Month Pills -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" id="month-pills">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Day of Week Header -->
+        <div class="grid grid-cols-7 gap-1 text-center text-xs font-medium text-slate-400 dark:text-slate-500">
+          <div class="py-1">Sen</div>
+          <div class="py-1">Sel</div>
+          <div class="py-1">Rab</div>
+          <div class="py-1">Kam</div>
+          <div class="py-1">Jum</div>
+          <div class="py-1 text-indigo-500 dark:text-indigo-400">Sab</div>
+          <div class="py-1 text-rose-500 dark:text-rose-400">Min</div>
+        </div>
+
+        <!-- Calendar Days Grid -->
+        <div id="calendar-grid" class="grid grid-cols-7 gap-1.5 sm:gap-2">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Legend -->
+        <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-slate-500 dark:text-slate-400">
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span> Administrasi</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Persiapan/Jadwal SKD</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> Pelaksanaan SKD</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-violet-500"></span> Tahapan SKB</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Hasil Akhir & DRH</span>
+          <span class="flex items-center gap-1.5"><span class="text-emerald-600 dark:text-emerald-400 font-bold">✓</span> Target Selesai</span>
+        </div>
+      </div>
+
+      <!-- Right: Daily Detail Panel (5 cols) -->
+      <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5">
+        <div class="flex items-start justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+          <div>
+            <span id="detail-day-type" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 mb-1.5">
+              Hari Kerja
+            </span>
+            <h3 id="detail-date-title" class="text-base sm:text-lg font-semibold text-slate-900 dark:text-white">
+              Minggu, 27 Desember 2026
+            </h3>
+            <p id="detail-phase-label" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              Fase 1: Fondasi SKD
+            </p>
+          </div>
+          <div id="detail-completion-badge" class="hidden px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-xs font-medium shrink-0">
+            ✓ Selesai
+          </div>
+        </div>
+
+        <!-- BKN Official Schedule on this Day -->
+        <div class="space-y-2">
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">Tahapan Resmi BKN</h4>
+          <div id="detail-bkn-events" class="space-y-1.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Recommended Study Topic -->
+        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">🎯 Fokus Materi Hari Ini</span>
+            <span id="detail-pattern-badge" class="text-[11px] text-slate-500 dark:text-slate-400">Pola Seimbang</span>
+          </div>
+          <p id="detail-study-topic" class="text-sm font-medium text-slate-800 dark:text-slate-100"></p>
+          <p id="detail-study-tip" class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed"></p>
+        </div>
+
+        <!-- Daily Session Checklist -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">Checklist Sesi Belajar</h4>
+            <span id="detail-checklist-progress" class="text-xs font-medium text-slate-500 dark:text-slate-400">0/3</span>
+          </div>
+          <div id="detail-checklist" class="space-y-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Personal Notes -->
+        <div class="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+          <div class="flex items-center justify-between">
+            <label for="detail-note" class="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">Catatan Pribadi</label>
+            <span id="note-saved-indicator" class="text-[11px] text-emerald-600 dark:text-emerald-400 opacity-0 transition-opacity">Tersimpan</span>
+          </div>
+          <textarea id="detail-note" rows="3" placeholder="Catat materi yang masih sulit, skor latihan hari ini, atau pengingat pribadi..."
+            class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 px-3.5 py-2.5 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 transition-all resize-none"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: POLA KERJA & PENGINGAT ==================== -->
+    <section id="tab-pola" class="tab-panel hidden space-y-6">
+      
+      <!-- Work-Study Pattern Selector -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5">
+        <div>
+          <h2 class="text-lg font-semibold text-slate-900 dark:text-white">Pengatur Waktu Belajar Khusus Pekerja</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Pilih pola belajar Senin–Jumat yang paling sesuai dengan ritme kerja Anda. Jadwal akhir pekan otomatis disesuaikan untuk simulasi & pemulihan.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="pattern-cards">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Editable Session Times -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 pt-4 border-t border-slate-100 dark:border-slate-800">
+          <!-- Weekday Sessions -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-semibold text-slate-900 dark:text-white">📅 Jadwal Hari Kerja (Senin – Jumat)</h3>
+              <span class="text-xs text-slate-500 dark:text-slate-400">Jam dapat diedit</span>
+            </div>
+            <div id="weekday-sessions-editor" class="space-y-2.5">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Weekend Sessions -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-semibold text-slate-900 dark:text-white">🌿 Jadwal Akhir Pekan (Sabtu – Minggu)</h3>
+              <span class="text-xs text-emerald-600 dark:text-emerald-400">Anti-Burnout</span>
+            </div>
+            <div class="space-y-2.5">
+              <div class="p-3.5 rounded-xl bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/50">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-xs font-semibold text-indigo-700 dark:text-indigo-300">Sabtu • Simulasi Tryout CAT</span>
+                  <span class="text-xs font-mono text-indigo-600 dark:text-indigo-400">09:00 – 10:40</span>
+                </div>
+                <p class="text-xs text-slate-600 dark:text-slate-300">Kerjakan 1 paket Tryout SKD/SKB penuh (100 menit) dengan suasana tenang, lalu istirahat total di sore hari.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-100 dark:border-emerald-900/50">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-xs font-semibold text-emerald-700 dark:text-emerald-300">Minggu • Evaluasi & Istirahat</span>
+                  <span class="text-xs font-mono text-emerald-600 dark:text-emerald-400">09:30 – 11:00</span>
+                </div>
+                <p class="text-xs text-slate-600 dark:text-slate-300">Review kesalahan tryout (90 menit) dan catat pola soal lemah. Sisanya gunakan untuk istirahat agar siap bekerja Senin.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reminder & Focus Timer Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        
+        <!-- Reminder & Calendar Export Card -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5">
+          <div>
+            <h3 class="text-base font-semibold text-slate-900 dark:text-white">🔔 Sistem Pengingat & Ekspor Kalender</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Aktifkan notifikasi browser agar diingatkan tepat saat sesi belajar tiba.</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/70 flex items-center justify-between gap-4">
+            <div>
+              <p class="text-sm font-medium text-slate-800 dark:text-slate-100">Notifikasi Browser</p>
+              <p id="notif-status-text" class="text-xs text-slate-500 dark:text-slate-400">Belum diaktifkan</p>
+            </div>
+            <button id="btn-enable-notif" type="button"
+              class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium transition-colors shrink-0">
+              Aktifkan
+            </button>
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+            <button id="btn-test-reminder" type="button"
+              class="flex-1 min-w-[160px] px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 transition-colors flex items-center justify-center gap-2">
+              <span>🎵</span> Tes Pengingat
+            </button>
+            <button id="btn-export-ics" type="button"
+              class="flex-1 min-w-[180px] px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-medium transition-colors flex items-center justify-center gap-2">
+              <span>📲</span> Ekspor ke Kalender HP (.ics)
+            </button>
+          </div>
+          <p class="text-[11px] text-slate-400 dark:text-slate-500 leading-relaxed">
+            File <code class="px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800">.ics</code> berisi seluruh 18 tahapan resmi CASN 2026 dan dapat langsung diimpor ke Apple Calendar (iPhone) atau Google Calendar.
+          </p>
+        </div>
+
+        <!-- Integrated Focus Timer Card -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-base font-semibold text-slate-900 dark:text-white">⏳ Timer Fokus Belajar</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Jaga konsentrasi tanpa terganggu notifikasi lain.</p>
+            </div>
+            <span id="timer-status-badge" class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Siap</span>
+          </div>
+
+          <!-- Timer Modes -->
+          <div class="grid grid-cols-3 gap-2">
+            <button data-timer-mode="pomodoro" class="timer-mode-btn px-3 py-2 rounded-xl text-xs font-medium border transition-colors">
+              Pomodoro<br><span class="text-[10px] opacity-75">25 / 5 mnt</span>
+            </button>
+            <button data-timer-mode="micro" class="timer-mode-btn px-3 py-2 rounded-xl text-xs font-medium border transition-colors">
+              Micro-Drill<br><span class="text-[10px] opacity-75">20 mnt</span>
+            </button>
+            <button data-timer-mode="cat" class="timer-mode-btn px-3 py-2 rounded-xl text-xs font-medium border transition-colors">
+              Simulasi CAT<br><span class="text-[10px] opacity-75">100 mnt</span>
+            </button>
+          </div>
+
+          <!-- Timer Display -->
+          <div class="text-center py-3">
+            <div id="timer-display" class="text-5xl sm:text-6xl font-bold tracking-tight font-mono text-slate-900 dark:text-white">
+              25:00
+            </div>
+            <p id="timer-label" class="text-xs text-slate-500 dark:text-slate-400 mt-2">Sesi Fokus Pomodoro</p>
+          </div>
+
+          <!-- Timer Controls -->
+          <div class="flex items-center justify-center gap-3">
+            <button id="btn-timer-toggle" type="button"
+              class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium transition-colors min-w-[120px]">
+              Mulai
+            </button>
+            <button id="btn-timer-reset" type="button"
+              class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm font-medium transition-colors">
+              Reset
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: TIMELINE RESMI BKN ==================== -->
+    <section id="tab-timeline" class="tab-panel hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-semibold text-slate-900 dark:text-white">Timeline Resmi Seleksi CPNS 2026</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Berdasarkan Surat Kepala BKN No. 9002/B-KS.04.01/SD/K/2026</p>
+          </div>
+          <button id="btn-export-ics-2" type="button"
+            class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 transition-colors self-start sm:self-auto">
+            📲 Unduh Jadwal (.ics)
+          </button>
+        </div>
+
+        <div id="bkn-timeline-list" class="space-y-3">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: PROGRES & TRYOUT ==================== -->
+    <section id="tab-progres" class="tab-panel hidden space-y-6">
+      
+      <!-- Summary Stats -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm">
+          <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Streak Belajar Harian</p>
+          <p id="stat-streak" class="text-3xl font-bold text-amber-500 mt-1">0 Hari</p>
+          <p class="text-xs text-slate-400 dark:text-slate-500 mt-1">Konsistensi adalah kunci pekerja</p>
+        </div>
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm">
+          <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Total Sesi Selesai</p>
+          <p id="stat-sessions" class="text-3xl font-bold text-indigo-600 dark:text-indigo-400 mt-1">0 Sesi</p>
+          <p class="text-xs text-slate-400 dark:text-slate-500 mt-1">Akumulasi checklist harian</p>
+        </div>
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm">
+          <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Skor Tryout SKD Tertinggi</p>
+          <p id="stat-best-score" class="text-3xl font-bold text-emerald-600 dark:text-emerald-400 mt-1">-</p>
+          <p id="stat-best-status" class="text-xs text-slate-400 dark:text-slate-500 mt-1">Passing Grade: TWK 65, TIU 80, TKP 166</p>
+        </div>
+      </div>
+
+      <!-- Tryout Input & Chart Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- Form Add Tryout (5 cols) -->
+        <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+          <div>
+            <h3 class="text-base font-semibold text-slate-900 dark:text-white">Catat Skor Tryout SKD</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Passing Grade Umum: TWK ≥ 65 • TIU ≥ 80 • TKP ≥ 166</p>
+          </div>
+          <form id="tryout-form" class="space-y-3.5">
+            <div>
+              <label for="to-name" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Nama Tryout / Paket</label>
+              <input id="to-name" type="text" required placeholder="Contoh: Tryout SKD #1"
+                class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40" />
+            </div>
+            <div>
+              <label for="to-date" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Tanggal</label>
+              <input id="to-date" type="date" required
+                class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40" />
+            </div>
+            <div class="grid grid-cols-3 gap-3">
+              <div>
+                <label for="to-twk" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">TWK (Maks 150)</label>
+                <input id="to-twk" type="number" min="0" max="150" required placeholder="85"
+                  class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40" />
+              </div>
+              <div>
+                <label for="to-tiu" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">TIU (Maks 175)</label>
+                <input id="to-tiu" type="number" min="0" max="175" required placeholder="110"
+                  class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40" />
+              </div>
+              <div>
+                <label for="to-tkp" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">TKP (Maks 225)</label>
+                <input id="to-tkp" type="number" min="0" max="225" required placeholder="185"
+                  class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40" />
+              </div>
+            </div>
+            <button type="submit"
+              class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium transition-colors">
+              Simpan Skor Tryout
+            </button>
+          </form>
+        </div>
+
+        <!-- Chart & History (7 cols) -->
+        <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-semibold text-slate-900 dark:text-white">Riwayat & Grafik Skor SKD</h3>
+            <span class="text-xs text-slate-400 dark:text-slate-500">Maksimal 550</span>
+          </div>
+
+          <!-- Visual Bar Chart -->
+          <div id="tryout-chart" class="space-y-3">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- History Table -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
+                  <th class="py-2 pr-3 font-medium">Tryout</th>
+                  <th class="py-2 px-2 font-medium text-center">TWK</th>
+                  <th class="py-2 px-2 font-medium text-center">TIU</th>
+                  <th class="py-2 px-2 font-medium text-center">TKP</th>
+                  <th class="py-2 px-2 font-medium text-center">Total</th>
+                  <th class="py-2 pl-2 font-medium text-right">Status</th>
+                  <th class="py-2 pl-2"></th>
+                </tr>
+              </thead>
+              <tbody id="tryout-table-body" class="divide-y divide-slate-100 dark:divide-slate-800/70">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center text-xs text-slate-400 dark:text-slate-500">
+    Dirancang khusus untuk pejuang CPNS 2026 yang belajar di sela kesibukan kerja. Semua data tersimpan lokal di browser Anda.
+  </footer>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // ==========================================
+      // 1. DATA & CONSTANTS
+      // ==========================================
+      const STORAGE_KEY = 'cpns2026_worker_planner_v1';
+
+      // Reference Today Date (uses real date, defaults to 2026-12-27 if outside range or uses actual local date)
+      const now = new Date();
+      const TODAY_STR = formatDateISO(now);
+
+      // Official BKN Schedule (Surat Kepala BKN No. 9002/B-KS.04.01/SD/K/2026)
+      const BKN_STAGES = [
+        { id: 1,  name: 'Pendaftaran Seleksi CPNS', start: '2026-11-27', end: '2026-12-27', color: 'sky', category: 'Administrasi' },
+        { id: 2,  name: 'Seleksi Administrasi', start: '2026-11-27', end: '2027-01-04', color: 'sky', category: 'Administrasi' },
+        { id: 3,  name: 'Pengumuman Hasil Seleksi Administrasi', start: '2027-01-05', end: '2027-01-08', color: 'sky', category: 'Administrasi' },
+        { id: 4,  name: 'Masa Sanggah Administrasi', start: '2027-01-09', end: '2027-01-11', color: 'sky', category: 'Administrasi' },
+        { id: 5,  name: 'Pengumuman Pasca Sanggah Administrasi', start: '2027-01-14', end: '2027-01-16', color: 'sky', category: 'Administrasi' },
+        { id: 6,  name: 'Pemetaan & Penjadwalan SKD', start: '2027-01-17', end: '2027-01-26', color: 'amber', category: 'SKD' },
+        { id: 7,  name: 'Pengumuman Daftar Peserta, Waktu & Tempat SKD', start: '2027-01-27', end: '2027-02-01', color: 'amber', category: 'SKD' },
+        { id: 8,  name: 'Pelaksanaan SKD CPNS (CAT BKN)', start: '2027-02-02', end: '2027-02-21', color: 'rose', category: 'SKD' },
+        { id: 9,  name: 'Pengumuman Hasil SKD', start: '2027-03-01', end: '2027-03-07', color: 'amber', category: 'SKD' },
+        { id: 10, name: 'Pemetaan & Pemilihan Titik Lokasi SKB CAT', start: '2027-03-16', end: '2027-03-20', color: 'violet', category: 'SKB' },
+        { id: 11, name: 'Pengumuman Jadwal SKB CAT', start: '2027-03-24', end: '2027-03-29', color: 'violet', category: 'SKB' },
+        { id: 12, name: 'Pelaksanaan SKB CPNS (CAT)', start: '2027-03-30', end: '2027-04-06', color: 'violet', category: 'SKB' },
+        { id: 13, name: 'Pelaksanaan SKB Non-CAT', start: '2027-04-03', end: '2027-04-12', color: 'violet', category: 'SKB' },
+        { id: 14, name: 'Pengumuman Hasil Akhir CPNS', start: '2027-04-15', end: '2027-04-20', color: 'emerald', category: 'Akhir & DRH' },
+        { id: 15, name: 'Masa Sanggah Hasil Akhir', start: '2027-04-21', end: '2027-04-23', color: 'emerald', category: 'Akhir & DRH' },
+        { id: 16, name: 'Pengumuman Pasca Sanggah Akhir', start: '2027-04-29', end: '2027-05-02', color: 'emerald', category: 'Akhir & DRH' },
+        { id: 17, name: 'Pengisian DRH NIP CPNS', start: '2027-05-03', end: '2027-05-17', color: 'emerald', category: 'Akhir & DRH' },
+        { id: 18, name: 'Usul Penetapan NIP CPNS', start: '2027-05-08', end: '2027-05-22', color: 'emerald', category: 'Akhir & DRH' }
+      ];
+
+      // Key Countdown Milestones
+      const COUNTDOWN_TARGETS = [
+        { title: 'Pengumuman Administrasi', date: '2027-01-05', subtitle: '5 Januari 2027', accent: 'sky' },
+        { title: 'Pelaksanaan SKD CAT BKN', date: '2027-02-02', subtitle: '2 Februari 2027', accent: 'rose' },
+        { title: 'Pelaksanaan SKB CAT', date: '2027-03-30', subtitle: '30 Maret 2027', accent: 'violet' }
+      ];
+
+      // 16 Authentic & Grounded Motivational Quotes
+      const QUOTES = [
+        { text: 'Kurang cerdas dapat diperbaiki dengan belajar, kurang cakap dapat dihilangkan dengan pengalaman. Namun tidak jujur itu sulit diperbaiki.', author: 'Mohammad Hatta' },
+        { text: 'Satu jam yang tenang di sela kesibukan kerja jauh lebih berharga daripada rencana besar yang tak pernah dimulai.', author: 'Pengingat Pejuang CPNS' },
+        { text: 'Kamu tidak perlu belajar sepuluh jam sehari; kamu hanya perlu hadir untuk dirimu sendiri setiap hari, meski sedang lelah.', author: 'Catatan Pekerja' },
+        { text: 'Integritas dibangun dari kebiasaan kecil: menepati janji belajar hari ini adalah latihan pertama menjadi abdi negara yang amanah.', author: 'Refleksi Pengabdian' },
+        { text: 'Rasa lelah setelah bekerja itu nyata, tetapi penyesalan karena tidak mencoba jauh lebih berat. Ambil napas, lalu kerjakan 15 soal saja.', author: 'Pengingat Pejuang CPNS' },
+        { text: 'Keberhasilan bukan milik orang yang paling banyak waktu luangnya, melainkan milik mereka yang paling bijak menjaga waktunya.', author: 'Catatan Pekerja' },
+        { text: 'Ilmu yang dicicil sedikit demi sedikit dengan sabar akan menetap lebih kuat daripada hafalan semalam yang tergesa-gesa.', author: 'Prinsip Belajar' },
+        { text: 'Setiap lembar soal yang kamu pahami malam ini adalah investasi ketenangan saat duduk di depan layar CAT nanti.', author: 'Pengingat Pejuang CPNS' },
+        { text: 'Bekerja sambil belajar memang menguras tenaga, namun di situlah mental tangguh dan disiplin waktumu sedang ditempa.', author: 'Catatan Pekerja' },
+        { text: 'Jangan bandingkan kecepatanmu dengan orang yang punya waktu penuh. Fokus saja pada konsistensimu dari hari ke hari.', author: 'Pengingat Pejuang CPNS' },
+        { text: 'Pelayanan publik yang baik dimulai dari pribadi yang mau terus belajar, teliti, dan jujur pada prosesnya sendiri.', author: 'Refleksi Pengabdian' },
+        { text: 'Ketika motivasi menurun, biarkan jadwal yang membimbingmu. Duduk, buka catatan, dan mulai lima menit pertama.', author: 'Prinsip Belajar' },
+        { text: 'Istirahat bukan tanda kemalasan; istirahat adalah bagian dari strategi agar kamu tetap waras dan konsisten sampai garis akhir.', author: 'Catatan Pekerja' },
+        { text: 'Tidak ada usaha yang benar-benar sia-sia. Jika belum terlihat hari ini, ia sedang membentuk ketajaman berpikirmu untuk hari ujian.', author: 'Pengingat Pejuang CPNS' },
+        { text: 'Mengabdi kepada negeri bukan hanya soal lulus seleksi, tetapi tentang menyiapkan diri sebaik mungkin agar layak dipercaya.', author: 'Refleksi Pengabdian' },
+        { text: 'Hari ini cukup selesaikan target kecilmu. Esok kita ulangi lagi. Begitulah cara gunung yang tinggi didaki.', author: 'Catatan Pekerja' }
+      ];
+
+      // 3 Work-Study Patterns
+      const PATTERNS = {
+        seimbang: {
+          id: 'seimbang',
+          name: 'Pola Seimbang',
+          summary: 'Pagi + Siang + Malam • ±2 Jam/Hari',
+          desc: 'Cocok untuk pekerja 08.00–17.00 yang ingin membagi beban belajar agar tidak jenuh.',
+          sessions: [
+            { id: 's1', title: 'Sesi Pagi (45 mnt)', desc: 'Baca materi & konsep TWK/Regulasi', time: '05:30', end: '06:15' },
+            { id: 's2', title: 'Micro-Drill Siang (20 mnt)', desc: '15 soal cepat TKP/TIU saat istirahat kantor', time: '12:30', end: '12:50' },
+            { id: 's3', title: 'Sesi Malam (60 mnt)', desc: 'Latihan soal & pembahasan mendalam', time: '20:00', end: '21:00' }
+          ]
+        },
+        malam: {
+          id: 'malam',
+          name: 'Pola Fokus Malam',
+          summary: 'Siang + Malam • ±2 Jam/Hari',
+          desc: 'Ideal jika pagi hari Anda sangat sibuk dengan persiapan kerja atau perjalanan jauh.',
+          sessions: [
+            { id: 's1', title: 'Micro-Drill Siang (20 mnt)', desc: '15 soal cepat TKP/TIU di jam istirahat', time: '12:30', end: '12:50' },
+            { id: 's2', title: 'Fokus Malam (105 mnt)', desc: 'Pendalaman materi & drill soal intensif', time: '19:30', end: '21:15' }
+          ]
+        },
+        subuh: {
+          id: 'subuh',
+          name: 'Pola Subuh Warrior',
+          summary: 'Pagi Fokus + Review Malam • ±1 Jam 45 Mnt',
+          desc: 'Terbaik bagi Anda yang otaknya paling segar di pagi buta sebelum aktivitas kantor.',
+          sessions: [
+            { id: 's1', title: 'Fokus Subuh (75 mnt)', desc: 'Materi berat (TIU/TWK/SKB) saat suasana hening', time: '04:45', end: '06:00' },
+            { id: 's2', title: 'Review Malam (30 mnt)', desc: 'Review ringan, flashcard & catatan salah', time: '20:00', end: '20:30' }
+          ]
+        }
+      };
+
+      // Calendar Months Available (Dec 2026 – May 2027)
+      const CALENDAR_MONTHS = [
+        { year: 2026, month: 11, label: 'Des 2026', full: 'Desember 2026' },
+        { year: 2027, month: 0,  label: 'Jan 2027', full: 'Januari 2027' },
+        { year: 2027, month: 1,  label: 'Feb 2027', full: 'Februari 2027' },
+        { year: 2027, month: 2,  label: 'Mar 2027', full: 'Maret 2027' },
+        { year: 2027, month: 3,  label: 'Apr 2027', full: 'April 2027' },
+        { year: 2027, month: 4,  label: 'Mei 2027', full: 'Mei 2027' }
+      ];
+
+      // ==========================================
+      // 2. STATE MANAGEMENT (localStorage)
+      // ==========================================
+      const defaultState = {
+        theme: window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
+        activeTab: 'kalender',
+        selectedMonthIdx: 0, // Dec 2026
+        selectedDate: TODAY_STR >= '2026-12-01' && TODAY_STR <= '2027-05-31' ? TODAY_STR : '2026-12-27',
+        patternId: 'seimbang',
+        customTimes: {}, // { 'seimbang_s1': '05:30', ... }
+        checklists: {},  // { '2026-12-27': { s1: true, s2: false } }
+        notes: {},       // { '2026-12-27': 'Catatan...' }
+        quoteIdx: 0,
+        favQuotes: [],   // [0, 3, ...]
+        notifEnabled: false,
+        tryouts: []      // [{ id, name, date, twk, tiu, tkp }]
+      };
+
+      let state = loadState();
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { ...defaultState };
+          return { ...defaultState, ...JSON.parse(raw) };
+        } catch (e) {
+          return { ...defaultState };
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          console.error('Gagal menyimpan ke localStorage:', e);
+        }
+      }
+
+      // ==========================================
+      // 3. HELPER FUNCTIONS
+      // ==========================================
+      function formatDateISO(dateObj) {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+        const d = String(dateObj.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function parseDateISO(str) {
+        const [y, m, d] = str.split('-').map(Number);
+        return new Date(y, m - 1, d);
+      }
+
+      function formatDateIndo(str) {
+        const date = parseDateISO(str);
+        return date.toLocaleDateString('id-ID', {
+          weekday: 'long',
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        });
+      }
+
+      function getDaysDiff(fromStr, toStr) {
+        const d1 = parseDateISO(fromStr);
+        const d2 = parseDateISO(toStr);
+        return Math.ceil((d2 - d1) / (1000 * 60 * 60 * 24));
+      }
+
+      function getBknStagesForDate(dateStr) {
+        return BKN_STAGES.filter(s => dateStr >= s.start && dateStr <= s.end);
+      }
+
+      function getStudyPhaseAndTopic(dateStr) {
+        const d = parseDateISO(dateStr);
+        const dayOfWeek = d.getDay(); // 0=Sun, 6=Sat
+        const dayNum = d.getDate();
+
+        if (dateStr <= '2027-01-16') {
+          const topics = [
+            { t: 'TWK: Nasionalisme, Integritas & Bela Negara', tip: 'Pahami studi kasus implementasi nilai Pancasila dalam pekerjaan sehari-hari.' },
+            { t: 'TIU: Silogisme, Analogi & Penalaran Logis', tip: 'Gunakan metode eliminasi cepat untuk menghemat waktu saat CAT.' },
+            { t: 'TKP: Pelayanan Publik & Jejaring Kerja', tip: 'Pilih jawaban yang paling proaktif, solutif, dan berorientasi pada masyarakat.' },
+            { t: 'TWK: Pilar Negara (UUD 1945, NKRI, Bhinneka)', tip: 'Fokus pada pasal-pasal krusial dan wewenang lembaga negara.' },
+            { t: 'TIU: Deret Angka, Berhitung Cepat & Perbandingan', tip: 'Latih kecepatan berhitung tanpa kalkulator selama 20 menit.' }
+          ];
+          const pick = dayOfWeek === 6
+            ? { t: 'Simulasi Tryout SKD #1 (100 Menit)', tip: 'Biasakan manajemen waktu: 30 mnt TWK, 35 mnt TIU, 35 mnt TKP.' }
+            : dayOfWeek === 0
+            ? { t: 'Evaluasi Tryout & Istirahat Mental', tip: 'Catat 10 soal yang salah kemarin, lalu tutup buku dan beristirahat.' }
+            : topics[dayNum % topics.length];
+          return { phase: 'Fase 1: Fondasi SKD (TWK, TIU, TKP)', topic: pick.t, tip: pick.tip };
+        }
+        if (dateStr <= '2027-02-01') {
+          const pick = dayOfWeek === 6
+            ? { t: 'Tryout Intensif SKD (Target di atas Passing Grade)', tip: 'Simulasikan kondisi ujian nyata tanpa gangguan HP.' }
+            : dayOfWeek === 0
+            ? { t: 'Bedah Kesalahan Tryout & Pemulihan', tip: 'Fokus memperbaiki sub-tes dengan skor paling dekat batas Passing Grade.' }
+            : { t: 'Drill Cepat SKD (Timer 20–30 Menit/Sub-tes)', tip: 'Latih akurasi dan kecepatan membaca soal panjang TKP & TWK.' };
+          return { phase: 'Fase 2: Drill Cepat & Tryout Intensif SKD', topic: pick.t, tip: pick.tip };
+        }
+        if (dateStr <= '2027-02-21') {
+          return {
+            phase: 'Fase 3: Pelaksanaan SKD & Review Ringan',
+            topic: 'Review Ringan, Jaga Stamina & Persiapan Dokumen Ujian',
+            tip: 'Hindari begadang. Cukup baca ringkasan rumus TIU, catatan salah, dan pastikan kartu ujian serta KTP siap.'
+          };
+        }
+        if (dateStr <= '2027-03-29') {
+          const topics = [
+            { t: 'SKB: Riset Kisi-Kisi & PermenPANRB Jabatan', tip: 'Petakan kompetensi teknis jabatan yang dilamar secara terstruktur.' },
+            { t: 'SKB: Pendalaman Regulasi & Kebijakan Instansi', tip: 'Buat ringkasan poin penting UU/PP terkait bidang kerja Anda.' },
+            { t: 'SKB: Studi Kasus & Latihan Soal Teknis CAT', tip: 'Hubungkan teori dengan pengalaman praktis di dunia kerja.' }
+          ];
+          const pick = dayOfWeek === 6
+            ? { t: 'Simulasi Tryout CAT SKB (100 Menit)', tip: 'Uji penguasaan materi teknis jabatan secara menyeluruh.' }
+            : dayOfWeek === 0
+            ? { t: 'Evaluasi Materi SKB & Istirahat', tip: 'Perkuat bab yang belum dikuasai, lalu beri waktu istirahat bagi tubuh.' }
+            : topics[dayNum % topics.length];
+          return { phase: 'Fase 4: Persiapan SKB (Riset & Latihan CAT)', topic: pick.t, tip: pick.tip };
+        }
+        if (dateStr <= '2027-04-12') {
+          return {
+            phase: 'Fase 5: Pelaksanaan SKB CAT & Non-CAT',
+            topic: 'Pemantapan Akhir SKB & Latihan Wawancara/Microteaching',
+            tip: 'Jaga ketenangan, latih penyampaian yang terstruktur, dan pastikan jadwal serta lokasi SKB terkonfirmasi.'
+          };
+        }
+        return {
+          phase: 'Fase 6: Pengumuman & Pemberkasan DRH',
+          topic: 'Cek Pengumuman & Siapkan Berkas DRH NIP',
+          tip: 'Siapkan SKCK, surat sehat jasmani/rohani, bebas narkoba, ijazah asli, dan pantau portal SSCASN secara berkala.'
+        };
+      }
+
+      function getSessionsForDate(dateStr) {
+        const d = parseDateISO(dateStr);
+        const dow = d.getDay();
+        if (dow === 6) {
+          return [
+            { id: 'sat1', title: 'Simulasi Tryout CAT (100 mnt)', desc: '09:00 – 10:40 • Kerjakan penuh tanpa jeda', time: '09:00' },
+            { id: 'sat2', title: 'Catat Skor & Istirahat', desc: 'Masukkan skor ke tab Progres, lalu istirahat', time: '11:00' }
+          ];
+        }
+        if (dow === 0) {
+          return [
+            { id: 'sun1', title: 'Evaluasi Kesalahan Tryout (90 mnt)', desc: '09:30 – 11:00 • Bedah soal yang salah', time: '09:30' },
+            { id: 'sun2', title: 'Pemulihan & Persiapan Kerja', desc: 'Istirahat cukup agar tidak burnout', time: '14:00' }
+          ];
+        }
+        const pattern = PATTERNS[state.patternId] || PATTERNS.seimbang;
+        return pattern.sessions.map(s => {
+          const customTime = state.customTimes[`${pattern.id}_${s.id}`] || s.time;
+          return {
+            id: s.id,
+            title: s.title,
+            desc: `${customTime} • ${s.desc}`,
+            time: customTime
+          };
+        });
+      }
+
+      function isDateCompleted(dateStr) {
+        const sessions = getSessionsForDate(dateStr);
+        const dayChecks = state.checklists[dateStr] || {};
+        if (sessions.length === 0) return false;
+        return sessions.every(s => Boolean(dayChecks[s.id]));
+      }
+
+      function calculateStreak() {
+        let streak = 0;
+        let checkDate = parseDateISO(TODAY_STR);
+        // If today is not yet completed, check from yesterday
+        if (!isDateCompleted(formatDateISO(checkDate))) {
+          checkDate.setDate(checkDate.getDate() - 1);
+        }
+        while (isDateCompleted(formatDateISO(checkDate))) {
+          streak++;
+          checkDate.setDate(checkDate.getDate() - 1);
+        }
+        return streak;
+      }
+
+      function countTotalCompletedSessions() {
+        let total = 0;
+        Object.values(state.checklists).forEach(dayObj => {
+          Object.values(dayObj).forEach(val => {
+            if (val) total++;
+          });
+        });
+        return total;
+      }
+
+      // ==========================================
+      // 4. AUDIO CHIME & TOAST NOTIFICATIONS
+      // ==========================================
+      function playGentleChime() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const nowTime = ctx.currentTime;
+          [523.25, 659.25, 783.99].forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, nowTime + idx * 0.14);
+            gain.gain.setValueAtTime(0.001, nowTime + idx * 0.14);
+            gain.gain.exponentialRampToValueAtTime(0.12, nowTime + idx * 0.14 + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.0001, nowTime + idx * 0.14 + 0.8);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(nowTime + idx * 0.14);
+            osc.stop(nowTime + idx * 0.14 + 0.85);
+          });
+        } catch (e) {
+          // Ignore audio errors if blocked
+        }
+      }
+
+      function showToast(title, message, type = 'info') {
+        const container = document.getElementById('toast-container');
+        const el = document.createElement('div');
+        const borderClass = type === 'success'
+          ? 'border-emerald-500/40 bg-white dark:bg-slate-900'
+          : 'border-indigo-500/40 bg-white dark:bg-slate-900';
+        el.className = `pointer-events-auto p-4 rounded-2xl border ${borderClass} shadow-lg flex items-start gap-3 transition-all duration-300 transform translate-y-2 opacity-0`;
+        el.innerHTML = `
+          <div class="text-lg shrink-0">${type === 'success' ? '✅' : '🔔'}</div>
+          <div class="min-w-0 flex-1">
+            <p class="text-xs font-semibold text-slate-900 dark:text-white">${title}</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">${message}</p>
+          </div>
+          <button type="button" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xs p-1">✕</button>
+        `;
+        el.querySelector('button').addEventListener('click', () => el.remove());
+        container.appendChild(el);
+        requestAnimationFrame(() => {
+          el.classList.remove('translate-y-2', 'opacity-0');
+        });
+        setTimeout(() => {
+          el.classList.add('opacity-0', 'translate-y-2');
+          setTimeout(() => el.remove(), 300);
+        }, 5500);
+      }
+
+      // ==========================================
+      // 5. RENDER FUNCTIONS
+      // ==========================================
+      function applyTheme() {
+        const html = document.documentElement;
+        const sun = document.getElementById('icon-sun');
+        const moon = document.getElementById('icon-moon');
+        if (state.theme === 'dark') {
+          html.classList.add('dark');
+          sun.classList.remove('hidden');
+          moon.classList.add('hidden');
+        } else {
+          html.classList.remove('dark');
+          sun.classList.add('hidden');
+          moon.classList.remove('hidden');
+        }
+      }
+
+      function renderQuote() {
+        const q = QUOTES[state.quoteIdx % QUOTES.length];
+        document.getElementById('quote-text').textContent = `"${q.text}"`;
+        document.getElementById('quote-author').textContent = `— ${q.author}`;
+        const isFav = state.favQuotes.includes(state.quoteIdx);
+        document.getElementById('fav-quote-icon').textContent = isFav ? '❤️' : '🤍';
+        document.getElementById('fav-quote-label').textContent = isFav ? 'Tersimpan' : 'Simpan Favorit';
+      }
+
+      function renderCountdowns() {
+        document.getElementById('today-date-display').textContent = formatDateIndo(TODAY_STR);
+        const grid = document.getElementById('countdown-grid');
+        const colorMap = {
+          sky: 'text-sky-600 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/50 border-sky-200/70 dark:border-sky-800/50',
+          rose: 'text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/50 border-rose-200/70 dark:border-rose-800/50',
+          violet: 'text-violet-600 dark:text-violet-400 bg-violet-50 dark:bg-violet-950/50 border-violet-200/70 dark:border-violet-800/50'
+        };
+
+        grid.innerHTML = COUNTDOWN_TARGETS.map(item => {
+          const diff = getDaysDiff(TODAY_STR, item.date);
+          const badgeText = diff > 0 ? `H-${diff}` : diff === 0 ? 'Hari Ini' : 'Telah Lewat';
+          return `
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-sm flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <p class="text-xs font-medium text-slate-500 dark:text-slate-400 truncate">${item.title}</p>
+                <p class="text-xs text-slate-400 dark:text-slate-500 mt-0.5">${item.subtitle}</p>
+              </div>
+              <div class="px-3 py-1.5 rounded-xl border text-sm sm:text-base font-bold shrink-0 ${colorMap[item.accent]}">
+                ${badgeText}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderTabs() {
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+          const isActive = btn.dataset.tab === state.activeTab;
+          btn.className = isActive
+            ? 'tab-btn flex-1 min-w-[140px] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 bg-indigo-600 text-white shadow-sm'
+            : 'tab-btn flex-1 min-w-[140px] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all flex items-center justify-center gap-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800';
+        });
+        document.querySelectorAll('.tab-panel').forEach(panel => {
+          panel.classList.toggle('hidden', panel.id !== `tab-${state.activeTab}`);
+        });
+      }
+
+      function renderCalendar() {
+        const mInfo = CALENDAR_MONTHS[state.selectedMonthIdx];
+        document.getElementById('calendar-month-title').textContent = mInfo.full;
+
+        // Month pills
+        const pillsEl = document.getElementById('month-pills');
+        pillsEl.innerHTML = CALENDAR_MONTHS.map((m, idx) => `
+          <button type="button" data-month-idx="${idx}"
+            class="px-3 py-1.5 rounded-lg text-xs font-medium shrink-0 transition-colors ${idx === state.selectedMonthIdx
+              ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300'
+              : 'text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+            ${m.label}
+          </button>
+        `).join('');
+
+        pillsEl.querySelectorAll('button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.selectedMonthIdx = Number(btn.dataset.monthIdx);
+            saveState();
+            renderCalendar();
+          });
+        });
+
+        // Build calendar grid (Monday start)
+        const firstDay = new Date(mInfo.year, mInfo.month, 1);
+        const lastDay = new Date(mInfo.year, mInfo.month + 1, 0);
+        const startOffset = (firstDay.getDay() + 6) % 7; // Mon=0 ... Sun=6
+        const totalDays = lastDay.getDate();
+
+        const dotColorMap = {
+          sky: 'bg-sky-500',
+          amber: 'bg-amber-500',
+          rose: 'bg-rose-500',
+          violet: 'bg-violet-500',
+          emerald: 'bg-emerald-500'
+        };
+
+        let html = '';
+        for (let i = 0; i < startOffset; i++) {
+          html += `<div class="h-14 sm:h-16 rounded-xl bg-slate-50/50 dark:bg-slate-800/20"></div>`;
+        }
+
+        for (let day = 1; day <= totalDays; day++) {
+          const dateStr = `${mInfo.year}-${String(mInfo.month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+          const isSelected = dateStr === state.selectedDate;
+          const isToday = dateStr === TODAY_STR;
+          const stages = getBknStagesForDate(dateStr);
+          const completed = isDateCompleted(dateStr);
+
+          // Unique color dots for this date
+          const uniqueColors = [...new Set(stages.map(s => s.color))].slice(0, 3);
+          const dotsHtml = uniqueColors.map(c => `<span class="w-1.5 h-1.5 rounded-full ${dotColorMap[c]}"></span>`).join('');
+
+          html += `
+            <button type="button" data-date="${dateStr}"
+              class="relative h-14 sm:h-16 p-1.5 sm:p-2 rounded-xl border text-left flex flex-col justify-between transition-all
+              ${isSelected
+                ? 'border-indigo-600 bg-indigo-50/70 dark:bg-indigo-950/50 ring-2 ring-indigo-500/30'
+                : 'border-slate-200/70 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700 bg-white dark:bg-slate-900'}">
+              <div class="flex items-center justify-between w-full">
+                <span class="text-xs sm:text-sm font-semibold ${isToday
+                  ? 'w-6 h-6 rounded-full bg-indigo-600 text-white flex items-center justify-center'
+                  : 'text-slate-700 dark:text-slate-200'}">
+                  ${day}
+                </span>
+                ${completed ? `<span class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400" title="Target selesai">✓</span>` : ''}
+              </div>
+              <div class="flex items-center gap-1 mt-auto">
+                ${dotsHtml}
+              </div>
+            </button>
+          `;
+        }
+
+        const gridEl = document.getElementById('calendar-grid');
+        gridEl.innerHTML = html;
+        gridEl.querySelectorAll('button[data-date]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.selectedDate = btn.dataset.date;
+            saveState();
+            renderCalendar();
+            renderDailyDetail();
+          });
+        });
+      }
+
+      function renderDailyDetail() {
+        const dateStr = state.selectedDate;
+        const d = parseDateISO(dateStr);
+        const isWeekend = d.getDay() === 0 || d.getDay() === 6;
+
+        document.getElementById('detail-day-type').textContent = isWeekend ? 'Akhir Pekan (Tryout & Pemulihan)' : 'Hari Kerja (Jadwal Pekerja)';
+        document.getElementById('detail-date-title').textContent = formatDateIndo(dateStr);
+
+        const phaseInfo = getStudyPhaseAndTopic(dateStr);
+        document.getElementById('detail-phase-label').textContent = phaseInfo.phase;
+        document.getElementById('detail-study-topic').textContent = phaseInfo.topic;
+        document.getElementById('detail-study-tip').textContent = phaseInfo.tip;
+        document.getElementById('detail-pattern-badge').textContent = isWeekend ? 'Jadwal Akhir Pekan' : PATTERNS[state.patternId].name;
+
+        // BKN Events
+        const stages = getBknStagesForDate(dateStr);
+        const bknEl = document.getElementById('detail-bkn-events');
+        const badgeColor = {
+          sky: 'bg-sky-50 text-sky-700 border-sky-200/70 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800/50',
+          amber: 'bg-amber-50 text-amber-700 border-amber-200/70 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800/50',
+          rose: 'bg-rose-50 text-rose-700 border-rose-200/70 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-800/50',
+          violet: 'bg-violet-50 text-violet-700 border-violet-200/70 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800/50',
+          emerald: 'bg-emerald-50 text-emerald-700 border-emerald-200/70 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/50'
+        };
+
+        if (stages.length === 0) {
+          bknEl.innerHTML = `<p class="text-xs text-slate-400 dark:text-slate-500 italic">Tidak ada jadwal khusus BKN hari ini — fokus konsistensi belajar.</p>`;
+        } else {
+          bknEl.innerHTML = stages.map(s => `
+            <div class="px-3 py-2 rounded-xl border text-xs font-medium ${badgeColor[s.color]}">
+              ${s.name}
+            </div>
+          `).join('');
+        }
+
+        // Checklist
+        const sessions = getSessionsForDate(dateStr);
+        const dayChecks = state.checklists[dateStr] || {};
+        const doneCount = sessions.filter(s => Boolean(dayChecks[s.id])).length;
+        document.getElementById('detail-checklist-progress').textContent = `${doneCount}/${sessions.length}`;
+        document.getElementById('detail-completion-badge').classList.toggle('hidden', doneCount !== sessions.length || sessions.length === 0);
+
+        const checklistEl = document.getElementById('detail-checklist');
+        checklistEl.innerHTML = sessions.map(s => {
+          const checked = Boolean(dayChecks[s.id]);
+          return `
+            <label class="flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-colors ${checked
+              ? 'bg-emerald-50/60 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-900/50'
+              : 'bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50'}">
+              <input type="checkbox" data-session-id="${s.id}" ${checked ? 'checked' : ''}
+                class="mt-0.5 w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+              <div class="min-w-0 flex-1">
+                <p class="text-xs sm:text-sm font-medium ${checked ? 'line-through text-slate-400 dark:text-slate-500' : 'text-slate-800 dark:text-slate-100'}">${s.title}</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${s.desc}</p>
+              </div>
+            </label>
+          `;
+        }).join('');
+
+        checklistEl.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+          cb.addEventListener('change', () => {
+            if (!state.checklists[dateStr]) state.checklists[dateStr] = {};
+            state.checklists[dateStr][cb.dataset.sessionId] = cb.checked;
+            saveState();
+            renderDailyDetail();
+            renderCalendar();
+            renderStats();
+          });
+        });
+
+        // Personal Note
+        const noteEl = document.getElementById('detail-note');
+        noteEl.value = state.notes[dateStr] || '';
+      }
+
+      function renderPatterns() {
+        const cardsEl = document.getElementById('pattern-cards');
+        cardsEl.innerHTML = Object.values(PATTERNS).map(p => {
+          const active = state.patternId === p.id;
+          return `
+            <button type="button" data-pattern="${p.id}"
+              class="text-left p-4 rounded-2xl border transition-all ${active
+                ? 'border-indigo-600 bg-indigo-50/70 dark:bg-indigo-950/40 ring-2 ring-indigo-500/25'
+                : 'border-slate-200 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700 bg-white dark:bg-slate-900'}">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-sm font-semibold text-slate-900 dark:text-white">${p.name}</span>
+                ${active ? '<span class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">Aktif</span>' : ''}
+              </div>
+              <p class="text-xs font-medium text-indigo-600 dark:text-indigo-400 mt-1">${p.summary}</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">${p.desc}</p>
+            </button>
+          `;
+        }).join('');
+
+        cardsEl.querySelectorAll('button[data-pattern]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.patternId = btn.dataset.pattern;
+            saveState();
+            renderPatterns();
+            renderDailyDetail();
+            renderCalendar();
+            showToast('Pola Belajar Diperbarui', `Menggunakan ${PATTERNS[state.patternId].name} untuk hari kerja.`, 'success');
+          });
+        });
+
+        // Editable Weekday Sessions
+        const pattern = PATTERNS[state.patternId];
+        const editorEl = document.getElementById('weekday-sessions-editor');
+        editorEl.innerHTML = pattern.sessions.map(s => {
+          const key = `${pattern.id}_${s.id}`;
+          const val = state.customTimes[key] || s.time;
+          return `
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/70 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <p class="text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100">${s.title}</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">${s.desc}</p>
+              </div>
+              <input type="time" value="${val}" data-time-key="${key}"
+                class="rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-2.5 py-1.5 text-xs font-mono text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 shrink-0" />
+            </div>
+          `;
+        }).join('');
+
+        editorEl.querySelectorAll('input[type="time"]').forEach(inp => {
+          inp.addEventListener('change', () => {
+            state.customTimes[inp.dataset.timeKey] = inp.value;
+            saveState();
+            renderDailyDetail();
+            showToast('Jam Pengingat Disimpan', `Sesi diatur pada pukul ${inp.value}.`, 'success');
+          });
+        });
+
+        // Update Notification UI
+        const statusEl = document.getElementById('notif-status-text');
+        const btnNotif = document.getElementById('btn-enable-notif');
+        if (!('Notification' in window)) {
+          statusEl.textContent = 'Browser tidak mendukung Notifikasi';
+          btnNotif.disabled = true;
+          btnNotif.classList.add('opacity-50');
+        } else if (Notification.permission === 'granted' && state.notifEnabled) {
+          statusEl.textContent = 'Aktif • Akan mengingatkan sesuai jam sesi';
+          btnNotif.textContent = 'Aktif ✓';
+          btnNotif.className = 'px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-medium shrink-0';
+        } else {
+          statusEl.textContent = 'Belum diaktifkan';
+          btnNotif.textContent = 'Aktifkan';
+          btnNotif.className = 'px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium transition-colors shrink-0';
+        }
+      }
+
+      function renderTimeline() {
+        const listEl = document.getElementById('bkn-timeline-list');
+        listEl.innerHTML = BKN_STAGES.map(s => {
+          let statusLabel = 'Akan Datang';
+          let statusClass = 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400';
+          if (TODAY_STR > s.end) {
+            statusLabel = 'Selesai';
+            statusClass = 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300';
+          } else if (TODAY_STR >= s.start && TODAY_STR <= s.end) {
+            statusLabel = 'Berlangsung';
+            statusClass = 'bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 font-semibold';
+          }
+          const startFmt = parseDateISO(s.start).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+          const endFmt = parseDateISO(s.end).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+          return `
+            <div class="p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-slate-50/70 dark:hover:bg-slate-800/30 transition-colors">
+              <div class="space-y-0.5">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-mono text-slate-400 dark:text-slate-500">#${String(s.id).padStart(2, '0')}</span>
+                  <h4 class="text-sm font-medium text-slate-900 dark:text-white">${s.name}</h4>
+                </div>
+                <p class="text-xs text-slate-500 dark:text-slate-400 pl-6">${startFmt} – ${endFmt}</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[11px] self-start sm:self-center shrink-0 ${statusClass}">
+                ${statusLabel}
+              </span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderStats() {
+        const streak = calculateStreak();
+        const totalSessions = countTotalCompletedSessions();
+        document.getElementById('header-streak').textContent = `${streak} Hari`;
+        document.getElementById('stat-streak').textContent = `${streak} Hari`;
+        document.getElementById('stat-sessions').textContent = `${totalSessions} Sesi`;
+
+        // Tryout stats & chart
+        const tryouts = state.tryouts || [];
+        if (tryouts.length > 0) {
+          const best = tryouts.reduce((a, b) => ((a.twk + a.tiu + a.tkp) >= (b.twk + b.tiu + b.tkp) ? a : b));
+          const bestTotal = best.twk + best.tiu + best.tkp;
+          const bestPass = best.twk >= 65 && best.tiu >= 80 && best.tkp >= 166;
+          document.getElementById('stat-best-score').textContent = bestTotal;
+          document.getElementById('stat-best-status').textContent = bestPass ? `${best.name} • Lulus Passing Grade` : `${best.name} • Belum Passing Grade`;
+        } else {
+          document.getElementById('stat-best-score').textContent = '-';
+          document.getElementById('stat-best-status').textContent = 'Passing Grade: TWK 65, TIU 80, TKP 166';
+        }
+
+        const chartEl = document.getElementById('tryout-chart');
+        const tbody = document.getElementById('tryout-table-body');
+
+        if (tryouts.length === 0) {
+          chartEl.innerHTML = `<p class="text-xs text-slate-400 dark:text-slate-500 text-center py-6 bg-slate-50 dark:bg-slate-800/30 rounded-xl">Belum ada riwayat Tryout SKD. Tambahkan skor pertama Anda di sebelah kiri.</p>`;
+          tbody.innerHTML = '';
+          return;
+        }
+
+        chartEl.innerHTML = tryouts.slice(-6).map(t => {
+          const total = t.twk + t.tiu + t.tkp;
+          const pct = Math.min(100, Math.round((total / 550) * 100));
+          const passed = t.twk >= 65 && t.tiu >= 80 && t.tkp >= 166;
+          return `
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs">
+                <span class="font-medium text-slate-700 dark:text-slate-200 truncate">${t.name}</span>
+                <span class="font-mono font-semibold ${passed ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}">${total} / 550</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                <div class="h-full rounded-full transition-all duration-500 ${passed ? 'bg-emerald-500' : 'bg-amber-500'}" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        tbody.innerHTML = tryouts.slice().reverse().map(t => {
+          const total = t.twk + t.tiu + t.tkp;
+          const passed = t.twk >= 65 && t.tiu >= 80 && t.tkp >= 166;
+          return `
+            <tr>
+              <td class="py-2.5 pr-3">
+                <p class="font-medium text-slate-800 dark:text-slate-100">${t.name}</p>
+                <p class="text-[11px] text-slate-400">${t.date}</p>
+              </td>
+              <td class="py-2.5 px-2 text-center font-mono ${t.twk >= 65 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500'}">${t.twk}</td>
+              <td class="py-2.5 px-2 text-center font-mono ${t.tiu >= 80 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500'}">${t.tiu}</td>
+              <td class="py-2.5 px-2 text-center font-mono ${t.tkp >= 166 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500'}">${t.tkp}</td>
+              <td class="py-2.5 px-2 text-center font-mono font-semibold text-slate-900 dark:text-white">${total}</td>
+              <td class="py-2.5 pl-2 text-right">
+                <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-medium ${passed
+                  ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
+                  : 'bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300'}">
+                  ${passed ? 'Lulus PG' : 'Belum PG'}
+                </span>
+              </td>
+              <td class="py-2.5 pl-2 text-right">
+                <button type="button" data-del-to="${t.id}" class="text-slate-400 hover:text-rose-500 p-1" title="Hapus">✕</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        tbody.querySelectorAll('button[data-del-to]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.tryouts = state.tryouts.filter(x => String(x.id) !== btn.dataset.delTo);
+            saveState();
+            renderStats();
+          });
+        });
+      }
+
+      // ==========================================
+      // 6. ICS CALENDAR EXPORT
+      // ==========================================
+      function exportToICS() {
+        const formatICSDate = (str) => str.replace(/-/g, '');
+        const addOneDay = (str) => {
+          const d = parseDateISO(str);
+          d.setDate(d.getDate() + 1);
+          return formatICSDate(formatDateISO(d));
+        };
+
+        let ics = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Kalender Belajar CPNS 2026//ID',
+          'CALSCALE:GREGORIAN',
+          'X-WR-CALNAME:Jadwal Resmi CASN CPNS 2026'
+        ];
+
+        BKN_STAGES.forEach(s => {
+          ics.push(
+            'BEGIN:VEVENT',
+            `UID:cpns2026-stage-${s.id}@kalenderbelajar`,
+            `DTSTART;VALUE=DATE:${formatICSDate(s.start)}`,
+            `DTEND;VALUE=DATE:${addOneDay(s.end)}`,
+            `SUMMARY:[CPNS 2026] ${s.name}`,
+            `DESCRIPTION:Tahapan Resmi CASN 2026 (Surat Kepala BKN No. 9002/B-KS.04.01/SD/K/2026).`,
+            'END:VEVENT'
+          );
+        });
+
+        ics.push('END:VCALENDAR');
+        const blob = new Blob([ics.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Jadwal-CPNS-2026-BKN.ics';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        showToast('File Kalender Diunduh', 'Buka file Jadwal-CPNS-2026-BKN.ics untuk mengimpor ke Kalender HP Anda.', 'success');
+      }
+
+      // ==========================================
+      // 7. INTEGRATED FOCUS TIMER
+      // ==========================================
+      const TIMER_MODES = {
+        pomodoro: { seconds: 25 * 60, label: 'Sesi Fokus Pomodoro (25 Menit)' },
+        micro:    { seconds: 20 * 60, label: 'Micro-Drill Istirahat Kantor (20 Menit)' },
+        cat:      { seconds: 100 * 60, label: 'Simulasi CAT SKD Penuh (100 Menit)' }
+      };
+
+      let timerMode = 'pomodoro';
+      let timerRemaining = TIMER_MODES.pomodoro.seconds;
+      let timerInterval = null;
+
+      function updateTimerUI() {
+        const mins = Math.floor(timerRemaining / 60);
+        const secs = timerRemaining % 60;
+        document.getElementById('timer-display').textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        document.getElementById('timer-label').textContent = TIMER_MODES[timerMode].label;
+        document.getElementById('btn-timer-toggle').textContent = timerInterval ? 'Jeda' : 'Mulai';
+        document.getElementById('timer-status-badge').textContent = timerInterval ? 'Berjalan' : 'Siap';
+
+        document.querySelectorAll('.timer-mode-btn').forEach(btn => {
+          const active = btn.dataset.timerMode === timerMode;
+          btn.className = active
+            ? 'timer-mode-btn px-3 py-2 rounded-xl text-xs font-semibold border border-indigo-600 bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 transition-colors'
+            : 'timer-mode-btn px-3 py-2 rounded-xl text-xs font-medium border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors';
+        });
+      }
+
+      // ==========================================
+      // 8. EVENT LISTENERS & INIT
+      // ==========================================
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        saveState();
+        applyTheme();
+      });
+
+      document.getElementById('btn-next-quote').addEventListener('click', () => {
+        state.quoteIdx = (state.quoteIdx + 1) % QUOTES.length;
+        saveState();
+        renderQuote();
+      });
+
+      document.getElementById('btn-fav-quote').addEventListener('click', () => {
+        const idx = state.favQuotes.indexOf(state.quoteIdx);
+        if (idx >= 0) {
+          state.favQuotes.splice(idx, 1);
+        } else {
+          state.favQuotes.push(state.quoteIdx);
+          showToast('Kutipan Disimpan', 'Kutipan ditambahkan ke daftar favorit Anda.', 'success');
+        }
+        saveState();
+        renderQuote();
+      });
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeTab = btn.dataset.tab;
+          saveState();
+          renderTabs();
+        });
+      });
+
+      document.getElementById('btn-prev-month').addEventListener('click', () => {
+        if (state.selectedMonthIdx > 0) {
+          state.selectedMonthIdx--;
+          saveState();
+          renderCalendar();
+        }
+      });
+
+      document.getElementById('btn-next-month').addEventListener('click', () => {
+        if (state.selectedMonthIdx < CALENDAR_MONTHS.length - 1) {
+          state.selectedMonthIdx++;
+          saveState();
+          renderCalendar();
+        }
+      });
+
+      document.getElementById('btn-today-month').addEventListener('click', () => {
+        state.selectedDate = TODAY_STR >= '2026-12-01' && TODAY_STR <= '2027-05-31' ? TODAY_STR : '2026-12-27';
+        const d = parseDateISO(state.selectedDate);
+        const foundIdx = CALENDAR_MONTHS.findIndex(m => m.year === d.getFullYear() && m.month === d.getMonth());
+        state.selectedMonthIdx = foundIdx >= 0 ? foundIdx : 0;
+        saveState();
+        renderCalendar();
+        renderDailyDetail();
+      });
+
+      // Auto-save note
+      let noteTimeout = null;
+      document.getElementById('detail-note').addEventListener('input', (e) => {
+        state.notes[state.selectedDate] = e.target.value;
+        saveState();
+        const ind = document.getElementById('note-saved-indicator');
+        ind.classList.remove('opacity-0');
+        clearTimeout(noteTimeout);
+        noteTimeout = setTimeout(() => ind.classList.add('opacity-0'), 1500);
+      });
+
+      // Notifications
+      document.getElementById('btn-enable-notif').addEventListener('click', async () => {
+        if (!('Notification' in window)) return;
+        const perm = await Notification.requestPermission();
+        if (perm === 'granted') {
+          state.notifEnabled = true;
+          saveState();
+          renderPatterns();
+          showToast('Notifikasi Aktif', 'Anda akan menerima pengingat sesi belajar tepat waktu.', 'success');
+        } else {
+          showToast('Izin Ditolak', 'Aktifkan izin notifikasi melalui pengaturan browser Anda.', 'info');
+        }
+      });
+
+      document.getElementById('btn-test-reminder').addEventListener('click', () => {
+        const q = QUOTES[Math.floor(Math.random() * QUOTES.length)];
+        playGentleChime();
+        showToast('Waktunya Belajar CPNS 2026!', `"${q.text}" — ${q.author}`, 'info');
+        if ('Notification' in window && Notification.permission === 'granted' && state.notifEnabled) {
+          new Notification('Waktunya Belajar CPNS 2026!', { body: q.text });
+        }
+      });
+
+      document.getElementById('btn-export-ics').addEventListener('click', exportToICS);
+      document.getElementById('btn-export-ics-2').addEventListener('click', exportToICS);
+
+      // Timer Events
+      document.querySelectorAll('.timer-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          timerMode = btn.dataset.timerMode;
+          timerRemaining = TIMER_MODES[timerMode].seconds;
+          updateTimerUI();
+        });
+      });
+
+      document.getElementById('btn-timer-toggle').addEventListener('click', () => {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        } else {
+          timerInterval = setInterval(() => {
+            if (timerRemaining > 0) {
+              timerRemaining--;
+              updateTimerUI();
+            } else {
+              clearInterval(timerInterval);
+              timerInterval = null;
+              playGentleChime();
+              showToast('Sesi Fokus Selesai!', 'Kerja bagus! Istirahat sejenak sebelum melanjutkan.', 'success');
+              updateTimerUI();
+            }
+          }, 1000);
+        }
+        updateTimerUI();
+      });
+
+      document.getElementById('btn-timer-reset').addEventListener('click', () => {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        timerRemaining = TIMER_MODES[timerMode].seconds;
+        updateTimerUI();
+      });
+
+      // Tryout Form Submit
+      document.getElementById('to-date').value = TODAY_STR;
+      document.getElementById('tryout-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('to-name').value.trim();
+        const date = document.getElementById('to-date').value;
+        const twk = Number(document.getElementById('to-twk').value);
+        const tiu = Number(document.getElementById('to-tiu').value);
+        const tkp = Number(document.getElementById('to-tkp').value);
+        if (!name) return;
+
+        state.tryouts.push({ id: Date.now(), name, date, twk, tiu, tkp });
+        saveState();
+        renderStats();
+        e.target.reset();
+        document.getElementById('to-date').value = TODAY_STR;
+        showToast('Skor Tryout Tersimpan', `${name} (Total: ${twk + tiu + tkp}) berhasil dicatat.`, 'success');
+      });
+
+      // Background minute check for scheduled reminders
+      let lastNotifiedMin = '';
+      setInterval(() => {
+        if (!state.notifEnabled) return;
+        const d = new Date();
+        const hhmm = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+        if (hhmm === lastNotifiedMin) return;
+        const todaySessions = getSessionsForDate(formatDateISO(d));
+        const match = todaySessions.find(s => s.time === hhmm);
+        if (match) {
+          lastNotifiedMin = hhmm;
+          playGentleChime();
+          const q = QUOTES[Math.floor(Math.random() * QUOTES.length)];
+          showToast(`Waktunya ${match.title}`, q.text, 'info');
+          if ('Notification' in window && Notification.permission === 'granted') {
+            new Notification(`Waktunya ${match.title}`, { body: q.text });
+          }
+        }
+      }, 30000);
+
+      // Initial Render
+      applyTheme();
+      renderQuote();
+      renderCountdowns();
+      renderTabs();
+      renderCalendar();
+      renderDailyDetail();
+      renderPatterns();
+      renderTimeline();
+      renderStats();
+      updateTimerUI();
+    })();
+  </script>
+</body>
+</html>
