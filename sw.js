@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kalendercpns-v1';
+const CACHE_NAME = 'kalendercpns-v2';
 const ASSETS = [
   './',
   './index.html',

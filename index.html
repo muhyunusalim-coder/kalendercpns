@@ -267,8 +267,8 @@
   <!-- Toast Notification Container (clears both mobile bottom nav and snowy owl button) -->
   <div id="toast-container" aria-live="polite" class="fixed bottom-[142px] lg:bottom-[86px] right-4 left-4 sm:left-auto sm:w-96 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- Compact Sticky Header (solid background keeps text razor-sharp on mobile GPUs) -->
-  <header class="sticky top-0 z-30 bg-paper border-b border-paper-line">
+  <!-- Compact Sticky Header (pure white solid surface removes RGB subpixel fringing) -->
+  <header class="sticky top-0 z-30 bg-white border-b border-paper-line">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2.5">
       <div class="flex items-center gap-2.5 min-w-0">
         <div class="w-9 h-9 rounded-xl bg-pine-700 text-white flex items-center justify-center shrink-0" aria-hidden="true">
@@ -280,10 +280,10 @@
           </svg>
         </div>
         <div class="min-w-0">
-          <h1 class="text-sm sm:text-base font-bold tracking-tight text-pine-950 dark:text-white truncate leading-tight">
+          <h1 class="text-[15px] sm:text-base font-bold text-[#0F172A] truncate leading-snug" style="letter-spacing: 0.005em; -webkit-font-smoothing: antialiased;">
             Kalender CPNS 2026
           </h1>
-          <p class="text-[11px] sm:text-xs text-slate-600 dark:text-slate-400 truncate leading-tight">
+          <p class="text-xs text-[#374151] truncate leading-snug">
             Khusus Pekerja, acuan BKN 9002
           </p>
         </div>
