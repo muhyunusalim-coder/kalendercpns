@@ -337,9 +337,13 @@
     <!-- Top Motivation & Countdown Band -->
     <section aria-label="Motivasi dan Hitung Mundur" class="space-y-3 sm:space-y-4">
 
-      <!-- Motivating Quote Card (Rich Solid Forest Teal, high contrast) -->
-      <div class="rounded-2xl bg-pine-700 dark:bg-pine-900 border border-pine-800/40 dark:border-pine-700/40 p-4 sm:p-6 text-white">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <!-- Motivating Quote Card with original Harry Potter-inspired Snowy Owl Banner -->
+      <div class="relative overflow-hidden rounded-2xl bg-pine-700 border border-pine-800/40 p-4 sm:p-6 text-white">
+        <img src="wizard-banner.jpg" width="1344" height="756" fetchpriority="high"
+          alt="Ilustrasi burung hantu putih berkacamata di meja belajar dengan lentera emas"
+          class="absolute inset-0 w-full h-full object-cover object-right pointer-events-none" />
+        <div aria-hidden="true" class="absolute inset-0 pointer-events-none" style="background: linear-gradient(90deg, rgba(15,92,83,0.96) 0%, rgba(15,92,83,0.88) 54%, rgba(15,92,83,0.28) 100%);"></div>
+        <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div class="space-y-2 max-w-2xl">
             <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-pine-100">
               <span id="today-date-display">Minggu, 27 Desember 2026</span>
@@ -543,13 +547,18 @@
 
       <!-- Integrated Focus Timer (placed FIRST on mobile tab for instant access) -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
-        <div class="bg-paper-card dark:bg-night-card rounded-2xl border border-paper-line dark:border-night-line p-4 sm:p-6 space-y-4">
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <h2 class="text-base sm:text-lg font-bold text-pine-950 dark:text-white">Timer Fokus Belajar</h2>
-              <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Jaga konsentrasi tanpa terganggu notifikasi lain.</p>
+        <div class="bg-paper-card rounded-2xl border border-paper-line p-4 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <img src="wizard-study.jpg" width="1024" height="1024" loading="lazy"
+                alt="Ilustrasi sudut belajar nyaman dengan buku, pena bulu, surat berstempel lilin, dan kopi hangat"
+                class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl object-cover border border-paper-line shrink-0" />
+              <div class="min-w-0">
+                <h2 class="text-base sm:text-lg font-bold text-pine-950 truncate">Timer Fokus Belajar</h2>
+                <p class="text-xs text-slate-600 mt-0.5">Jaga konsentrasi tanpa terganggu notifikasi lain.</p>
+              </div>
             </div>
-            <span id="timer-status-badge" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-paper-muted dark:bg-night-muted text-slate-700 dark:text-slate-300">Siap</span>
+            <span id="timer-status-badge" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-paper-muted text-slate-700 shrink-0">Siap</span>
           </div>
 
           <!-- Timer Modes -->
@@ -677,25 +686,6 @@
           </div>
         </div>
       </div>
-
-      <!-- Offline Backup & Restore Card (safe even without account) -->
-      <div class="bg-paper-card rounded-2xl border border-paper-line p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="min-w-0">
-          <h3 class="text-sm font-bold text-pine-950">Cadangkan & Pulihkan Data (File .json)</h3>
-          <p class="text-xs text-slate-600 mt-0.5">Simpan cadangan progres ke HP Anda atau pindahkan ke perangkat lain kapan saja.</p>
-        </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <button id="btn-backup-export" type="button"
-            class="min-h-[44px] px-4 py-2 rounded-xl bg-paper-muted hover:bg-paper-line text-pine-950 text-xs font-bold transition-colors">
-            Unduh Backup
-          </button>
-          <label for="input-backup-import"
-            class="min-h-[44px] px-4 py-2 rounded-xl border border-pine-700 text-pine-800 hover:bg-pine-50 text-xs font-bold inline-flex items-center transition-colors">
-            Pulihkan
-          </label>
-          <input id="input-backup-import" type="file" accept="application/json,.json" class="sr-only" />
-        </div>
-      </div>
     </section>
 
     <!-- ==================== TAB: TRYOUT SKD (SIMULASI CAT) ==================== -->
@@ -704,10 +694,15 @@
       <!-- View 1: Mode Selection Lobby -->
       <div id="cbt-lobby" class="space-y-4">
         <div class="bg-paper-card rounded-2xl border border-paper-line p-4 sm:p-6 space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-paper-line pb-3.5">
-            <div>
-              <h2 class="text-base sm:text-lg font-bold text-pine-950">Simulasi Tryout SKD (Format CAT BKN)</h2>
-              <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Bank soal latihan original berformat kisi-kisi resmi CAT BKN: TWK, TIU, dan TKP lengkap dengan pembahasan.</p>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-paper-line pb-3.5">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <img src="wizard-tryout.jpg" width="1024" height="1024" loading="lazy"
+                alt="Ilustrasi jam pasir emas, tongkat kayu, dan kunci bersayap di atas buku catatan"
+                class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover border border-paper-line shrink-0" />
+              <div class="min-w-0">
+                <h2 class="text-base sm:text-lg font-bold text-pine-950">Simulasi Tryout SKD (Format CAT BKN)</h2>
+                <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Bank soal latihan original berformat kisi-kisi resmi CAT BKN: TWK, TIU, dan TKP lengkap dengan pembahasan.</p>
+              </div>
             </div>
             <span class="self-start sm:self-center px-2.5 py-1 rounded-lg bg-sun-100 text-sun-700 text-[11px] font-bold shrink-0">110 Soal Tersedia</span>
           </div>
