@@ -73,11 +73,30 @@
     }
 
     body {
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
       background-color: #FAF8F4;
       color: #1C2420;
       -webkit-tap-highlight-color: transparent;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      -webkit-font-smoothing: auto;
+      -moz-osx-font-smoothing: auto;
+      text-rendering: optimizeLegibility;
       overflow-x: clip;
+    }
+
+    /* Prevent iOS Safari zoom/blur when focusing inputs */
+    @media (max-width: 639px) {
+      input[type="text"],
+      input[type="email"],
+      input[type="password"],
+      input[type="number"],
+      input[type="date"],
+      input[type="time"],
+      textarea,
+      select {
+        font-size: 16px !important;
+      }
     }
 
     /* Base interactive cursor and focus (R-32, R-39) */
@@ -133,14 +152,14 @@
       scroll-margin-top: 72px;
     }
 
-    /* Motion only when user allows it (R-39) */
+    /* Motion only when user allows it (R-39); opacity-only avoids mobile GPU text blur */
     @media (prefers-reduced-motion: no-preference) {
       .tab-panel {
-        animation: panelReveal 0.2s ease-out;
+        animation: panelReveal 0.16s ease-out;
       }
       @keyframes panelReveal {
-        from { opacity: 0; transform: translateY(6px); }
-        to { opacity: 1; transform: translateY(0); }
+        from { opacity: 0; }
+        to { opacity: 1; }
       }
     }
 
@@ -190,13 +209,13 @@
     }
   </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-pine-100 selection:text-pine-900 dark:selection:bg-pine-900 dark:selection:text-pine-100">
+<body class="min-h-screen selection:bg-pine-100 selection:text-pine-900">
 
   <!-- Toast Notification Container (clears mobile bottom nav) -->
   <div id="toast-container" aria-live="polite" class="fixed bottom-24 lg:bottom-6 right-4 left-4 sm:left-auto sm:w-96 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- Compact Sticky Header -->
-  <header class="sticky top-0 z-30 bg-paper/95 dark:bg-night-bg/95 backdrop-blur-sm border-b border-paper-line dark:border-night-line">
+  <!-- Compact Sticky Header (solid background keeps text razor-sharp on mobile GPUs) -->
+  <header class="sticky top-0 z-30 bg-paper border-b border-paper-line">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2.5">
       <div class="flex items-center gap-2.5 min-w-0">
         <div class="w-9 h-9 rounded-xl bg-pine-700 text-white flex items-center justify-center shrink-0" aria-hidden="true">
