@@ -2,7 +2,8 @@
 
 Aplikasi web statis mobile-first untuk membantu pejuang CPNS 2026 yang belajar di sela kesibukan kerja, berdasarkan **Surat Kepala BKN No. 9002/B-KS.04.01/SD/K/2026**.
 
-- **Live App:** https://muhyunusalim-coder.github.io/kalendercpns/
+- **Live App (Vercel):** https://kalendercpns.vercel.app/
+- **Mirror (GitHub Pages):** https://muhyunusalim-coder.github.io/kalendercpns/
 
 ## Fitur Utama
 
@@ -21,6 +22,7 @@ Aplikasi web statis mobile-first untuk membantu pejuang CPNS 2026 yang belajar d
 2. Di **APIs & Services -> Library**, aktifkan **Google Drive API** dan **Google Calendar API**.
 3. Atur **OAuth consent screen** (pilih *External*, tambahkan email Anda sebagai *Test user* selama status *Testing*).
 4. Di **Credentials -> Create Credentials -> OAuth client ID -> Web application**, tambahkan origin berikut pada **Authorized JavaScript origins**:
+   - `https://kalendercpns.vercel.app`
    - `https://muhyunusalim-coder.github.io`
 5. Tempelkan **Client ID** (`*.apps.googleusercontent.com`) melalui menu **Masuk -> Pengaturan Google OAuth Client ID** di dalam aplikasi (atau isi konstanta `DEFAULT_GOOGLE_CLIENT_ID` di `index.html`).
 
