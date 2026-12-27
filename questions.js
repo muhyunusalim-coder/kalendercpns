@@ -1,5 +1,5 @@
 // Bank Soal SKD CPNS 2026 (TWK, TIU, TKP)
-// Total: 145 soal
+// Total: 150 soal
 window.SKD_BANK = [
   // --- 10 TWK (Tes Wawasan Kebangsaan) ---
   {
@@ -1574,5 +1574,47 @@ window.SKD_BANK = [
     ],
     scores: [1, 5, 4, 2, 3],
     exp: 'Loyalitas dan profesionalisme (nilai 5): menjaga kerahasiaan organisasi sekaligus membantu mencari solusi.'
+  },
+
+  // --- 5 Soal Figural TIU Tambahan (Inline SVG) ---
+  {
+    id: 'tiu51', cat: 'TIU',
+    q: 'Figural (Deret Jumlah Titik): Perhatikan penambahan jumlah titik pada kotak berikut. Banyak titik pada kotak keempat (?) adalah...',
+    svg: '<svg viewBox="0 0 280 68" class="w-full max-w-[300px] h-auto mx-auto" role="img" aria-label="Deret jumlah titik 1, 3, 5, lalu tanda tanya"><rect x="4" y="6" width="56" height="56" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/><circle cx="32" cy="34" r="5" fill="#0F5C53"/><rect x="76" y="6" width="56" height="56" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/><circle cx="92" cy="34" r="4.5" fill="#0F5C53"/><circle cx="104" cy="34" r="4.5" fill="#0F5C53"/><circle cx="116" cy="34" r="4.5" fill="#0F5C53"/><rect x="148" y="6" width="56" height="56" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/><circle cx="164" cy="24" r="4" fill="#0F5C53"/><circle cx="176" cy="24" r="4" fill="#0F5C53"/><circle cx="188" cy="24" r="4" fill="#0F5C53"/><circle cx="170" cy="42" r="4" fill="#0F5C53"/><circle cx="182" cy="42" r="4" fill="#0F5C53"/><rect x="220" y="6" width="56" height="56" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="2" stroke-dasharray="4 3"/><text x="248" y="40" text-anchor="middle" font-size="22" font-weight="700" fill="#B45309">?</text></svg>',
+    opts: ['6 titik', '7 titik', '8 titik', '9 titik', '10 titik'],
+    ans: 1,
+    exp: 'Jumlah titik membentuk deret bilangan ganjil (+2 setiap langkah): 1 → 3 → 5 → berikutnya 7 titik.'
+  },
+  {
+    id: 'tiu52', cat: 'TIU',
+    q: 'Figural (Rotasi 45°): Perhatikan urutan kemiringan garis berikut. Posisi garis pada kotak keempat (?) adalah...',
+    svg: '<svg viewBox="0 0 280 68" class="w-full max-w-[300px] h-auto mx-auto" role="img" aria-label="Pola rotasi garis 45 derajat searah jarum jam"><rect x="4" y="6" width="56" height="56" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/><line x1="18" y1="48" x2="46" y2="20" stroke="#0F5C53" stroke-width="4" stroke-linecap="round"/><rect x="76" y="6" width="56" height="56" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/><line x1="104" y1="16" x2="104" y2="52" stroke="#0F5C53" stroke-width="4" stroke-linecap="round"/><rect x="148" y="6" width="56" height="56" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/><line x1="162" y1="20" x2="190" y2="48" stroke="#0F5C53" stroke-width="4" stroke-linecap="round"/><rect x="220" y="6" width="56" height="56" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="2" stroke-dasharray="4 3"/><text x="248" y="40" text-anchor="middle" font-size="22" font-weight="700" fill="#B45309">?</text></svg>',
+    opts: ['Diagonal kiri bawah ke kanan atas (/)', 'Vertikal (|)', 'Diagonal kiri atas ke kanan bawah (\\)', 'Horizontal (-)', 'Silang (+)'],
+    ans: 3,
+    exp: 'Garis berputar 45° searah jarum jam setiap langkah: diagonal (/) → vertikal (|) → diagonal (\\) → horizontal (-).'
+  },
+  {
+    id: 'tiu53', cat: 'TIU',
+    q: 'Figural (Ketidaksamaan): Perhatikan 5 bangun datar berikut. Manakah yang memiliki jumlah sisi ganjil (berbeda dari lainnya)?',
+    svg: '<svg viewBox="0 0 320 68" class="w-full max-w-[340px] h-auto mx-auto" role="img" aria-label="Lima bangun datar: persegi, belah ketupat, segienam, segitiga, persegi panjang"><rect x="4" y="8" width="52" height="52" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/><rect x="16" y="20" width="28" height="28" fill="none" stroke="#0F5C53" stroke-width="3"/><text x="30" y="56" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">A</text><rect x="68" y="8" width="52" height="52" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/><polygon points="94,18 110,34 94,50 78,34" fill="none" stroke="#0F5C53" stroke-width="3"/><text x="94" y="56" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">B</text><rect x="132" y="8" width="52" height="52" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/><polygon points="158,18 172,26 172,42 158,50 144,42 144,26" fill="none" stroke="#0F5C53" stroke-width="3"/><text x="158" y="56" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">C</text><rect x="196" y="8" width="52" height="52" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/><polygon points="222,19 238,47 206,47" fill="none" stroke="#0F5C53" stroke-width="3"/><text x="222" y="56" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">D</text><rect x="260" y="8" width="52" height="52" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/><rect x="270" y="24" width="32" height="20" fill="none" stroke="#0F5C53" stroke-width="3"/><text x="286" y="56" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">E</text></svg>',
+    opts: ['A (Persegi)', 'B (Belah ketupat)', 'C (Segienam)', 'D (Segitiga)', 'E (Persegi panjang)'],
+    ans: 3,
+    exp: 'A, B, dan E memiliki 4 sisi (genap), C memiliki 6 sisi (genap). Hanya D (Segitiga) yang memiliki 3 sisi (ganjil).'
+  },
+  {
+    id: 'tiu54', cat: 'TIU',
+    q: 'Figural (Pola Pengisian): Perhatikan bagian lingkaran yang terisi warna gelap berikut. Kondisi lingkaran pada kotak keempat (?) adalah...',
+    svg: '<svg viewBox="0 0 280 68" class="w-full max-w-[300px] h-auto mx-auto" role="img" aria-label="Pola lingkaran terisi 1/4, 2/4, 3/4, lalu tanda tanya"><rect x="4" y="6" width="56" height="56" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/><circle cx="32" cy="34" r="18" fill="none" stroke="#0F5C53" stroke-width="2.5"/><path d="M32 34 L32 16 A18 18 0 0 1 50 34 Z" fill="#0F5C53"/><rect x="76" y="6" width="56" height="56" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/><circle cx="104" cy="34" r="18" fill="none" stroke="#0F5C53" stroke-width="2.5"/><path d="M104 34 L104 16 A18 18 0 0 1 104 52 Z" fill="#0F5C53"/><rect x="148" y="6" width="56" height="56" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/><circle cx="176" cy="34" r="18" fill="none" stroke="#0F5C53" stroke-width="2.5"/><path d="M176 34 L176 16 A18 18 0 1 1 158 34 Z" fill="#0F5C53"/><rect x="220" y="6" width="56" height="56" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="2" stroke-dasharray="4 3"/><text x="248" y="40" text-anchor="middle" font-size="22" font-weight="700" fill="#B45309">?</text></svg>',
+    opts: ['Kosong (0/4)', 'Terisi seperempat (1/4)', 'Terisi setengah (2/4)', 'Terisi tiga perempat (3/4)', 'Terisi penuh (4/4)'],
+    ans: 4,
+    exp: 'Bagian terisi bertambah 1/4 lingkaran searah jarum jam setiap langkah: 1/4 → 2/4 → 3/4 → berikutnya 4/4 (terisi penuh).'
+  },
+  {
+    id: 'tiu55', cat: 'TIU',
+    q: 'Figural (Analogi Jumlah Sisi): Segitiga → Persegi sama polanya dengan Segilima → ...',
+    svg: '<svg viewBox="0 0 280 68" class="w-full max-w-[300px] h-auto mx-auto" role="img" aria-label="Analogi segitiga ke persegi sama dengan segilima ke tanda tanya"><rect x="4" y="8" width="52" height="52" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/><polygon points="30,19 46,47 14,47" fill="none" stroke="#0F5C53" stroke-width="3"/><text x="66" y="40" text-anchor="middle" font-size="18" font-weight="700" fill="#0F5C53">→</text><rect x="76" y="8" width="52" height="52" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/><rect x="88" y="20" width="28" height="28" fill="none" stroke="#0F5C53" stroke-width="3"/><text x="140" y="40" text-anchor="middle" font-size="18" font-weight="700" fill="#64748B">:</text><rect x="152" y="8" width="52" height="52" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/><polygon points="178,18 193,29 187,47 169,47 163,29" fill="none" stroke="#0F5C53" stroke-width="3"/><text x="214" y="40" text-anchor="middle" font-size="18" font-weight="700" fill="#0F5C53">→</text><rect x="224" y="8" width="52" height="52" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="2" stroke-dasharray="4 3"/><text x="250" y="40" text-anchor="middle" font-size="22" font-weight="700" fill="#B45309">?</text></svg>',
+    opts: ['Segitiga (3 sisi)', 'Persegi (4 sisi)', 'Segilima (5 sisi)', 'Segienam (6 sisi)', 'Lingkaran (0 sudut)'],
+    ans: 3,
+    exp: 'Polanya adalah penambahan 1 sisi: Segitiga (3) → Persegi (4), maka Segilima (5) → Segienam (6).'
   }
 ];
