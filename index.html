@@ -720,8 +720,17 @@
 
   </main>
 
-  <footer class="max-w-6xl mx-auto px-4 sm:px-6 pb-28 lg:pb-8 pt-2 text-center text-xs text-slate-600 dark:text-slate-400">
-    Semua progres belajar tersimpan otomatis di browser perangkat Anda.
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 pb-28 lg:pb-8 pt-2 text-center space-y-3">
+    <p class="text-xs text-slate-600">Semua progres belajar tersimpan otomatis di browser perangkat Anda.</p>
+    <div class="pt-1">
+      <button id="btn-open-donate" type="button"
+        class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-sun-50 hover:bg-sun-100 border border-sun-200 text-sun-700 text-xs sm:text-sm font-bold transition-colors">
+        <svg class="w-4 h-4 text-sun-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 21s-6.7-4.35-9.2-8.28C.95 9.82 2.4 5.5 6.4 4.65c2.2-.47 4.25.55 5.6 2.35 1.35-1.8 3.4-2.82 5.6-2.35 4 .85 5.45 5.17 3.6 8.07C18.7 16.65 12 21 12 21z"/>
+        </svg>
+        <span>Dukung Developer (QRIS)</span>
+      </button>
+    </div>
   </footer>
 
   <!-- Fixed Bottom Navigation Bar for Mobile & Tablet (< lg) -->
@@ -872,6 +881,44 @@
           <p id="calendar-sync-result" class="hidden text-xs font-semibold rounded-xl p-3"></p>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- QRIS Donation Modal (mobile bottom-sheet style) -->
+  <div id="donate-modal" role="dialog" aria-modal="true" aria-labelledby="donate-modal-title"
+    class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/45">
+    <div class="w-full sm:max-w-sm max-h-[92dvh] overflow-y-auto bg-paper-card rounded-t-3xl sm:rounded-2xl border border-paper-line shadow-xl p-5 space-y-4">
+      <div class="flex items-start justify-between gap-3 border-b border-paper-line pb-3">
+        <div>
+          <h2 id="donate-modal-title" class="text-base sm:text-lg font-bold text-pine-950">Dukung Developer</h2>
+          <p class="text-xs text-slate-600 mt-0.5">Terima kasih sudah memakai aplikasi ini. Dukungan sukarela Anda sangat berarti.</p>
+        </div>
+        <button id="btn-close-donate" type="button" aria-label="Tutup menu donasi QRIS"
+          class="w-11 h-11 -mt-1 -mr-1 rounded-xl text-slate-600 hover:bg-paper-muted flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="rounded-2xl border border-paper-line bg-white overflow-hidden">
+        <img src="qris.jpg" width="1129" height="1600" loading="lazy"
+          alt="Kode QRIS GoPay Merchant atas nama MUHAMMAD YUNUS ALIM, NMID ID1024329478472"
+          class="w-full h-auto block" />
+      </div>
+
+      <div class="text-center space-y-0.5">
+        <p class="text-sm font-bold text-pine-950">MUHAMMAD YUNUS ALIM</p>
+        <p class="text-xs text-slate-600 tabular">NMID: ID1024329478472</p>
+      </div>
+
+      <a href="qris.jpg" download="QRIS-KalenderCPNS-Muhammad-Yunus-Alim.jpg"
+        class="w-full min-h-[48px] px-4 py-2.5 rounded-xl bg-pine-700 hover:bg-pine-800 text-white text-sm font-bold flex items-center justify-center gap-2 transition-colors">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        <span>Unduh Gambar QRIS</span>
+      </a>
     </div>
   </div>
 
@@ -2297,9 +2344,24 @@
         if (e.target.id === 'account-modal') closeAccountModal();
       });
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && !document.getElementById('account-modal').classList.contains('hidden')) {
-          closeAccountModal();
+        if (e.key === 'Escape') {
+          if (!document.getElementById('account-modal').classList.contains('hidden')) closeAccountModal();
+          if (!document.getElementById('donate-modal').classList.contains('hidden')) closeDonateModal();
         }
+      });
+
+      function openDonateModal() {
+        document.getElementById('donate-modal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeDonateModal() {
+        document.getElementById('donate-modal').classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+      document.getElementById('btn-open-donate').addEventListener('click', openDonateModal);
+      document.getElementById('btn-close-donate').addEventListener('click', closeDonateModal);
+      document.getElementById('donate-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'donate-modal') closeDonateModal();
       });
 
       document.getElementById('btn-save-client-id').addEventListener('click', () => {
