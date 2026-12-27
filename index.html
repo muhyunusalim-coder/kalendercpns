@@ -325,32 +325,6 @@
   <!-- Main Content (reserves space at bottom for mobile nav bar) -->
   <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-28 lg:pb-10 space-y-4 sm:space-y-6">
 
-    <!-- First-visit Sign-in Prompt Notification (hidden when signed in or dismissed) -->
-    <div id="login-prompt-banner" role="status" class="hidden rounded-2xl bg-sun-50 border border-sun-200 px-3.5 py-3 flex items-center justify-between gap-3">
-      <div class="flex items-start gap-2.5 min-w-0">
-        <div class="w-8 h-8 rounded-xl bg-sun-100 text-sun-700 flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
-            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
-          </svg>
-        </div>
-        <div class="min-w-0">
-          <p class="text-xs sm:text-sm font-bold text-sun-700 leading-tight">Masuk untuk menyimpan progres</p>
-          <p class="text-[11px] sm:text-xs text-slate-700 mt-0.5 leading-snug">Buat akun simpel atau masuk agar centang belajar, catatan, dan skor tryout tersimpan di semua HP.</p>
-        </div>
-      </div>
-      <div class="flex items-center gap-1.5 shrink-0">
-        <button id="btn-banner-signin" type="button"
-          class="min-h-[40px] px-3.5 py-1.5 rounded-xl bg-pine-700 hover:bg-pine-800 text-white text-xs font-bold transition-colors">
-          Masuk
-        </button>
-        <button id="btn-banner-dismiss" type="button" aria-label="Tutup notifikasi login"
-          class="w-9 h-9 rounded-xl text-sun-700 hover:bg-sun-100 flex items-center justify-center transition-colors">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
-        </button>
-      </div>
-    </div>
-
     <!-- Top Motivation & Countdown Band -->
     <section aria-label="Motivasi dan Hitung Mundur" class="space-y-3 sm:space-y-4">
 
@@ -2589,11 +2563,6 @@
         document.getElementById('account-signed-out').classList.toggle('hidden', signedIn && cloudAuth.mode !== 'recovery');
         document.getElementById('account-signed-in').classList.toggle('hidden', !signedIn || cloudAuth.mode === 'recovery');
 
-        const banner = document.getElementById('login-prompt-banner');
-        let bannerDismissed = false;
-        try { bannerDismissed = sessionStorage.getItem('cpns2026_login_banner_dismissed') === '1'; } catch (e) {}
-        if (banner) banner.classList.toggle('hidden', signedIn || bannerDismissed);
-
         if (signedIn) {
           const displayName = getDisplayName(cloudAuth.user);
           const firstName = displayName.split(' ')[0];
@@ -2835,11 +2804,6 @@
       // Account & Donate Modal Event Listeners
       document.getElementById('btn-open-account').addEventListener('click', () => openAccountModal());
       document.getElementById('btn-open-account-2').addEventListener('click', () => openAccountModal());
-      document.getElementById('btn-banner-signin').addEventListener('click', () => openAccountModal('login'));
-      document.getElementById('btn-banner-dismiss').addEventListener('click', () => {
-        try { sessionStorage.setItem('cpns2026_login_banner_dismissed', '1'); } catch (e) {}
-        document.getElementById('login-prompt-banner').classList.add('hidden');
-      });
       document.getElementById('btn-close-account').addEventListener('click', closeAccountModal);
       document.getElementById('account-modal').addEventListener('click', (e) => {
         if (e.target.id === 'account-modal') closeAccountModal();
