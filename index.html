@@ -2,13 +2,14 @@
 <html lang="id" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kalender Belajar CPNS 2026 — Khusus Pekerja</title>
-  
-  <!-- Google Fonts: Inter -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F5C53" />
+  <title>Kalender Belajar CPNS 2026: Khusus Pekerja</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans (clean Indonesian mobile readability) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -18,15 +19,41 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
           },
           colors: {
-            brand: {
-              50: '#eef2ff',
-              100: '#e0e7ff',
-              500: '#6366f1',
-              600: '#4f46e5',
-              700: '#4338ca',
+            paper: {
+              DEFAULT: '#FAF8F4',
+              card: '#FFFFFF',
+              muted: '#F2EFE9',
+              line: '#E4DFD5',
+            },
+            pine: {
+              50: '#EEF8F6',
+              100: '#D4EEEA',
+              200: '#A9DDD5',
+              500: '#168779',
+              600: '#0F6B60',
+              700: '#0F5C53',
+              800: '#0C4740',
+              900: '#0A332E',
+              950: '#07221F',
+            },
+            sun: {
+              50: '#FFF8EB',
+              100: '#FEECC8',
+              200: '#FBD58A',
+              400: '#F59E0B',
+              500: '#D97706',
+              600: '#B45309',
+              700: '#92400E',
+              950: '#3D1E06',
+            },
+            night: {
+              bg: '#0E1311',
+              card: '#161D1A',
+              muted: '#1F2824',
+              line: '#2B3731',
             }
           }
         }
@@ -35,9 +62,131 @@
   </script>
 
   <style>
-    body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    :root {
+      color-scheme: light;
     }
+    html.dark {
+      color-scheme: dark;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: #FAF8F4;
+      color: #1C2420;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: clip;
+    }
+    html.dark body {
+      background-color: #0E1311;
+      color: #EEF2F0;
+    }
+
+    /* Base interactive cursor and focus (R-32, R-39) */
+    a[href],
+    button,
+    summary,
+    select,
+    label[for],
+    input[type="checkbox"],
+    input[type="radio"],
+    label:has(> input[type="checkbox"]),
+    label:has(> input[type="radio"]) {
+      cursor: pointer;
+    }
+    button:disabled,
+    input:disabled,
+    select:disabled {
+      cursor: not-allowed;
+    }
+
+    :focus-visible {
+      outline: 2px solid #0F6B60;
+      outline-offset: 2px;
+    }
+    html.dark :focus-visible {
+      outline-color: #F59E0B;
+    }
+
+    /* Keep inputs clear of mobile on-screen keyboard */
+    input,
+    textarea,
+    select {
+      scroll-margin-bottom: 120px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Hide scrollbar for horizontal pill rails */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Safe-area spacing for fixed bottom navigation on phones */
+    .mobile-bottom-nav {
+      padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+    }
+
+    /* Subtle scroll anchor offset below sticky header */
+    #daily-detail-card {
+      scroll-margin-top: 72px;
+    }
+
+    /* Motion only when user allows it (R-39) */
+    @media (prefers-reduced-motion: no-preference) {
+      .tab-panel {
+        animation: panelReveal 0.2s ease-out;
+      }
+      @keyframes panelReveal {
+        from { opacity: 0; transform: translateY(6px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    }
+
+    /* Custom checkbox tick for better mobile clarity */
+    .session-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 1.375rem;
+      height: 1.375rem;
+      border-radius: 0.45rem;
+      border: 2px solid #9AA59F;
+      background-color: transparent;
+      display: inline-grid;
+      place-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    html.dark .session-checkbox {
+      border-color: #5C6B63;
+    }
+    .session-checkbox::before {
+      content: "";
+      width: 0.7rem;
+      height: 0.42rem;
+      border-left: 2.5px solid #FFFFFF;
+      border-bottom: 2.5px solid #FFFFFF;
+      transform: rotate(-45deg) scale(0);
+      margin-top: -2px;
+      transition: transform 0.12s ease;
+    }
+    .session-checkbox:checked {
+      background-color: #0F6B60;
+      border-color: #0F6B60;
+    }
+    html.dark .session-checkbox:checked {
+      background-color: #168779;
+      border-color: #168779;
+    }
+    .session-checkbox:checked::before {
+      transform: rotate(-45deg) scale(1);
+    }
+
     /* Custom subtle scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
@@ -47,73 +196,57 @@
       background: transparent;
     }
     ::-webkit-scrollbar-thumb {
-      background: rgba(148, 163, 184, 0.35);
+      background: rgba(15, 107, 96, 0.25);
       border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: rgba(148, 163, 184, 0.55);
-    }
-    /* Hide scrollbar for horizontal tab bar on mobile */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-    /* Smooth panel fade */
-    .tab-panel {
-      animation: fadeIn 0.22s ease-out;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200 antialiased selection:bg-indigo-100 selection:text-indigo-900 dark:selection:bg-indigo-900 dark:selection:text-indigo-100">
+<body class="min-h-screen antialiased selection:bg-pine-100 selection:text-pine-900 dark:selection:bg-pine-900 dark:selection:text-pine-100">
 
-  <!-- Toast Notification Container -->
-  <div id="toast-container" class="fixed bottom-4 right-4 left-4 sm:left-auto sm:w-96 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <!-- Toast Notification Container (clears mobile bottom nav) -->
+  <div id="toast-container" aria-live="polite" class="fixed bottom-24 lg:bottom-6 right-4 left-4 sm:left-auto sm:w-96 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- Top Navigation Header -->
-  <header class="sticky top-0 z-30 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
-          <!-- Calendar Icon -->
+  <!-- Compact Sticky Header -->
+  <header class="sticky top-0 z-30 bg-paper/95 dark:bg-night-bg/95 backdrop-blur-sm border-b border-paper-line dark:border-night-line">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-pine-700 text-white flex items-center justify-center shrink-0" aria-hidden="true">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <rect x="3" y="4" width="18" height="18" rx="3"></rect>
             <line x1="16" y1="2" x2="16" y2="6"></line>
             <line x1="8" y1="2" x2="8" y2="6"></line>
             <line x1="3" y1="10" x2="21" y2="10"></line>
           </svg>
         </div>
         <div class="min-w-0">
-          <h1 class="text-sm sm:text-base font-semibold tracking-tight text-slate-900 dark:text-white truncate">
-            Kalender Belajar CPNS 2026
+          <h1 class="text-sm sm:text-base font-bold tracking-tight text-pine-950 dark:text-white truncate leading-tight">
+            Kalender CPNS 2026
           </h1>
-          <p class="text-xs text-slate-500 dark:text-slate-400 truncate">
-            Khusus Pekerja • Acuan BKN No. 9002/B-KS.04.01/SD/K/2026
+          <p class="text-[11px] sm:text-xs text-slate-600 dark:text-slate-400 truncate leading-tight">
+            Khusus Pekerja, acuan BKN 9002
           </p>
         </div>
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
-        <!-- Quick Streak Pill -->
-        <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 dark:bg-amber-950/50 border border-amber-200/70 dark:border-amber-800/50 text-amber-700 dark:text-amber-300 text-xs font-medium" title="Streak belajar harian">
-          <span>🔥</span>
-          <span id="header-streak">0 Hari</span>
-        </div>
+        <!-- Streak Pill: visible on BOTH mobile & desktop for daily motivation -->
+        <button id="btn-header-streak" type="button" aria-label="Lihat progres streak belajar"
+          class="min-h-[40px] px-3 py-1.5 rounded-full bg-sun-100 hover:bg-sun-200 dark:bg-sun-950 dark:hover:bg-sun-900 border border-sun-200 dark:border-sun-700/60 text-sun-700 dark:text-sun-200 text-xs font-bold tabular flex items-center gap-1.5 transition-colors">
+          <svg class="w-3.5 h-3.5 text-sun-600 dark:text-sun-400 shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M10.5 1.8c.4 2.1-.6 3.7-1.6 5-1.1 1.4-2.1 2.7-1.9 5 .1 1.8 1.4 3.4 3.2 3.7-.9-.8-1.4-1.9-1.2-3.1.2-1.1.9-1.9 1.6-2.7.5 1.3 1.5 2.1 1.8 3.5.2.9 0 1.8-.5 2.5 2.3-.5 4.1-2.5 4.1-5.1 0-3.1-2.3-4.9-3.6-6.9-.6-.8-1.1-1.5-1.9-1.9z"/>
+            <path d="M10 18.2c-3.9 0-6.5-2.7-6.5-6.1 0-2.7 1.7-4.5 3-6-.2 1.2.1 2.3.7 3.1.5-1.9 1.9-3.7 2.8-6.4 0 0 0-.6.5-1-.1 0 0 0 0 0" fill="none"/>
+          </svg>
+          <span id="header-streak">0 hr</span>
+        </button>
 
-        <!-- Theme Toggle Button -->
-        <button id="theme-toggle" type="button" aria-label="Ganti Mode Terang/Gelap"
-          class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors">
-          <svg id="icon-sun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <!-- Theme Toggle Button (>=44px tap target) -->
+        <button id="theme-toggle" type="button" aria-label="Ganti tema terang atau gelap"
+          class="w-11 h-11 rounded-xl bg-paper-muted hover:bg-paper-line dark:bg-night-muted dark:hover:bg-night-line text-slate-700 dark:text-slate-200 flex items-center justify-center transition-colors">
+          <svg id="icon-sun" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="12" cy="12" r="5"></circle>
             <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
           </svg>
-          <svg id="icon-moon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg id="icon-moon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
         </button>
@@ -121,461 +254,489 @@
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+  <!-- Main Content (reserves space at bottom for mobile nav bar) -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-28 lg:pb-10 space-y-4 sm:space-y-6">
 
-    <!-- Top Section: Motivational Quote + Countdown Cards -->
-    <section class="space-y-4">
-      <!-- Motivational Quote Banner -->
-      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-slate-800 dark:from-indigo-950 dark:via-slate-900 dark:to-slate-900 border border-indigo-500/20 dark:border-slate-800 p-5 sm:p-6 text-white shadow-sm">
+    <!-- Top Motivation & Countdown Band -->
+    <section aria-label="Motivasi dan Hitung Mundur" class="space-y-3 sm:space-y-4">
+
+      <!-- Motivating Quote Card (Rich Solid Forest Teal, high contrast) -->
+      <div class="rounded-2xl bg-pine-700 dark:bg-pine-900 border border-pine-800/40 dark:border-pine-700/40 p-4 sm:p-6 text-white">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div class="space-y-2 max-w-3xl">
-            <div class="flex items-center gap-2 text-xs font-medium text-indigo-200">
-              <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+          <div class="space-y-2 max-w-2xl">
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-pine-100">
               <span id="today-date-display">Minggu, 27 Desember 2026</span>
-              <span class="opacity-50">•</span>
-              <span>Kutipan Penyemangat</span>
+              <span class="text-pine-200/70">|</span>
+              <span class="text-sun-200 font-semibold">Target Harian Pekerja</span>
             </div>
-            <blockquote id="quote-text" class="text-base sm:text-lg font-medium leading-relaxed text-white">
+            <blockquote id="quote-text" class="text-[15px] sm:text-lg font-semibold leading-snug sm:leading-relaxed text-white">
               "Kurang cerdas dapat diperbaiki dengan belajar, kurang cakap dapat dihilangkan dengan pengalaman. Namun tidak jujur itu sulit diperbaiki."
             </blockquote>
-            <p id="quote-author" class="text-xs sm:text-sm text-indigo-200 font-normal">— Mohammad Hatta</p>
+            <p id="quote-author" class="text-xs sm:text-sm text-pine-100 font-normal">Mohammad Hatta</p>
           </div>
-          <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <div class="flex items-center gap-2 shrink-0">
             <button id="btn-next-quote" type="button"
-              class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-medium text-white backdrop-blur-sm transition-colors flex items-center gap-1.5">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              class="min-h-[44px] px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 active:bg-white/30 text-xs sm:text-sm font-semibold text-white transition-colors flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M23 4v6h-6M1 20v-6h6"></path>
                 <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
               </svg>
-              Kutipan Lain
+              <span>Ganti Kutipan</span>
             </button>
-            <button id="btn-fav-quote" type="button"
-              class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-medium text-white backdrop-blur-sm transition-colors flex items-center gap-1.5">
-              <span id="fav-quote-icon">🤍</span>
-              <span id="fav-quote-label">Simpan Favorit</span>
+            <button id="btn-fav-quote" type="button" aria-pressed="false"
+              class="min-h-[44px] px-3.5 py-2 rounded-xl bg-pine-800/80 hover:bg-pine-900 active:bg-pine-950 border border-white/15 text-xs sm:text-sm font-semibold text-white transition-colors flex items-center gap-1.5">
+              <svg id="fav-quote-svg" class="w-4 h-4 text-sun-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+              </svg>
+              <span id="fav-quote-label">Simpan</span>
             </button>
           </div>
         </div>
       </div>
 
-      <!-- Countdown Cards Grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4" id="countdown-grid">
-        <!-- Populated dynamically by JS -->
+      <!-- Compact Countdown Strip: 3 columns on mobile AND desktop so it stays above the fold -->
+      <div class="grid grid-cols-3 gap-2 sm:gap-3.5" id="countdown-grid">
+        <!-- Populated by JS -->
       </div>
     </section>
 
-    <!-- Navigation Tabs -->
-    <nav aria-label="Menu Utama" class="flex items-center gap-1.5 p-1.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 overflow-x-auto no-scrollbar shadow-sm">
-      <button data-tab="kalender" class="tab-btn flex-1 min-w-[140px] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all flex items-center justify-center gap-2">
-        <span>📅</span> Kalender & Jadwal
+    <!-- Desktop Navigation Tabs (hidden on mobile where bottom nav takes over) -->
+    <nav aria-label="Menu Utama Desktop" class="hidden lg:flex items-center gap-2 p-1.5 rounded-2xl bg-paper-card dark:bg-night-card border border-paper-line dark:border-night-line" role="tablist">
+      <button data-tab="kalender" type="button" role="tab" class="tab-btn flex-1 min-h-[44px] px-4 py-2 rounded-xl text-sm font-semibold transition-colors flex items-center justify-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Kalender & Jadwal
       </button>
-      <button data-tab="pola" class="tab-btn flex-1 min-w-[160px] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all flex items-center justify-center gap-2">
-        <span>⏱️</span> Pola Kerja & Pengingat
+      <button data-tab="pola" type="button" role="tab" class="tab-btn flex-1 min-h-[44px] px-4 py-2 rounded-xl text-sm font-semibold transition-colors flex items-center justify-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        Pola Kerja & Fokus
       </button>
-      <button data-tab="timeline" class="tab-btn flex-1 min-w-[150px] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all flex items-center justify-center gap-2">
-        <span>📋</span> Timeline Resmi BKN
+      <button data-tab="timeline" type="button" role="tab" class="tab-btn flex-1 min-h-[44px] px-4 py-2 rounded-xl text-sm font-semibold transition-colors flex items-center justify-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h11M9 12h11M9 19h11M4 5h.01M4 12h.01M4 19h.01"/></svg>
+        Timeline BKN
       </button>
-      <button data-tab="progres" class="tab-btn flex-1 min-w-[150px] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all flex items-center justify-center gap-2">
-        <span>📈</span> Progres & Tryout
+      <button data-tab="progres" type="button" role="tab" class="tab-btn flex-1 min-h-[44px] px-4 py-2 rounded-xl text-sm font-semibold transition-colors flex items-center justify-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16v-5M12 16V8M17 16v-3"/></svg>
+        Progres & Tryout
       </button>
     </nav>
 
     <!-- ==================== TAB 1: KALENDER & JADWAL ==================== -->
-    <section id="tab-kalender" class="tab-panel grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      
-      <!-- Left: Interactive Calendar (7 cols) -->
-      <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 sm:p-6 shadow-sm space-y-5">
-        <!-- Calendar Controls -->
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 id="calendar-month-title" class="text-lg font-semibold text-slate-900 dark:text-white">Desember 2026</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Klik tanggal untuk membuka target & checklist belajar</p>
+    <section id="tab-kalender" class="tab-panel grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
+
+      <!-- Left: Interactive Calendar (7 cols on desktop) -->
+      <div class="lg:col-span-7 bg-paper-card dark:bg-night-card rounded-2xl border border-paper-line dark:border-night-line p-3.5 sm:p-5 space-y-4">
+        <!-- Calendar Header Controls -->
+        <div class="flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <h2 id="calendar-month-title" class="text-base sm:text-lg font-bold text-pine-950 dark:text-white truncate">Desember 2026</h2>
+            <p class="text-[11px] sm:text-xs text-slate-600 dark:text-slate-400">Ketuk tanggal untuk target belajar</p>
           </div>
-          <div class="flex items-center gap-1.5">
-            <button id="btn-prev-month" type="button" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors" aria-label="Bulan Sebelumnya">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="btn-prev-month" type="button" aria-label="Bulan Sebelumnya"
+              class="w-11 h-11 rounded-xl border border-paper-line dark:border-night-line hover:bg-paper-muted dark:hover:bg-night-muted text-slate-700 dark:text-slate-200 flex items-center justify-center transition-colors">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
             </button>
-            <button id="btn-today-month" type="button" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-200 transition-colors">
+            <button id="btn-today-month" type="button"
+              class="min-h-[44px] px-3 rounded-xl border border-pine-600/30 bg-pine-50 hover:bg-pine-100 dark:bg-pine-900/50 dark:hover:bg-pine-900 text-xs font-bold text-pine-700 dark:text-pine-100 transition-colors">
               Hari Ini
             </button>
-            <button id="btn-next-month" type="button" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors" aria-label="Bulan Berikutnya">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+            <button id="btn-next-month" type="button" aria-label="Bulan Berikutnya"
+              class="w-11 h-11 rounded-xl border border-paper-line dark:border-night-line hover:bg-paper-muted dark:hover:bg-night-muted text-slate-700 dark:text-slate-200 flex items-center justify-center transition-colors">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
             </button>
           </div>
         </div>
 
         <!-- Quick Month Pills -->
-        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" id="month-pills">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="month-pills" role="group" aria-label="Pilih Bulan">
           <!-- Populated by JS -->
         </div>
 
         <!-- Day of Week Header -->
-        <div class="grid grid-cols-7 gap-1 text-center text-xs font-medium text-slate-400 dark:text-slate-500">
+        <div class="grid grid-cols-7 gap-1 text-center text-[11px] sm:text-xs font-bold text-slate-500 dark:text-slate-400">
           <div class="py-1">Sen</div>
           <div class="py-1">Sel</div>
           <div class="py-1">Rab</div>
           <div class="py-1">Kam</div>
           <div class="py-1">Jum</div>
-          <div class="py-1 text-indigo-500 dark:text-indigo-400">Sab</div>
-          <div class="py-1 text-rose-500 dark:text-rose-400">Min</div>
+          <div class="py-1 text-pine-700 dark:text-pine-200">Sab</div>
+          <div class="py-1 text-rose-700 dark:text-rose-300">Min</div>
         </div>
 
-        <!-- Calendar Days Grid -->
-        <div id="calendar-grid" class="grid grid-cols-7 gap-1.5 sm:gap-2">
+        <!-- Calendar Days Grid (48px+ tall touch targets) -->
+        <div id="calendar-grid" class="grid grid-cols-7 gap-1 sm:gap-1.5">
           <!-- Populated by JS -->
         </div>
 
         <!-- Legend -->
-        <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-slate-500 dark:text-slate-400">
-          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span> Administrasi</span>
-          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Persiapan/Jadwal SKD</span>
-          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> Pelaksanaan SKD</span>
-          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-violet-500"></span> Tahapan SKB</span>
-          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Hasil Akhir & DRH</span>
-          <span class="flex items-center gap-1.5"><span class="text-emerald-600 dark:text-emerald-400 font-bold">✓</span> Target Selesai</span>
+        <div class="pt-3 border-t border-paper-line dark:border-night-line flex flex-wrap items-center gap-x-3.5 gap-y-2 text-[11px] text-slate-600 dark:text-slate-400">
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-600"></span>Administrasi</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>Jadwal SKD</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-600"></span>Ujian SKD</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-violet-600"></span>SKB</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>Akhir & DRH</span>
+          <span class="flex items-center gap-1 text-pine-700 dark:text-pine-200 font-semibold">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+            Selesai
+          </span>
         </div>
       </div>
 
-      <!-- Right: Daily Detail Panel (5 cols) -->
-      <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5">
-        <div class="flex items-start justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
-          <div>
-            <span id="detail-day-type" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 mb-1.5">
+      <!-- Right: Daily Detail Panel (5 cols on desktop) -->
+      <div id="daily-detail-card" class="lg:col-span-5 bg-paper-card dark:bg-night-card rounded-2xl border border-paper-line dark:border-night-line p-4 sm:p-5 space-y-5">
+        <div class="flex items-start justify-between gap-3 border-b border-paper-line dark:border-night-line pb-4">
+          <div class="space-y-1">
+            <span id="detail-day-type" class="inline-block px-2.5 py-1 rounded-lg text-[11px] font-bold bg-pine-50 text-pine-800 dark:bg-pine-900/70 dark:text-pine-100">
               Hari Kerja
             </span>
-            <h3 id="detail-date-title" class="text-base sm:text-lg font-semibold text-slate-900 dark:text-white">
+            <h3 id="detail-date-title" class="text-base sm:text-lg font-bold text-pine-950 dark:text-white leading-tight">
               Minggu, 27 Desember 2026
             </h3>
-            <p id="detail-phase-label" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            <p id="detail-phase-label" class="text-xs text-slate-600 dark:text-slate-400">
               Fase 1: Fondasi SKD
             </p>
           </div>
-          <div id="detail-completion-badge" class="hidden px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-xs font-medium shrink-0">
-            ✓ Selesai
+          <div id="detail-completion-badge" class="hidden px-2.5 py-1 rounded-lg bg-pine-700 text-white text-xs font-bold shrink-0">
+            Tuntas
           </div>
         </div>
 
-        <!-- BKN Official Schedule on this Day -->
-        <div class="space-y-2">
-          <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">Tahapan Resmi BKN</h4>
-          <div id="detail-bkn-events" class="space-y-1.5">
-            <!-- Populated by JS -->
+        <!-- Daily Progress Bar (Immediate reward feedback) -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold text-slate-700 dark:text-slate-300">Progres Target Hari Ini</span>
+            <span id="detail-checklist-progress" class="font-bold tabular text-pine-700 dark:text-pine-200">0/2</span>
           </div>
-        </div>
-
-        <!-- Recommended Study Topic -->
-        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 space-y-1">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">🎯 Fokus Materi Hari Ini</span>
-            <span id="detail-pattern-badge" class="text-[11px] text-slate-500 dark:text-slate-400">Pola Seimbang</span>
+          <div class="w-full h-2.5 rounded-full bg-paper-muted dark:bg-night-muted overflow-hidden" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="detail-progress-bar-wrap">
+            <div id="detail-progress-bar" class="h-full rounded-full bg-pine-600 dark:bg-pine-500 transition-all duration-300" style="width: 0%"></div>
           </div>
-          <p id="detail-study-topic" class="text-sm font-medium text-slate-800 dark:text-slate-100"></p>
-          <p id="detail-study-tip" class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed"></p>
+          <p id="detail-progress-hint" class="text-[11px] text-slate-600 dark:text-slate-400">Mulai dari satu sesi kecil saja dulu.</p>
         </div>
 
         <!-- Daily Session Checklist -->
-        <div class="space-y-2.5">
-          <div class="flex items-center justify-between">
-            <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">Checklist Sesi Belajar</h4>
-            <span id="detail-checklist-progress" class="text-xs font-medium text-slate-500 dark:text-slate-400">0/3</span>
-          </div>
+        <div class="space-y-2">
+          <h4 class="text-xs font-bold text-slate-700 dark:text-slate-300">Checklist Sesi Belajar</h4>
           <div id="detail-checklist" class="space-y-2">
             <!-- Populated by JS -->
           </div>
         </div>
 
-        <!-- Personal Notes -->
-        <div class="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
-          <div class="flex items-center justify-between">
-            <label for="detail-note" class="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">Catatan Pribadi</label>
-            <span id="note-saved-indicator" class="text-[11px] text-emerald-600 dark:text-emerald-400 opacity-0 transition-opacity">Tersimpan</span>
+        <!-- Recommended Study Topic -->
+        <div class="p-3.5 rounded-xl bg-sun-50 dark:bg-sun-950/40 border border-sun-200 dark:border-sun-700/40 space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-sun-700 dark:text-sun-200">Fokus Materi Hari Ini</span>
+            <span id="detail-pattern-badge" class="text-[11px] font-medium text-sun-700/90 dark:text-sun-200/80">Pola Seimbang</span>
           </div>
-          <textarea id="detail-note" rows="3" placeholder="Catat materi yang masih sulit, skor latihan hari ini, atau pengingat pribadi..."
-            class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 px-3.5 py-2.5 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 transition-all resize-none"></textarea>
+          <p id="detail-study-topic" class="text-sm font-bold text-pine-950 dark:text-white"></p>
+          <p id="detail-study-tip" class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+        </div>
+
+        <!-- BKN Official Schedule on this Day -->
+        <div class="space-y-2">
+          <h4 class="text-xs font-bold text-slate-700 dark:text-slate-300">Tahapan Resmi BKN</h4>
+          <div id="detail-bkn-events" class="space-y-1.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Personal Notes -->
+        <div class="space-y-2 pt-2 border-t border-paper-line dark:border-night-line">
+          <div class="flex items-center justify-between">
+            <label for="detail-note" class="text-xs font-bold text-slate-700 dark:text-slate-300">Catatan Pribadi</label>
+            <span id="note-saved-indicator" class="text-[11px] font-semibold text-pine-700 dark:text-pine-200 opacity-0 transition-opacity">Tersimpan</span>
+          </div>
+          <textarea id="detail-note" rows="3" placeholder="Catat materi yang masih sulit, skor latihan, atau pengingat pribadi..."
+            class="w-full rounded-xl border border-paper-line dark:border-night-line bg-paper dark:bg-night-muted px-3.5 py-3 text-sm text-pine-950 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 focus:border-pine-600 transition-colors resize-none"></textarea>
         </div>
       </div>
     </section>
 
-    <!-- ==================== TAB 2: POLA KERJA & PENGINGAT ==================== -->
-    <section id="tab-pola" class="tab-panel hidden space-y-6">
-      
-      <!-- Work-Study Pattern Selector -->
-      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5">
-        <div>
-          <h2 class="text-lg font-semibold text-slate-900 dark:text-white">Pengatur Waktu Belajar Khusus Pekerja</h2>
-          <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Pilih pola belajar Senin–Jumat yang paling sesuai dengan ritme kerja Anda. Jadwal akhir pekan otomatis disesuaikan untuk simulasi & pemulihan.</p>
+    <!-- ==================== TAB 2: POLA KERJA & FOKUS ==================== -->
+    <section id="tab-pola" class="tab-panel hidden space-y-5">
+
+      <!-- Integrated Focus Timer (placed FIRST on mobile tab for instant access) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+        <div class="bg-paper-card dark:bg-night-card rounded-2xl border border-paper-line dark:border-night-line p-4 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-pine-950 dark:text-white">Timer Fokus Belajar</h2>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Jaga konsentrasi tanpa terganggu notifikasi lain.</p>
+            </div>
+            <span id="timer-status-badge" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-paper-muted dark:bg-night-muted text-slate-700 dark:text-slate-300">Siap</span>
+          </div>
+
+          <!-- Timer Modes -->
+          <div class="grid grid-cols-3 gap-2">
+            <button data-timer-mode="pomodoro" type="button" class="timer-mode-btn min-h-[52px] px-2 py-2 rounded-xl text-xs font-semibold border transition-colors">
+              Pomodoro<br><span class="text-[11px] font-normal">25 mnt</span>
+            </button>
+            <button data-timer-mode="micro" type="button" class="timer-mode-btn min-h-[52px] px-2 py-2 rounded-xl text-xs font-semibold border transition-colors">
+              Micro-Drill<br><span class="text-[11px] font-normal">20 mnt</span>
+            </button>
+            <button data-timer-mode="cat" type="button" class="timer-mode-btn min-h-[52px] px-2 py-2 rounded-xl text-xs font-semibold border transition-colors">
+              Simulasi CAT<br><span class="text-[11px] font-normal">100 mnt</span>
+            </button>
+          </div>
+
+          <!-- Timer Display -->
+          <div class="text-center py-4 rounded-2xl bg-paper dark:bg-night-muted border border-paper-line dark:border-night-line">
+            <div id="timer-display" class="text-5xl sm:text-6xl font-extrabold tracking-tight tabular text-pine-800 dark:text-pine-100">
+              25:00
+            </div>
+            <p id="timer-label" class="text-xs font-medium text-slate-600 dark:text-slate-400 mt-2">Sesi Fokus Pomodoro (25 Menit)</p>
+          </div>
+
+          <!-- Timer Controls -->
+          <div class="grid grid-cols-2 gap-3">
+            <button id="btn-timer-toggle" type="button"
+              class="min-h-[48px] px-5 py-2.5 rounded-xl bg-pine-700 hover:bg-pine-800 active:bg-pine-900 text-white text-sm font-bold transition-colors">
+              Mulai Fokus
+            </button>
+            <button id="btn-timer-reset" type="button"
+              class="min-h-[48px] px-4 py-2.5 rounded-xl border border-paper-line dark:border-night-line hover:bg-paper-muted dark:hover:bg-night-muted text-slate-700 dark:text-slate-200 text-sm font-semibold transition-colors">
+              Reset
+            </button>
+          </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="pattern-cards">
+        <!-- Reminder & Calendar Export Card -->
+        <div class="bg-paper-card dark:bg-night-card rounded-2xl border border-paper-line dark:border-night-line p-4 sm:p-6 space-y-4">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-pine-950 dark:text-white">Pengingat & Kalender HP</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Impor jadwal resmi ke Google Calendar atau Apple Calendar.</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-paper dark:bg-night-muted border border-paper-line dark:border-night-line flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p class="text-sm font-bold text-pine-950 dark:text-white">Notifikasi Browser</p>
+              <p id="notif-status-text" class="text-xs text-slate-600 dark:text-slate-400">Belum diaktifkan</p>
+            </div>
+            <button id="btn-enable-notif" type="button"
+              class="min-h-[44px] px-4 py-2 rounded-xl bg-pine-700 hover:bg-pine-800 text-white text-xs font-bold transition-colors shrink-0">
+              Aktifkan
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button id="btn-test-reminder" type="button"
+              class="min-h-[48px] px-4 py-2.5 rounded-xl border border-paper-line dark:border-night-line hover:bg-paper-muted dark:hover:bg-night-muted text-sm font-semibold text-slate-800 dark:text-slate-100 transition-colors">
+              Tes Pengingat
+            </button>
+            <button id="btn-export-ics" type="button"
+              class="min-h-[48px] px-4 py-2.5 rounded-xl bg-sun-600 hover:bg-sun-700 text-white text-sm font-bold transition-colors">
+              Ekspor .ics ke HP
+            </button>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+            File <code class="px-1.5 py-0.5 rounded bg-paper-muted dark:bg-night-muted font-semibold">.ics</code> berisi 18 tahapan resmi CASN 2026 untuk langsung dibuka di aplikasi kalender HP Anda.
+          </p>
+        </div>
+      </div>
+
+      <!-- Work-Study Pattern Selector -->
+      <div class="bg-paper-card dark:bg-night-card rounded-2xl border border-paper-line dark:border-night-line p-4 sm:p-6 space-y-5">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-pine-950 dark:text-white">Pola Belajar Khusus Pekerja</h3>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5">Pilih ritme Senin sampai Jumat. Akhir pekan otomatis dialokasikan untuk simulasi dan pemulihan.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3" id="pattern-cards">
           <!-- Populated by JS -->
         </div>
 
-        <!-- Editable Session Times -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 pt-4 border-t border-slate-100 dark:border-slate-800">
-          <!-- Weekday Sessions -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 pt-4 border-t border-paper-line dark:border-night-line">
           <div class="space-y-3">
             <div class="flex items-center justify-between">
-              <h3 class="text-sm font-semibold text-slate-900 dark:text-white">📅 Jadwal Hari Kerja (Senin – Jumat)</h3>
-              <span class="text-xs text-slate-500 dark:text-slate-400">Jam dapat diedit</span>
+              <h4 class="text-sm font-bold text-pine-950 dark:text-white">Jadwal Hari Kerja (Senin sampai Jumat)</h4>
+              <span class="text-xs text-slate-600 dark:text-slate-400">Jam dapat diubah</span>
             </div>
             <div id="weekday-sessions-editor" class="space-y-2.5">
               <!-- Populated by JS -->
             </div>
           </div>
 
-          <!-- Weekend Sessions -->
           <div class="space-y-3">
             <div class="flex items-center justify-between">
-              <h3 class="text-sm font-semibold text-slate-900 dark:text-white">🌿 Jadwal Akhir Pekan (Sabtu – Minggu)</h3>
-              <span class="text-xs text-emerald-600 dark:text-emerald-400">Anti-Burnout</span>
+              <h4 class="text-sm font-bold text-pine-950 dark:text-white">Jadwal Akhir Pekan (Sabtu & Minggu)</h4>
+              <span class="text-xs font-semibold text-pine-700 dark:text-pine-200">Anti-Burnout</span>
             </div>
             <div class="space-y-2.5">
-              <div class="p-3.5 rounded-xl bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/50">
-                <div class="flex items-center justify-between mb-1">
-                  <span class="text-xs font-semibold text-indigo-700 dark:text-indigo-300">Sabtu • Simulasi Tryout CAT</span>
-                  <span class="text-xs font-mono text-indigo-600 dark:text-indigo-400">09:00 – 10:40</span>
+              <div class="p-3.5 rounded-xl bg-pine-50 dark:bg-pine-950/60 border border-pine-200/70 dark:border-pine-800/60">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="text-xs font-bold text-pine-800 dark:text-pine-100">Sabtu: Simulasi Tryout CAT</span>
+                  <span class="text-xs font-bold tabular text-pine-700 dark:text-pine-200">09:00 - 10:40</span>
                 </div>
-                <p class="text-xs text-slate-600 dark:text-slate-300">Kerjakan 1 paket Tryout SKD/SKB penuh (100 menit) dengan suasana tenang, lalu istirahat total di sore hari.</p>
+                <p class="text-xs text-slate-700 dark:text-slate-300">Kerjakan 1 paket Tryout SKD/SKB penuh (100 menit), lalu istirahat di sore hari.</p>
               </div>
-              <div class="p-3.5 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-100 dark:border-emerald-900/50">
-                <div class="flex items-center justify-between mb-1">
-                  <span class="text-xs font-semibold text-emerald-700 dark:text-emerald-300">Minggu • Evaluasi & Istirahat</span>
-                  <span class="text-xs font-mono text-emerald-600 dark:text-emerald-400">09:30 – 11:00</span>
+              <div class="p-3.5 rounded-xl bg-sun-50 dark:bg-sun-950/40 border border-sun-200/80 dark:border-sun-700/40">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="text-xs font-bold text-sun-700 dark:text-sun-200">Minggu: Evaluasi & Istirahat</span>
+                  <span class="text-xs font-bold tabular text-sun-700 dark:text-sun-200">09:30 - 11:00</span>
                 </div>
-                <p class="text-xs text-slate-600 dark:text-slate-300">Review kesalahan tryout (90 menit) dan catat pola soal lemah. Sisanya gunakan untuk istirahat agar siap bekerja Senin.</p>
+                <p class="text-xs text-slate-700 dark:text-slate-300">Review kesalahan tryout (90 menit) dan catat pola soal lemah. Sisanya untuk istirahat.</p>
               </div>
             </div>
           </div>
         </div>
-      </div>
-
-      <!-- Reminder & Focus Timer Grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        
-        <!-- Reminder & Calendar Export Card -->
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5">
-          <div>
-            <h3 class="text-base font-semibold text-slate-900 dark:text-white">🔔 Sistem Pengingat & Ekspor Kalender</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Aktifkan notifikasi browser agar diingatkan tepat saat sesi belajar tiba.</p>
-          </div>
-
-          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/70 flex items-center justify-between gap-4">
-            <div>
-              <p class="text-sm font-medium text-slate-800 dark:text-slate-100">Notifikasi Browser</p>
-              <p id="notif-status-text" class="text-xs text-slate-500 dark:text-slate-400">Belum diaktifkan</p>
-            </div>
-            <button id="btn-enable-notif" type="button"
-              class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium transition-colors shrink-0">
-              Aktifkan
-            </button>
-          </div>
-
-          <div class="flex flex-wrap gap-3">
-            <button id="btn-test-reminder" type="button"
-              class="flex-1 min-w-[160px] px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 transition-colors flex items-center justify-center gap-2">
-              <span>🎵</span> Tes Pengingat
-            </button>
-            <button id="btn-export-ics" type="button"
-              class="flex-1 min-w-[180px] px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-medium transition-colors flex items-center justify-center gap-2">
-              <span>📲</span> Ekspor ke Kalender HP (.ics)
-            </button>
-          </div>
-          <p class="text-[11px] text-slate-400 dark:text-slate-500 leading-relaxed">
-            File <code class="px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800">.ics</code> berisi seluruh 18 tahapan resmi CASN 2026 dan dapat langsung diimpor ke Apple Calendar (iPhone) atau Google Calendar.
-          </p>
-        </div>
-
-        <!-- Integrated Focus Timer Card -->
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5">
-          <div class="flex items-center justify-between">
-            <div>
-              <h3 class="text-base font-semibold text-slate-900 dark:text-white">⏳ Timer Fokus Belajar</h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Jaga konsentrasi tanpa terganggu notifikasi lain.</p>
-            </div>
-            <span id="timer-status-badge" class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Siap</span>
-          </div>
-
-          <!-- Timer Modes -->
-          <div class="grid grid-cols-3 gap-2">
-            <button data-timer-mode="pomodoro" class="timer-mode-btn px-3 py-2 rounded-xl text-xs font-medium border transition-colors">
-              Pomodoro<br><span class="text-[10px] opacity-75">25 / 5 mnt</span>
-            </button>
-            <button data-timer-mode="micro" class="timer-mode-btn px-3 py-2 rounded-xl text-xs font-medium border transition-colors">
-              Micro-Drill<br><span class="text-[10px] opacity-75">20 mnt</span>
-            </button>
-            <button data-timer-mode="cat" class="timer-mode-btn px-3 py-2 rounded-xl text-xs font-medium border transition-colors">
-              Simulasi CAT<br><span class="text-[10px] opacity-75">100 mnt</span>
-            </button>
-          </div>
-
-          <!-- Timer Display -->
-          <div class="text-center py-3">
-            <div id="timer-display" class="text-5xl sm:text-6xl font-bold tracking-tight font-mono text-slate-900 dark:text-white">
-              25:00
-            </div>
-            <p id="timer-label" class="text-xs text-slate-500 dark:text-slate-400 mt-2">Sesi Fokus Pomodoro</p>
-          </div>
-
-          <!-- Timer Controls -->
-          <div class="flex items-center justify-center gap-3">
-            <button id="btn-timer-toggle" type="button"
-              class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium transition-colors min-w-[120px]">
-              Mulai
-            </button>
-            <button id="btn-timer-reset" type="button"
-              class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm font-medium transition-colors">
-              Reset
-            </button>
-          </div>
-        </div>
-
       </div>
     </section>
 
     <!-- ==================== TAB 3: TIMELINE RESMI BKN ==================== -->
-    <section id="tab-timeline" class="tab-panel hidden space-y-5">
-      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5">
+    <section id="tab-timeline" class="tab-panel hidden space-y-4">
+      <div class="bg-paper-card dark:bg-night-card rounded-2xl border border-paper-line dark:border-night-line p-4 sm:p-6 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 class="text-lg font-semibold text-slate-900 dark:text-white">Timeline Resmi Seleksi CPNS 2026</h2>
-            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Berdasarkan Surat Kepala BKN No. 9002/B-KS.04.01/SD/K/2026</p>
+            <h2 class="text-base sm:text-lg font-bold text-pine-950 dark:text-white">Timeline Resmi Seleksi CPNS 2026</h2>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">Surat Kepala BKN No. 9002/B-KS.04.01/SD/K/2026</p>
           </div>
           <button id="btn-export-ics-2" type="button"
-            class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 transition-colors self-start sm:self-auto">
-            📲 Unduh Jadwal (.ics)
+            class="min-h-[44px] px-4 py-2 rounded-xl bg-pine-700 hover:bg-pine-800 text-white text-xs font-bold transition-colors self-start sm:self-auto">
+            Unduh Jadwal (.ics)
           </button>
         </div>
 
-        <div id="bkn-timeline-list" class="space-y-3">
+        <div id="bkn-timeline-list" class="space-y-2.5">
           <!-- Populated by JS -->
         </div>
       </div>
     </section>
 
     <!-- ==================== TAB 4: PROGRES & TRYOUT ==================== -->
-    <section id="tab-progres" class="tab-panel hidden space-y-6">
-      
-      <!-- Summary Stats -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm">
-          <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Streak Belajar Harian</p>
-          <p id="stat-streak" class="text-3xl font-bold text-amber-500 mt-1">0 Hari</p>
-          <p class="text-xs text-slate-400 dark:text-slate-500 mt-1">Konsistensi adalah kunci pekerja</p>
+    <section id="tab-progres" class="tab-panel hidden space-y-5">
+
+      <!-- Summary Stats (2-col on mobile + wide best score, 3-col on sm+) -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
+        <div class="bg-paper-card dark:bg-night-card rounded-2xl border border-paper-line dark:border-night-line p-4 sm:p-5">
+          <p class="text-xs font-semibold text-slate-600 dark:text-slate-400">Streak Belajar</p>
+          <p id="stat-streak" class="text-2xl sm:text-3xl font-extrabold tabular text-sun-600 dark:text-sun-400 mt-1">0 Hari</p>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Konsisten tiap hari</p>
         </div>
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm">
-          <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Total Sesi Selesai</p>
-          <p id="stat-sessions" class="text-3xl font-bold text-indigo-600 dark:text-indigo-400 mt-1">0 Sesi</p>
-          <p class="text-xs text-slate-400 dark:text-slate-500 mt-1">Akumulasi checklist harian</p>
+        <div class="bg-paper-card dark:bg-night-card rounded-2xl border border-paper-line dark:border-night-line p-4 sm:p-5">
+          <p class="text-xs font-semibold text-slate-600 dark:text-slate-400">Sesi Selesai</p>
+          <p id="stat-sessions" class="text-2xl sm:text-3xl font-extrabold tabular text-pine-700 dark:text-pine-200 mt-1">0 Sesi</p>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Total checklist harian</p>
         </div>
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm">
-          <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Skor Tryout SKD Tertinggi</p>
-          <p id="stat-best-score" class="text-3xl font-bold text-emerald-600 dark:text-emerald-400 mt-1">-</p>
-          <p id="stat-best-status" class="text-xs text-slate-400 dark:text-slate-500 mt-1">Passing Grade: TWK 65, TIU 80, TKP 166</p>
+        <div class="col-span-2 sm:col-span-1 bg-paper-card dark:bg-night-card rounded-2xl border border-paper-line dark:border-night-line p-4 sm:p-5">
+          <p class="text-xs font-semibold text-slate-600 dark:text-slate-400">Skor SKD Tertinggi</p>
+          <p id="stat-best-score" class="text-2xl sm:text-3xl font-extrabold tabular text-emerald-700 dark:text-emerald-400 mt-1">-</p>
+          <p id="stat-best-status" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">PG: TWK 65, TIU 80, TKP 166</p>
         </div>
       </div>
 
-      <!-- Tryout Input & Chart Grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        
+      <!-- Tryout Input & History Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
+
         <!-- Form Add Tryout (5 cols) -->
-        <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="lg:col-span-5 bg-paper-card dark:bg-night-card rounded-2xl border border-paper-line dark:border-night-line p-4 sm:p-6 space-y-4">
           <div>
-            <h3 class="text-base font-semibold text-slate-900 dark:text-white">Catat Skor Tryout SKD</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Passing Grade Umum: TWK ≥ 65 • TIU ≥ 80 • TKP ≥ 166</p>
+            <h3 class="text-base font-bold text-pine-950 dark:text-white">Catat Skor Tryout SKD</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Passing Grade Umum: TWK 65, TIU 80, TKP 166</p>
           </div>
           <form id="tryout-form" class="space-y-3.5">
             <div>
-              <label for="to-name" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Nama Tryout / Paket</label>
+              <label for="to-name" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nama Tryout / Paket</label>
               <input id="to-name" type="text" required placeholder="Contoh: Tryout SKD #1"
-                class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40" />
+                class="w-full min-h-[44px] rounded-xl border border-paper-line dark:border-night-line bg-paper dark:bg-night-muted px-3.5 py-2.5 text-sm text-pine-950 dark:text-white placeholder-slate-500 focus:border-pine-600" />
             </div>
             <div>
-              <label for="to-date" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Tanggal</label>
+              <label for="to-date" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Tanggal</label>
               <input id="to-date" type="date" required
-                class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40" />
+                class="w-full min-h-[44px] rounded-xl border border-paper-line dark:border-night-line bg-paper dark:bg-night-muted px-3.5 py-2.5 text-sm text-pine-950 dark:text-white focus:border-pine-600" />
             </div>
-            <div class="grid grid-cols-3 gap-3">
+            <div class="grid grid-cols-3 gap-2.5">
               <div>
-                <label for="to-twk" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">TWK (Maks 150)</label>
-                <input id="to-twk" type="number" min="0" max="150" required placeholder="85"
-                  class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40" />
+                <label for="to-twk" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">TWK</label>
+                <input id="to-twk" type="number" inputmode="numeric" min="0" max="150" required placeholder="0-150"
+                  class="w-full min-h-[44px] rounded-xl border border-paper-line dark:border-night-line bg-paper dark:bg-night-muted px-3 py-2.5 text-sm tabular text-pine-950 dark:text-white focus:border-pine-600" />
               </div>
               <div>
-                <label for="to-tiu" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">TIU (Maks 175)</label>
-                <input id="to-tiu" type="number" min="0" max="175" required placeholder="110"
-                  class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40" />
+                <label for="to-tiu" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">TIU</label>
+                <input id="to-tiu" type="number" inputmode="numeric" min="0" max="175" required placeholder="0-175"
+                  class="w-full min-h-[44px] rounded-xl border border-paper-line dark:border-night-line bg-paper dark:bg-night-muted px-3 py-2.5 text-sm tabular text-pine-950 dark:text-white focus:border-pine-600" />
               </div>
               <div>
-                <label for="to-tkp" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">TKP (Maks 225)</label>
-                <input id="to-tkp" type="number" min="0" max="225" required placeholder="185"
-                  class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40" />
+                <label for="to-tkp" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">TKP</label>
+                <input id="to-tkp" type="number" inputmode="numeric" min="0" max="225" required placeholder="0-225"
+                  class="w-full min-h-[44px] rounded-xl border border-paper-line dark:border-night-line bg-paper dark:bg-night-muted px-3 py-2.5 text-sm tabular text-pine-950 dark:text-white focus:border-pine-600" />
               </div>
             </div>
             <button type="submit"
-              class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium transition-colors">
+              class="w-full min-h-[48px] py-2.5 rounded-xl bg-pine-700 hover:bg-pine-800 active:bg-pine-900 text-white text-sm font-bold transition-colors">
               Simpan Skor Tryout
             </button>
           </form>
         </div>
 
         <!-- Chart & History (7 cols) -->
-        <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5">
+        <div class="lg:col-span-7 bg-paper-card dark:bg-night-card rounded-2xl border border-paper-line dark:border-night-line p-4 sm:p-6 space-y-5">
           <div class="flex items-center justify-between">
-            <h3 class="text-base font-semibold text-slate-900 dark:text-white">Riwayat & Grafik Skor SKD</h3>
-            <span class="text-xs text-slate-400 dark:text-slate-500">Maksimal 550</span>
+            <h3 class="text-base font-bold text-pine-950 dark:text-white">Grafik & Riwayat Skor SKD</h3>
+            <span class="text-xs font-medium text-slate-600 dark:text-slate-400">Maks 550</span>
           </div>
 
-          <!-- Visual Bar Chart -->
           <div id="tryout-chart" class="space-y-3">
             <!-- Populated by JS -->
           </div>
 
-          <!-- History Table -->
-          <div class="overflow-x-auto">
+          <div class="overflow-x-auto -mx-1 px-1">
             <table class="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
-                <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
-                  <th class="py-2 pr-3 font-medium">Tryout</th>
-                  <th class="py-2 px-2 font-medium text-center">TWK</th>
-                  <th class="py-2 px-2 font-medium text-center">TIU</th>
-                  <th class="py-2 px-2 font-medium text-center">TKP</th>
-                  <th class="py-2 px-2 font-medium text-center">Total</th>
-                  <th class="py-2 pl-2 font-medium text-right">Status</th>
-                  <th class="py-2 pl-2"></th>
+                <tr class="border-b border-paper-line dark:border-night-line text-slate-600 dark:text-slate-400">
+                  <th class="py-2 pr-2 font-semibold">Tryout</th>
+                  <th class="py-2 px-1.5 font-semibold text-center">TWK</th>
+                  <th class="py-2 px-1.5 font-semibold text-center">TIU</th>
+                  <th class="py-2 px-1.5 font-semibold text-center">TKP</th>
+                  <th class="py-2 px-1.5 font-semibold text-center">Total</th>
+                  <th class="py-2 pl-1.5 font-semibold text-right">Status</th>
+                  <th class="py-2 pl-1"><span class="sr-only">Hapus</span></th>
                 </tr>
               </thead>
-              <tbody id="tryout-table-body" class="divide-y divide-slate-100 dark:divide-slate-800/70">
+              <tbody id="tryout-table-body" class="divide-y divide-paper-line dark:divide-night-line">
                 <!-- Populated by JS -->
               </tbody>
             </table>
           </div>
         </div>
-
       </div>
     </section>
 
   </main>
 
-  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center text-xs text-slate-400 dark:text-slate-500">
-    Dirancang khusus untuk pejuang CPNS 2026 yang belajar di sela kesibukan kerja. Semua data tersimpan lokal di browser Anda.
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 pb-28 lg:pb-8 pt-2 text-center text-xs text-slate-600 dark:text-slate-400">
+    Semua progres belajar tersimpan otomatis di browser perangkat Anda.
   </footer>
+
+  <!-- Fixed Bottom Navigation Bar for Mobile & Tablet (< lg) -->
+  <nav aria-label="Navigasi Bawah" class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-paper-card/98 dark:bg-night-card/98 border-t border-paper-line dark:border-night-line mobile-bottom-nav">
+    <div class="grid grid-cols-4 gap-1 px-2 pt-1.5 max-w-lg mx-auto">
+      <button data-tab="kalender" type="button" class="tab-btn-mobile min-h-[52px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>Kalender</span>
+      </button>
+      <button data-tab="pola" type="button" class="tab-btn-mobile min-h-[52px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span>Fokus</span>
+      </button>
+      <button data-tab="timeline" type="button" class="tab-btn-mobile min-h-[52px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h11M9 12h11M9 19h11M4 5h.01M4 12h.01M4 19h.01"/></svg>
+        <span>BKN</span>
+      </button>
+      <button data-tab="progres" type="button" class="tab-btn-mobile min-h-[52px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16v-5M12 16V8M17 16v-3"/></svg>
+        <span>Progres</span>
+      </button>
+    </div>
+  </nav>
 
   <!-- ==================== JAVASCRIPT ==================== -->
   <script>
     (function () {
       'use strict';
 
-      // ==========================================
-      // 1. DATA & CONSTANTS
-      // ==========================================
       const STORAGE_KEY = 'cpns2026_worker_planner_v1';
-
-      // Reference Today Date (uses real date, defaults to 2026-12-27 if outside range or uses actual local date)
       const now = new Date();
       const TODAY_STR = formatDateISO(now);
 
-      // Official BKN Schedule (Surat Kepala BKN No. 9002/B-KS.04.01/SD/K/2026)
       const BKN_STAGES = [
         { id: 1,  name: 'Pendaftaran Seleksi CPNS', start: '2026-11-27', end: '2026-12-27', color: 'sky', category: 'Administrasi' },
         { id: 2,  name: 'Seleksi Administrasi', start: '2026-11-27', end: '2027-01-04', color: 'sky', category: 'Administrasi' },
@@ -597,14 +758,12 @@
         { id: 18, name: 'Usul Penetapan NIP CPNS', start: '2027-05-08', end: '2027-05-22', color: 'emerald', category: 'Akhir & DRH' }
       ];
 
-      // Key Countdown Milestones
       const COUNTDOWN_TARGETS = [
-        { title: 'Pengumuman Administrasi', date: '2027-01-05', subtitle: '5 Januari 2027', accent: 'sky' },
-        { title: 'Pelaksanaan SKD CAT BKN', date: '2027-02-02', subtitle: '2 Februari 2027', accent: 'rose' },
-        { title: 'Pelaksanaan SKB CAT', date: '2027-03-30', subtitle: '30 Maret 2027', accent: 'violet' }
+        { short: 'Administrasi', title: 'Pengumuman Administrasi', date: '2027-01-05', subtitle: '5 Jan 2027', accent: 'sky' },
+        { short: 'SKD CAT', title: 'Pelaksanaan SKD CAT BKN', date: '2027-02-02', subtitle: '2 Feb 2027', accent: 'rose' },
+        { short: 'SKB CAT', title: 'Pelaksanaan SKB CAT', date: '2027-03-30', subtitle: '30 Mar 2027', accent: 'violet' }
       ];
 
-      // 16 Authentic & Grounded Motivational Quotes
       const QUOTES = [
         { text: 'Kurang cerdas dapat diperbaiki dengan belajar, kurang cakap dapat dihilangkan dengan pengalaman. Namun tidak jujur itu sulit diperbaiki.', author: 'Mohammad Hatta' },
         { text: 'Satu jam yang tenang di sela kesibukan kerja jauh lebih berharga daripada rencana besar yang tak pernah dimulai.', author: 'Pengingat Pejuang CPNS' },
@@ -624,42 +783,40 @@
         { text: 'Hari ini cukup selesaikan target kecilmu. Esok kita ulangi lagi. Begitulah cara gunung yang tinggi didaki.', author: 'Catatan Pekerja' }
       ];
 
-      // 3 Work-Study Patterns
       const PATTERNS = {
         seimbang: {
           id: 'seimbang',
           name: 'Pola Seimbang',
-          summary: 'Pagi + Siang + Malam • ±2 Jam/Hari',
-          desc: 'Cocok untuk pekerja 08.00–17.00 yang ingin membagi beban belajar agar tidak jenuh.',
+          summary: 'Pagi + Siang + Malam, sekitar 2 jam/hari',
+          desc: 'Cocok untuk pekerja 08:00 sampai 17:00 yang ingin membagi beban belajar agar tidak jenuh.',
           sessions: [
-            { id: 's1', title: 'Sesi Pagi (45 mnt)', desc: 'Baca materi & konsep TWK/Regulasi', time: '05:30', end: '06:15' },
-            { id: 's2', title: 'Micro-Drill Siang (20 mnt)', desc: '15 soal cepat TKP/TIU saat istirahat kantor', time: '12:30', end: '12:50' },
-            { id: 's3', title: 'Sesi Malam (60 mnt)', desc: 'Latihan soal & pembahasan mendalam', time: '20:00', end: '21:00' }
+            { id: 's1', title: 'Sesi Pagi (45 mnt)', desc: 'Baca materi & konsep TWK/Regulasi', time: '05:30' },
+            { id: 's2', title: 'Micro-Drill Siang (20 mnt)', desc: '15 soal cepat TKP/TIU saat istirahat kantor', time: '12:30' },
+            { id: 's3', title: 'Sesi Malam (60 mnt)', desc: 'Latihan soal & pembahasan mendalam', time: '20:00' }
           ]
         },
         malam: {
           id: 'malam',
           name: 'Pola Fokus Malam',
-          summary: 'Siang + Malam • ±2 Jam/Hari',
-          desc: 'Ideal jika pagi hari Anda sangat sibuk dengan persiapan kerja atau perjalanan jauh.',
+          summary: 'Siang + Malam, sekitar 2 jam/hari',
+          desc: 'Ideal jika pagi hari sangat sibuk dengan persiapan kerja atau perjalanan jauh.',
           sessions: [
-            { id: 's1', title: 'Micro-Drill Siang (20 mnt)', desc: '15 soal cepat TKP/TIU di jam istirahat', time: '12:30', end: '12:50' },
-            { id: 's2', title: 'Fokus Malam (105 mnt)', desc: 'Pendalaman materi & drill soal intensif', time: '19:30', end: '21:15' }
+            { id: 's1', title: 'Micro-Drill Siang (20 mnt)', desc: '15 soal cepat TKP/TIU di jam istirahat', time: '12:30' },
+            { id: 's2', title: 'Fokus Malam (105 mnt)', desc: 'Pendalaman materi & drill soal intensif', time: '19:30' }
           ]
         },
         subuh: {
           id: 'subuh',
           name: 'Pola Subuh Warrior',
-          summary: 'Pagi Fokus + Review Malam • ±1 Jam 45 Mnt',
-          desc: 'Terbaik bagi Anda yang otaknya paling segar di pagi buta sebelum aktivitas kantor.',
+          summary: 'Pagi Fokus + Review Malam, 1 jam 45 mnt',
+          desc: 'Terbaik bagi Anda yang paling fokus di pagi buta sebelum aktivitas kantor.',
           sessions: [
-            { id: 's1', title: 'Fokus Subuh (75 mnt)', desc: 'Materi berat (TIU/TWK/SKB) saat suasana hening', time: '04:45', end: '06:00' },
-            { id: 's2', title: 'Review Malam (30 mnt)', desc: 'Review ringan, flashcard & catatan salah', time: '20:00', end: '20:30' }
+            { id: 's1', title: 'Fokus Subuh (75 mnt)', desc: 'Materi berat (TIU/TWK/SKB) saat suasana hening', time: '04:45' },
+            { id: 's2', title: 'Review Malam (30 mnt)', desc: 'Review ringan, flashcard & catatan salah', time: '20:00' }
           ]
         }
       };
 
-      // Calendar Months Available (Dec 2026 – May 2027)
       const CALENDAR_MONTHS = [
         { year: 2026, month: 11, label: 'Des 2026', full: 'Desember 2026' },
         { year: 2027, month: 0,  label: 'Jan 2027', full: 'Januari 2027' },
@@ -669,22 +826,19 @@
         { year: 2027, month: 4,  label: 'Mei 2027', full: 'Mei 2027' }
       ];
 
-      // ==========================================
-      // 2. STATE MANAGEMENT (localStorage)
-      // ==========================================
       const defaultState = {
         theme: window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
         activeTab: 'kalender',
-        selectedMonthIdx: 0, // Dec 2026
+        selectedMonthIdx: 0,
         selectedDate: TODAY_STR >= '2026-12-01' && TODAY_STR <= '2027-05-31' ? TODAY_STR : '2026-12-27',
         patternId: 'seimbang',
-        customTimes: {}, // { 'seimbang_s1': '05:30', ... }
-        checklists: {},  // { '2026-12-27': { s1: true, s2: false } }
-        notes: {},       // { '2026-12-27': 'Catatan...' }
+        customTimes: {},
+        checklists: {},
+        notes: {},
         quoteIdx: 0,
-        favQuotes: [],   // [0, 3, ...]
+        favQuotes: [],
         notifEnabled: false,
-        tryouts: []      // [{ id, name, date, twk, tiu, tkp }]
+        tryouts: []
       };
 
       let state = loadState();
@@ -707,9 +861,6 @@
         }
       }
 
-      // ==========================================
-      // 3. HELPER FUNCTIONS
-      // ==========================================
       function formatDateISO(dateObj) {
         const y = dateObj.getFullYear();
         const m = String(dateObj.getMonth() + 1).padStart(2, '0');
@@ -723,8 +874,7 @@
       }
 
       function formatDateIndo(str) {
-        const date = parseDateISO(str);
-        return date.toLocaleDateString('id-ID', {
+        return parseDateISO(str).toLocaleDateString('id-ID', {
           weekday: 'long',
           day: 'numeric',
           month: 'long',
@@ -733,9 +883,7 @@
       }
 
       function getDaysDiff(fromStr, toStr) {
-        const d1 = parseDateISO(fromStr);
-        const d2 = parseDateISO(toStr);
-        return Math.ceil((d2 - d1) / (1000 * 60 * 60 * 24));
+        return Math.ceil((parseDateISO(toStr) - parseDateISO(fromStr)) / (1000 * 60 * 60 * 24));
       }
 
       function getBknStagesForDate(dateStr) {
@@ -744,7 +892,7 @@
 
       function getStudyPhaseAndTopic(dateStr) {
         const d = parseDateISO(dateStr);
-        const dayOfWeek = d.getDay(); // 0=Sun, 6=Sat
+        const dayOfWeek = d.getDay();
         const dayNum = d.getDate();
 
         if (dateStr <= '2027-01-16') {
@@ -767,7 +915,7 @@
             ? { t: 'Tryout Intensif SKD (Target di atas Passing Grade)', tip: 'Simulasikan kondisi ujian nyata tanpa gangguan HP.' }
             : dayOfWeek === 0
             ? { t: 'Bedah Kesalahan Tryout & Pemulihan', tip: 'Fokus memperbaiki sub-tes dengan skor paling dekat batas Passing Grade.' }
-            : { t: 'Drill Cepat SKD (Timer 20–30 Menit/Sub-tes)', tip: 'Latih akurasi dan kecepatan membaca soal panjang TKP & TWK.' };
+            : { t: 'Drill Cepat SKD (Timer 20-30 Menit/Sub-tes)', tip: 'Latih akurasi dan kecepatan membaca soal panjang TKP & TWK.' };
           return { phase: 'Fase 2: Drill Cepat & Tryout Intensif SKD', topic: pick.t, tip: pick.tip };
         }
         if (dateStr <= '2027-02-21') {
@@ -805,17 +953,16 @@
       }
 
       function getSessionsForDate(dateStr) {
-        const d = parseDateISO(dateStr);
-        const dow = d.getDay();
+        const dow = parseDateISO(dateStr).getDay();
         if (dow === 6) {
           return [
-            { id: 'sat1', title: 'Simulasi Tryout CAT (100 mnt)', desc: '09:00 – 10:40 • Kerjakan penuh tanpa jeda', time: '09:00' },
+            { id: 'sat1', title: 'Simulasi Tryout CAT (100 mnt)', desc: '09:00 - 10:40, kerjakan penuh tanpa jeda', time: '09:00' },
             { id: 'sat2', title: 'Catat Skor & Istirahat', desc: 'Masukkan skor ke tab Progres, lalu istirahat', time: '11:00' }
           ];
         }
         if (dow === 0) {
           return [
-            { id: 'sun1', title: 'Evaluasi Kesalahan Tryout (90 mnt)', desc: '09:30 – 11:00 • Bedah soal yang salah', time: '09:30' },
+            { id: 'sun1', title: 'Evaluasi Kesalahan Tryout (90 mnt)', desc: '09:30 - 11:00, bedah soal yang salah', time: '09:30' },
             { id: 'sun2', title: 'Pemulihan & Persiapan Kerja', desc: 'Istirahat cukup agar tidak burnout', time: '14:00' }
           ];
         }
@@ -825,7 +972,7 @@
           return {
             id: s.id,
             title: s.title,
-            desc: `${customTime} • ${s.desc}`,
+            desc: `${customTime}, ${s.desc}`,
             time: customTime
           };
         });
@@ -841,7 +988,6 @@
       function calculateStreak() {
         let streak = 0;
         let checkDate = parseDateISO(TODAY_STR);
-        // If today is not yet completed, check from yesterday
         if (!isDateCompleted(formatDateISO(checkDate))) {
           checkDate.setDate(checkDate.getDate() - 1);
         }
@@ -862,9 +1008,6 @@
         return total;
       }
 
-      // ==========================================
-      // 4. AUDIO CHIME & TOAST NOTIFICATIONS
-      // ==========================================
       function playGentleChime() {
         try {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -877,7 +1020,7 @@
             osc.type = 'sine';
             osc.frequency.setValueAtTime(freq, nowTime + idx * 0.14);
             gain.gain.setValueAtTime(0.001, nowTime + idx * 0.14);
-            gain.gain.exponentialRampToValueAtTime(0.12, nowTime + idx * 0.14 + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.11, nowTime + idx * 0.14 + 0.04);
             gain.gain.exponentialRampToValueAtTime(0.0001, nowTime + idx * 0.14 + 0.8);
             osc.connect(gain);
             gain.connect(ctx.destination);
@@ -885,82 +1028,98 @@
             osc.stop(nowTime + idx * 0.14 + 0.85);
           });
         } catch (e) {
-          // Ignore audio errors if blocked
+          // Ignore blocked audio
         }
       }
 
       function showToast(title, message, type = 'info') {
         const container = document.getElementById('toast-container');
         const el = document.createElement('div');
-        const borderClass = type === 'success'
-          ? 'border-emerald-500/40 bg-white dark:bg-slate-900'
-          : 'border-indigo-500/40 bg-white dark:bg-slate-900';
-        el.className = `pointer-events-auto p-4 rounded-2xl border ${borderClass} shadow-lg flex items-start gap-3 transition-all duration-300 transform translate-y-2 opacity-0`;
+        const accentBorder = type === 'success'
+          ? 'border-pine-600/50'
+          : 'border-sun-500/50';
+        const iconColor = type === 'success'
+          ? 'bg-pine-100 text-pine-700 dark:bg-pine-900 dark:text-pine-100'
+          : 'bg-sun-100 text-sun-700 dark:bg-sun-950 dark:text-sun-200';
+        const iconSvg = type === 'success'
+          ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>'
+          : '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>';
+
+        el.className = `pointer-events-auto p-3.5 rounded-2xl border ${accentBorder} bg-paper-card dark:bg-night-card shadow-lg flex items-start gap-3 transition-all duration-200 opacity-0 translate-y-2`;
         el.innerHTML = `
-          <div class="text-lg shrink-0">${type === 'success' ? '✅' : '🔔'}</div>
+          <div class="w-8 h-8 rounded-xl ${iconColor} flex items-center justify-center shrink-0">${iconSvg}</div>
           <div class="min-w-0 flex-1">
-            <p class="text-xs font-semibold text-slate-900 dark:text-white">${title}</p>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">${message}</p>
+            <p class="text-xs font-bold text-pine-950 dark:text-white">${title}</p>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5 leading-relaxed">${message}</p>
           </div>
-          <button type="button" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xs p-1">✕</button>
+          <button type="button" aria-label="Tutup notifikasi" class="w-8 h-8 rounded-lg text-slate-500 hover:bg-paper-muted dark:hover:bg-night-muted flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
         `;
         el.querySelector('button').addEventListener('click', () => el.remove());
         container.appendChild(el);
-        requestAnimationFrame(() => {
-          el.classList.remove('translate-y-2', 'opacity-0');
-        });
+        requestAnimationFrame(() => el.classList.remove('opacity-0', 'translate-y-2'));
         setTimeout(() => {
           el.classList.add('opacity-0', 'translate-y-2');
-          setTimeout(() => el.remove(), 300);
-        }, 5500);
+          setTimeout(() => el.remove(), 220);
+        }, 4800);
       }
 
       // ==========================================
-      // 5. RENDER FUNCTIONS
+      // RENDER FUNCTIONS
       // ==========================================
       function applyTheme() {
         const html = document.documentElement;
         const sun = document.getElementById('icon-sun');
         const moon = document.getElementById('icon-moon');
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
         if (state.theme === 'dark') {
           html.classList.add('dark');
           sun.classList.remove('hidden');
           moon.classList.add('hidden');
+          if (metaTheme) metaTheme.setAttribute('content', '#0E1311');
         } else {
           html.classList.remove('dark');
           sun.classList.add('hidden');
           moon.classList.remove('hidden');
+          if (metaTheme) metaTheme.setAttribute('content', '#0F5C53');
         }
       }
 
       function renderQuote() {
         const q = QUOTES[state.quoteIdx % QUOTES.length];
         document.getElementById('quote-text').textContent = `"${q.text}"`;
-        document.getElementById('quote-author').textContent = `— ${q.author}`;
+        document.getElementById('quote-author').textContent = q.author;
         const isFav = state.favQuotes.includes(state.quoteIdx);
-        document.getElementById('fav-quote-icon').textContent = isFav ? '❤️' : '🤍';
-        document.getElementById('fav-quote-label').textContent = isFav ? 'Tersimpan' : 'Simpan Favorit';
+        const btn = document.getElementById('btn-fav-quote');
+        const svg = document.getElementById('fav-quote-svg');
+        btn.setAttribute('aria-pressed', String(isFav));
+        svg.setAttribute('fill', isFav ? 'currentColor' : 'none');
+        document.getElementById('fav-quote-label').textContent = isFav ? 'Disimpan' : 'Simpan';
       }
 
       function renderCountdowns() {
         document.getElementById('today-date-display').textContent = formatDateIndo(TODAY_STR);
         const grid = document.getElementById('countdown-grid');
-        const colorMap = {
-          sky: 'text-sky-600 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/50 border-sky-200/70 dark:border-sky-800/50',
-          rose: 'text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/50 border-rose-200/70 dark:border-rose-800/50',
-          violet: 'text-violet-600 dark:text-violet-400 bg-violet-50 dark:bg-violet-950/50 border-violet-200/70 dark:border-violet-800/50'
+        const badgeStyles = {
+          sky: 'text-sky-800 dark:text-sky-200 bg-sky-50 dark:bg-sky-950/70 border-sky-200 dark:border-sky-800',
+          rose: 'text-rose-800 dark:text-rose-200 bg-rose-50 dark:bg-rose-950/70 border-rose-200 dark:border-rose-800',
+          violet: 'text-violet-800 dark:text-violet-200 bg-violet-50 dark:bg-violet-950/70 border-violet-200 dark:border-violet-800'
         };
 
         grid.innerHTML = COUNTDOWN_TARGETS.map(item => {
           const diff = getDaysDiff(TODAY_STR, item.date);
-          const badgeText = diff > 0 ? `H-${diff}` : diff === 0 ? 'Hari Ini' : 'Telah Lewat';
+          const badgeText = diff > 0 ? `H-${diff}` : diff === 0 ? 'Hari Ini' : 'Lewat';
           return `
-            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-sm flex items-center justify-between gap-3">
+            <div class="bg-paper-card dark:bg-night-card rounded-2xl border border-paper-line dark:border-night-line p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-3">
               <div class="min-w-0">
-                <p class="text-xs font-medium text-slate-500 dark:text-slate-400 truncate">${item.title}</p>
-                <p class="text-xs text-slate-400 dark:text-slate-500 mt-0.5">${item.subtitle}</p>
+                <p class="text-[11px] sm:text-xs font-bold text-pine-950 dark:text-white truncate">
+                  <span class="sm:hidden">${item.short}</span>
+                  <span class="hidden sm:inline">${item.title}</span>
+                </p>
+                <p class="text-[10px] sm:text-xs text-slate-600 dark:text-slate-400 truncate">${item.subtitle}</p>
               </div>
-              <div class="px-3 py-1.5 rounded-xl border text-sm sm:text-base font-bold shrink-0 ${colorMap[item.accent]}">
+              <div class="self-start sm:self-center px-2.5 py-1 rounded-lg border text-xs sm:text-base font-extrabold tabular shrink-0 ${badgeStyles[item.accent]}">
                 ${badgeText}
               </div>
             </div>
@@ -970,27 +1129,45 @@
 
       function renderTabs() {
         document.querySelectorAll('.tab-btn').forEach(btn => {
-          const isActive = btn.dataset.tab === state.activeTab;
-          btn.className = isActive
-            ? 'tab-btn flex-1 min-w-[140px] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 bg-indigo-600 text-white shadow-sm'
-            : 'tab-btn flex-1 min-w-[140px] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all flex items-center justify-center gap-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800';
+          const active = btn.dataset.tab === state.activeTab;
+          btn.setAttribute('aria-selected', String(active));
+          btn.className = active
+            ? 'tab-btn flex-1 min-h-[44px] px-4 py-2 rounded-xl text-sm font-bold transition-colors flex items-center justify-center gap-2 bg-pine-700 text-white'
+            : 'tab-btn flex-1 min-h-[44px] px-4 py-2 rounded-xl text-sm font-semibold transition-colors flex items-center justify-center gap-2 text-slate-700 dark:text-slate-300 hover:bg-paper-muted dark:hover:bg-night-muted';
         });
+
+        document.querySelectorAll('.tab-btn-mobile').forEach(btn => {
+          const active = btn.dataset.tab === state.activeTab;
+          btn.setAttribute('aria-current', active ? 'page' : 'false');
+          btn.className = active
+            ? 'tab-btn-mobile min-h-[52px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold bg-pine-50 text-pine-800 dark:bg-pine-900/70 dark:text-pine-100 transition-colors'
+            : 'tab-btn-mobile min-h-[52px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-slate-600 dark:text-slate-400 hover:bg-paper-muted dark:hover:bg-night-muted transition-colors';
+        });
+
         document.querySelectorAll('.tab-panel').forEach(panel => {
           panel.classList.toggle('hidden', panel.id !== `tab-${state.activeTab}`);
         });
+      }
+
+      function switchTab(tabName) {
+        state.activeTab = tabName;
+        saveState();
+        renderTabs();
+        if (window.innerWidth < 1024) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
       }
 
       function renderCalendar() {
         const mInfo = CALENDAR_MONTHS[state.selectedMonthIdx];
         document.getElementById('calendar-month-title').textContent = mInfo.full;
 
-        // Month pills
         const pillsEl = document.getElementById('month-pills');
         pillsEl.innerHTML = CALENDAR_MONTHS.map((m, idx) => `
-          <button type="button" data-month-idx="${idx}"
-            class="px-3 py-1.5 rounded-lg text-xs font-medium shrink-0 transition-colors ${idx === state.selectedMonthIdx
-              ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300'
-              : 'text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+          <button type="button" data-month-idx="${idx}" aria-pressed="${idx === state.selectedMonthIdx}"
+            class="min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs font-semibold shrink-0 transition-colors ${idx === state.selectedMonthIdx
+              ? 'bg-pine-700 text-white'
+              : 'bg-paper-muted text-slate-700 hover:bg-paper-line dark:bg-night-muted dark:text-slate-300 dark:hover:bg-night-line'}">
             ${m.label}
           </button>
         `).join('');
@@ -1003,23 +1180,22 @@
           });
         });
 
-        // Build calendar grid (Monday start)
         const firstDay = new Date(mInfo.year, mInfo.month, 1);
         const lastDay = new Date(mInfo.year, mInfo.month + 1, 0);
-        const startOffset = (firstDay.getDay() + 6) % 7; // Mon=0 ... Sun=6
+        const startOffset = (firstDay.getDay() + 6) % 7;
         const totalDays = lastDay.getDate();
 
         const dotColorMap = {
-          sky: 'bg-sky-500',
+          sky: 'bg-sky-600',
           amber: 'bg-amber-500',
-          rose: 'bg-rose-500',
-          violet: 'bg-violet-500',
-          emerald: 'bg-emerald-500'
+          rose: 'bg-rose-600',
+          violet: 'bg-violet-600',
+          emerald: 'bg-emerald-600'
         };
 
         let html = '';
         for (let i = 0; i < startOffset; i++) {
-          html += `<div class="h-14 sm:h-16 rounded-xl bg-slate-50/50 dark:bg-slate-800/20"></div>`;
+          html += `<div class="min-h-[48px] sm:min-h-[58px] rounded-xl bg-paper-muted/50 dark:bg-night-muted/30" aria-hidden="true"></div>`;
         }
 
         for (let day = 1; day <= totalDays; day++) {
@@ -1028,26 +1204,24 @@
           const isToday = dateStr === TODAY_STR;
           const stages = getBknStagesForDate(dateStr);
           const completed = isDateCompleted(dateStr);
-
-          // Unique color dots for this date
           const uniqueColors = [...new Set(stages.map(s => s.color))].slice(0, 3);
           const dotsHtml = uniqueColors.map(c => `<span class="w-1.5 h-1.5 rounded-full ${dotColorMap[c]}"></span>`).join('');
 
           html += `
-            <button type="button" data-date="${dateStr}"
-              class="relative h-14 sm:h-16 p-1.5 sm:p-2 rounded-xl border text-left flex flex-col justify-between transition-all
+            <button type="button" data-date="${dateStr}" aria-label="${formatDateIndo(dateStr)}${completed ? ', target selesai' : ''}" aria-pressed="${isSelected}"
+              class="relative min-h-[48px] sm:min-h-[58px] p-1 sm:p-2 rounded-xl border text-left flex flex-col justify-between transition-colors tabular
               ${isSelected
-                ? 'border-indigo-600 bg-indigo-50/70 dark:bg-indigo-950/50 ring-2 ring-indigo-500/30'
-                : 'border-slate-200/70 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700 bg-white dark:bg-slate-900'}">
-              <div class="flex items-center justify-between w-full">
-                <span class="text-xs sm:text-sm font-semibold ${isToday
-                  ? 'w-6 h-6 rounded-full bg-indigo-600 text-white flex items-center justify-center'
-                  : 'text-slate-700 dark:text-slate-200'}">
+                ? 'border-pine-700 bg-pine-50 dark:bg-pine-900/70 dark:border-pine-200 ring-1 ring-pine-700 dark:ring-pine-200'
+                : 'border-paper-line dark:border-night-line hover:border-pine-600 bg-paper-card dark:bg-night-card'}">
+              <div class="flex items-center justify-between w-full gap-0.5">
+                <span class="text-xs sm:text-sm font-bold leading-none ${isToday
+                  ? 'w-6 h-6 rounded-full bg-sun-600 text-white flex items-center justify-center'
+                  : 'text-pine-950 dark:text-slate-100'}">
                   ${day}
                 </span>
-                ${completed ? `<span class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400" title="Target selesai">✓</span>` : ''}
+                ${completed ? '<svg class="w-3.5 h-3.5 text-pine-700 dark:text-pine-200 shrink-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>' : ''}
               </div>
-              <div class="flex items-center gap-1 mt-auto">
+              <div class="flex items-center gap-0.5 mt-1">
                 ${dotsHtml}
               </div>
             </button>
@@ -1062,6 +1236,10 @@
             saveState();
             renderCalendar();
             renderDailyDetail();
+            if (window.innerWidth < 1024) {
+              const detailCard = document.getElementById('daily-detail-card');
+              if (detailCard) detailCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
           });
         });
       }
@@ -1071,55 +1249,63 @@
         const d = parseDateISO(dateStr);
         const isWeekend = d.getDay() === 0 || d.getDay() === 6;
 
-        document.getElementById('detail-day-type').textContent = isWeekend ? 'Akhir Pekan (Tryout & Pemulihan)' : 'Hari Kerja (Jadwal Pekerja)';
+        document.getElementById('detail-day-type').textContent = isWeekend ? 'Akhir Pekan (Tryout & Pulih)' : 'Hari Kerja (Jadwal Pekerja)';
         document.getElementById('detail-date-title').textContent = formatDateIndo(dateStr);
 
         const phaseInfo = getStudyPhaseAndTopic(dateStr);
         document.getElementById('detail-phase-label').textContent = phaseInfo.phase;
         document.getElementById('detail-study-topic').textContent = phaseInfo.topic;
         document.getElementById('detail-study-tip').textContent = phaseInfo.tip;
-        document.getElementById('detail-pattern-badge').textContent = isWeekend ? 'Jadwal Akhir Pekan' : PATTERNS[state.patternId].name;
+        document.getElementById('detail-pattern-badge').textContent = isWeekend ? 'Akhir Pekan' : PATTERNS[state.patternId].name;
 
-        // BKN Events
+        // BKN events
         const stages = getBknStagesForDate(dateStr);
         const bknEl = document.getElementById('detail-bkn-events');
         const badgeColor = {
-          sky: 'bg-sky-50 text-sky-700 border-sky-200/70 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800/50',
-          amber: 'bg-amber-50 text-amber-700 border-amber-200/70 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800/50',
-          rose: 'bg-rose-50 text-rose-700 border-rose-200/70 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-800/50',
-          violet: 'bg-violet-50 text-violet-700 border-violet-200/70 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800/50',
-          emerald: 'bg-emerald-50 text-emerald-700 border-emerald-200/70 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/50'
+          sky: 'bg-sky-50 text-sky-900 border-sky-200 dark:bg-sky-950/60 dark:text-sky-200 dark:border-sky-800',
+          amber: 'bg-amber-50 text-amber-900 border-amber-200 dark:bg-amber-950/60 dark:text-amber-200 dark:border-amber-800',
+          rose: 'bg-rose-50 text-rose-900 border-rose-200 dark:bg-rose-950/60 dark:text-rose-200 dark:border-rose-800',
+          violet: 'bg-violet-50 text-violet-900 border-violet-200 dark:bg-violet-950/60 dark:text-violet-200 dark:border-violet-800',
+          emerald: 'bg-emerald-50 text-emerald-900 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-200 dark:border-emerald-800'
         };
 
         if (stages.length === 0) {
-          bknEl.innerHTML = `<p class="text-xs text-slate-400 dark:text-slate-500 italic">Tidak ada jadwal khusus BKN hari ini — fokus konsistensi belajar.</p>`;
+          bknEl.innerHTML = `<p class="text-xs text-slate-600 dark:text-slate-400">Tidak ada tahapan resmi BKN hari ini. Fokus pada konsistensi belajar.</p>`;
         } else {
           bknEl.innerHTML = stages.map(s => `
-            <div class="px-3 py-2 rounded-xl border text-xs font-medium ${badgeColor[s.color]}">
+            <div class="px-3 py-2.5 rounded-xl border text-xs font-semibold ${badgeColor[s.color]}">
               ${s.name}
             </div>
           `).join('');
         }
 
-        // Checklist
+        // Checklist & Progress Bar
         const sessions = getSessionsForDate(dateStr);
         const dayChecks = state.checklists[dateStr] || {};
         const doneCount = sessions.filter(s => Boolean(dayChecks[s.id])).length;
+        const pct = sessions.length > 0 ? Math.round((doneCount / sessions.length) * 100) : 0;
+
         document.getElementById('detail-checklist-progress').textContent = `${doneCount}/${sessions.length}`;
+        document.getElementById('detail-progress-bar').style.width = `${pct}%`;
+        document.getElementById('detail-progress-bar-wrap').setAttribute('aria-valuenow', String(pct));
         document.getElementById('detail-completion-badge').classList.toggle('hidden', doneCount !== sessions.length || sessions.length === 0);
+
+        const hintEl = document.getElementById('detail-progress-hint');
+        if (pct === 0) hintEl.textContent = 'Mulai dari satu sesi kecil saja dulu.';
+        else if (pct < 100) hintEl.textContent = 'Bagus! Tinggal selangkah lagi untuk menuntaskan hari ini.';
+        else hintEl.textContent = 'Target hari ini tuntas. Kerja bagus dan tetap jaga istirahat!';
 
         const checklistEl = document.getElementById('detail-checklist');
         checklistEl.innerHTML = sessions.map(s => {
           const checked = Boolean(dayChecks[s.id]);
           return `
-            <label class="flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-colors ${checked
-              ? 'bg-emerald-50/60 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-900/50'
-              : 'bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50'}">
-              <input type="checkbox" data-session-id="${s.id}" ${checked ? 'checked' : ''}
-                class="mt-0.5 w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+            <label class="flex items-start gap-3 min-h-[56px] p-3.5 rounded-xl border transition-colors ${checked
+              ? 'bg-pine-50 dark:bg-pine-950/60 border-pine-200 dark:border-pine-700'
+              : 'bg-paper dark:bg-night-muted border-paper-line dark:border-night-line hover:border-pine-600'}">
+              <input type="checkbox" data-session-id="${s.id}" ${checked ? 'checked' : ''} class="session-checkbox mt-0.5" />
               <div class="min-w-0 flex-1">
-                <p class="text-xs sm:text-sm font-medium ${checked ? 'line-through text-slate-400 dark:text-slate-500' : 'text-slate-800 dark:text-slate-100'}">${s.title}</p>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${s.desc}</p>
+                <p class="text-sm font-semibold ${checked ? 'line-through text-slate-500 dark:text-slate-400' : 'text-pine-950 dark:text-white'}">${s.title}</p>
+                <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5 leading-snug">${s.desc}</p>
               </div>
             </label>
           `;
@@ -1133,12 +1319,14 @@
             renderDailyDetail();
             renderCalendar();
             renderStats();
+            if (isDateCompleted(dateStr)) {
+              playGentleChime();
+              showToast('Target Harian Tuntas', 'Streak belajarmu terjaga. Lanjutkan besok dengan tenang.', 'success');
+            }
           });
         });
 
-        // Personal Note
-        const noteEl = document.getElementById('detail-note');
-        noteEl.value = state.notes[dateStr] || '';
+        document.getElementById('detail-note').value = state.notes[dateStr] || '';
       }
 
       function renderPatterns() {
@@ -1146,16 +1334,16 @@
         cardsEl.innerHTML = Object.values(PATTERNS).map(p => {
           const active = state.patternId === p.id;
           return `
-            <button type="button" data-pattern="${p.id}"
-              class="text-left p-4 rounded-2xl border transition-all ${active
-                ? 'border-indigo-600 bg-indigo-50/70 dark:bg-indigo-950/40 ring-2 ring-indigo-500/25'
-                : 'border-slate-200 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700 bg-white dark:bg-slate-900'}">
+            <button type="button" data-pattern="${p.id}" aria-pressed="${active}"
+              class="text-left min-h-[108px] p-4 rounded-2xl border transition-colors ${active
+                ? 'border-pine-700 bg-pine-50 dark:bg-pine-900/60 dark:border-pine-200 ring-1 ring-pine-700 dark:ring-pine-200'
+                : 'border-paper-line dark:border-night-line hover:border-pine-600 bg-paper dark:bg-night-muted'}">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-sm font-semibold text-slate-900 dark:text-white">${p.name}</span>
-                ${active ? '<span class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">Aktif</span>' : ''}
+                <span class="text-sm font-bold text-pine-950 dark:text-white">${p.name}</span>
+                ${active ? '<span class="px-2 py-0.5 rounded-md bg-pine-700 text-white text-[11px] font-bold">Aktif</span>' : ''}
               </div>
-              <p class="text-xs font-medium text-indigo-600 dark:text-indigo-400 mt-1">${p.summary}</p>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">${p.desc}</p>
+              <p class="text-xs font-semibold text-pine-700 dark:text-pine-200 mt-1">${p.summary}</p>
+              <p class="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">${p.desc}</p>
             </button>
           `;
         }).join('');
@@ -1171,20 +1359,20 @@
           });
         });
 
-        // Editable Weekday Sessions
         const pattern = PATTERNS[state.patternId];
         const editorEl = document.getElementById('weekday-sessions-editor');
         editorEl.innerHTML = pattern.sessions.map(s => {
           const key = `${pattern.id}_${s.id}`;
           const val = state.customTimes[key] || s.time;
           return `
-            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/70 flex items-center justify-between gap-3">
+            <div class="p-3.5 rounded-xl bg-paper dark:bg-night-muted border border-paper-line dark:border-night-line flex items-center justify-between gap-3">
               <div class="min-w-0">
-                <p class="text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100">${s.title}</p>
-                <p class="text-xs text-slate-500 dark:text-slate-400">${s.desc}</p>
+                <p class="text-sm font-semibold text-pine-950 dark:text-white">${s.title}</p>
+                <p class="text-xs text-slate-600 dark:text-slate-400">${s.desc}</p>
               </div>
-              <input type="time" value="${val}" data-time-key="${key}"
-                class="rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-2.5 py-1.5 text-xs font-mono text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 shrink-0" />
+              <label class="sr-only" for="time-${key}">Jam ${s.title}</label>
+              <input id="time-${key}" type="time" value="${val}" data-time-key="${key}"
+                class="min-h-[44px] rounded-xl border border-paper-line dark:border-night-line bg-paper-card dark:bg-night-card px-3 py-2 text-xs font-bold tabular text-pine-950 dark:text-white shrink-0" />
             </div>
           `;
         }).join('');
@@ -1198,7 +1386,6 @@
           });
         });
 
-        // Update Notification UI
         const statusEl = document.getElementById('notif-status-text');
         const btnNotif = document.getElementById('btn-enable-notif');
         if (!('Notification' in window)) {
@@ -1206,13 +1393,13 @@
           btnNotif.disabled = true;
           btnNotif.classList.add('opacity-50');
         } else if (Notification.permission === 'granted' && state.notifEnabled) {
-          statusEl.textContent = 'Aktif • Akan mengingatkan sesuai jam sesi';
-          btnNotif.textContent = 'Aktif ✓';
-          btnNotif.className = 'px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-medium shrink-0';
+          statusEl.textContent = 'Aktif, mengingatkan sesuai jam sesi';
+          btnNotif.textContent = 'Aktif';
+          btnNotif.className = 'min-h-[44px] px-4 py-2 rounded-xl bg-pine-100 text-pine-900 dark:bg-pine-900 dark:text-pine-100 text-xs font-bold shrink-0';
         } else {
           statusEl.textContent = 'Belum diaktifkan';
           btnNotif.textContent = 'Aktifkan';
-          btnNotif.className = 'px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium transition-colors shrink-0';
+          btnNotif.className = 'min-h-[44px] px-4 py-2 rounded-xl bg-pine-700 hover:bg-pine-800 text-white text-xs font-bold transition-colors shrink-0';
         }
       }
 
@@ -1220,26 +1407,26 @@
         const listEl = document.getElementById('bkn-timeline-list');
         listEl.innerHTML = BKN_STAGES.map(s => {
           let statusLabel = 'Akan Datang';
-          let statusClass = 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400';
+          let statusClass = 'bg-paper-muted text-slate-700 dark:bg-night-muted dark:text-slate-300';
           if (TODAY_STR > s.end) {
             statusLabel = 'Selesai';
-            statusClass = 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300';
+            statusClass = 'bg-emerald-100 text-emerald-900 dark:bg-emerald-950/70 dark:text-emerald-200';
           } else if (TODAY_STR >= s.start && TODAY_STR <= s.end) {
             statusLabel = 'Berlangsung';
-            statusClass = 'bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 font-semibold';
+            statusClass = 'bg-pine-700 text-white font-bold';
           }
           const startFmt = parseDateISO(s.start).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
           const endFmt = parseDateISO(s.end).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
           return `
-            <div class="p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-slate-50/70 dark:hover:bg-slate-800/30 transition-colors">
-              <div class="space-y-0.5">
-                <div class="flex items-center gap-2">
-                  <span class="text-xs font-mono text-slate-400 dark:text-slate-500">#${String(s.id).padStart(2, '0')}</span>
-                  <h4 class="text-sm font-medium text-slate-900 dark:text-white">${s.name}</h4>
+            <div class="p-3.5 sm:p-4 rounded-xl border border-paper-line dark:border-night-line flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-paper/50 dark:bg-night-muted/40">
+              <div class="space-y-0.5 min-w-0">
+                <div class="flex items-start gap-2">
+                  <span class="text-xs font-bold tabular text-pine-700 dark:text-pine-200 shrink-0 mt-0.5">#${String(s.id).padStart(2, '0')}</span>
+                  <h4 class="text-sm font-bold text-pine-950 dark:text-white leading-snug">${s.name}</h4>
                 </div>
-                <p class="text-xs text-slate-500 dark:text-slate-400 pl-6">${startFmt} – ${endFmt}</p>
+                <p class="text-xs text-slate-600 dark:text-slate-400 pl-7 tabular">${startFmt} sampai ${endFmt}</p>
               </div>
-              <span class="px-2.5 py-1 rounded-full text-[11px] self-start sm:self-center shrink-0 ${statusClass}">
+              <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold self-start sm:self-center shrink-0 ml-7 sm:ml-0 ${statusClass}">
                 ${statusLabel}
               </span>
             </div>
@@ -1250,28 +1437,27 @@
       function renderStats() {
         const streak = calculateStreak();
         const totalSessions = countTotalCompletedSessions();
-        document.getElementById('header-streak').textContent = `${streak} Hari`;
+        document.getElementById('header-streak').textContent = `${streak} hr`;
         document.getElementById('stat-streak').textContent = `${streak} Hari`;
         document.getElementById('stat-sessions').textContent = `${totalSessions} Sesi`;
 
-        // Tryout stats & chart
         const tryouts = state.tryouts || [];
         if (tryouts.length > 0) {
           const best = tryouts.reduce((a, b) => ((a.twk + a.tiu + a.tkp) >= (b.twk + b.tiu + b.tkp) ? a : b));
           const bestTotal = best.twk + best.tiu + best.tkp;
           const bestPass = best.twk >= 65 && best.tiu >= 80 && best.tkp >= 166;
           document.getElementById('stat-best-score').textContent = bestTotal;
-          document.getElementById('stat-best-status').textContent = bestPass ? `${best.name} • Lulus Passing Grade` : `${best.name} • Belum Passing Grade`;
+          document.getElementById('stat-best-status').textContent = bestPass ? `${best.name}, Lulus Passing Grade` : `${best.name}, Belum Passing Grade`;
         } else {
           document.getElementById('stat-best-score').textContent = '-';
-          document.getElementById('stat-best-status').textContent = 'Passing Grade: TWK 65, TIU 80, TKP 166';
+          document.getElementById('stat-best-status').textContent = 'PG: TWK 65, TIU 80, TKP 166';
         }
 
         const chartEl = document.getElementById('tryout-chart');
         const tbody = document.getElementById('tryout-table-body');
 
         if (tryouts.length === 0) {
-          chartEl.innerHTML = `<p class="text-xs text-slate-400 dark:text-slate-500 text-center py-6 bg-slate-50 dark:bg-slate-800/30 rounded-xl">Belum ada riwayat Tryout SKD. Tambahkan skor pertama Anda di sebelah kiri.</p>`;
+          chartEl.innerHTML = `<div class="text-xs text-slate-600 dark:text-slate-400 text-center py-6 px-4 bg-paper dark:bg-night-muted rounded-xl border border-dashed border-paper-line dark:border-night-line">Belum ada riwayat Tryout SKD. Isi formulir untuk mulai melacak perkembangan skormu.</div>`;
           tbody.innerHTML = '';
           return;
         }
@@ -1281,13 +1467,13 @@
           const pct = Math.min(100, Math.round((total / 550) * 100));
           const passed = t.twk >= 65 && t.tiu >= 80 && t.tkp >= 166;
           return `
-            <div class="space-y-1">
-              <div class="flex justify-between text-xs">
-                <span class="font-medium text-slate-700 dark:text-slate-200 truncate">${t.name}</span>
-                <span class="font-mono font-semibold ${passed ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}">${total} / 550</span>
+            <div class="space-y-1.5">
+              <div class="flex justify-between gap-2 text-xs">
+                <span class="font-semibold text-pine-950 dark:text-slate-100 truncate">${t.name}</span>
+                <span class="tabular font-bold shrink-0 ${passed ? 'text-pine-700 dark:text-pine-200' : 'text-sun-700 dark:text-sun-300'}">${total} / 550</span>
               </div>
-              <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-                <div class="h-full rounded-full transition-all duration-500 ${passed ? 'bg-emerald-500' : 'bg-amber-500'}" style="width: ${pct}%"></div>
+              <div class="w-full h-3 rounded-full bg-paper-muted dark:bg-night-muted overflow-hidden">
+                <div class="h-full rounded-full transition-all duration-300 ${passed ? 'bg-pine-600' : 'bg-sun-500'}" style="width: ${pct}%"></div>
               </div>
             </div>
           `;
@@ -1298,23 +1484,26 @@
           const passed = t.twk >= 65 && t.tiu >= 80 && t.tkp >= 166;
           return `
             <tr>
-              <td class="py-2.5 pr-3">
-                <p class="font-medium text-slate-800 dark:text-slate-100">${t.name}</p>
-                <p class="text-[11px] text-slate-400">${t.date}</p>
+              <td class="py-3 pr-2">
+                <p class="font-semibold text-pine-950 dark:text-white">${t.name}</p>
+                <p class="text-[11px] text-slate-600 dark:text-slate-400 tabular">${t.date}</p>
               </td>
-              <td class="py-2.5 px-2 text-center font-mono ${t.twk >= 65 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500'}">${t.twk}</td>
-              <td class="py-2.5 px-2 text-center font-mono ${t.tiu >= 80 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500'}">${t.tiu}</td>
-              <td class="py-2.5 px-2 text-center font-mono ${t.tkp >= 166 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500'}">${t.tkp}</td>
-              <td class="py-2.5 px-2 text-center font-mono font-semibold text-slate-900 dark:text-white">${total}</td>
-              <td class="py-2.5 pl-2 text-right">
-                <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-medium ${passed
-                  ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
-                  : 'bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300'}">
+              <td class="py-3 px-1.5 text-center tabular font-semibold ${t.twk >= 65 ? 'text-pine-700 dark:text-pine-200' : 'text-rose-700 dark:text-rose-300'}">${t.twk}</td>
+              <td class="py-3 px-1.5 text-center tabular font-semibold ${t.tiu >= 80 ? 'text-pine-700 dark:text-pine-200' : 'text-rose-700 dark:text-rose-300'}">${t.tiu}</td>
+              <td class="py-3 px-1.5 text-center tabular font-semibold ${t.tkp >= 166 ? 'text-pine-700 dark:text-pine-200' : 'text-rose-700 dark:text-rose-300'}">${t.tkp}</td>
+              <td class="py-3 px-1.5 text-center tabular font-bold text-pine-950 dark:text-white">${total}</td>
+              <td class="py-3 pl-1.5 text-right">
+                <span class="inline-block px-2 py-0.5 rounded-lg text-[11px] font-bold ${passed
+                  ? 'bg-pine-100 text-pine-900 dark:bg-pine-900 dark:text-pine-100'
+                  : 'bg-rose-100 text-rose-900 dark:bg-rose-950 dark:text-rose-200'}">
                   ${passed ? 'Lulus PG' : 'Belum PG'}
                 </span>
               </td>
-              <td class="py-2.5 pl-2 text-right">
-                <button type="button" data-del-to="${t.id}" class="text-slate-400 hover:text-rose-500 p-1" title="Hapus">✕</button>
+              <td class="py-3 pl-1 text-right">
+                <button type="button" data-del-to="${t.id}" aria-label="Hapus ${t.name}"
+                  class="w-9 h-9 rounded-lg text-slate-500 hover:text-rose-700 hover:bg-rose-50 dark:hover:bg-rose-950/60 inline-flex items-center justify-center">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </button>
               </td>
             </tr>
           `;
@@ -1325,13 +1514,11 @@
             state.tryouts = state.tryouts.filter(x => String(x.id) !== btn.dataset.delTo);
             saveState();
             renderStats();
+            showToast('Riwayat Dihapus', 'Data tryout telah dihapus dari perangkat ini.', 'info');
           });
         });
       }
 
-      // ==========================================
-      // 6. ICS CALENDAR EXPORT
-      // ==========================================
       function exportToICS() {
         const formatICSDate = (str) => str.replace(/-/g, '');
         const addOneDay = (str) => {
@@ -1340,7 +1527,7 @@
           return formatICSDate(formatDateISO(d));
         };
 
-        let ics = [
+        const ics = [
           'BEGIN:VCALENDAR',
           'VERSION:2.0',
           'PRODID:-//Kalender Belajar CPNS 2026//ID',
@@ -1355,7 +1542,7 @@
             `DTSTART;VALUE=DATE:${formatICSDate(s.start)}`,
             `DTEND;VALUE=DATE:${addOneDay(s.end)}`,
             `SUMMARY:[CPNS 2026] ${s.name}`,
-            `DESCRIPTION:Tahapan Resmi CASN 2026 (Surat Kepala BKN No. 9002/B-KS.04.01/SD/K/2026).`,
+            'DESCRIPTION:Tahapan Resmi CASN 2026 (Surat Kepala BKN No. 9002/B-KS.04.01/SD/K/2026).',
             'END:VEVENT'
           );
         });
@@ -1371,12 +1558,9 @@
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
 
-        showToast('File Kalender Diunduh', 'Buka file Jadwal-CPNS-2026-BKN.ics untuk mengimpor ke Kalender HP Anda.', 'success');
+        showToast('File Kalender Diunduh', 'Buka Jadwal-CPNS-2026-BKN.ics untuk mengimpor ke kalender HP Anda.', 'success');
       }
 
-      // ==========================================
-      // 7. INTEGRATED FOCUS TIMER
-      // ==========================================
       const TIMER_MODES = {
         pomodoro: { seconds: 25 * 60, label: 'Sesi Fokus Pomodoro (25 Menit)' },
         micro:    { seconds: 20 * 60, label: 'Micro-Drill Istirahat Kantor (20 Menit)' },
@@ -1392,25 +1576,30 @@
         const secs = timerRemaining % 60;
         document.getElementById('timer-display').textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
         document.getElementById('timer-label').textContent = TIMER_MODES[timerMode].label;
-        document.getElementById('btn-timer-toggle').textContent = timerInterval ? 'Jeda' : 'Mulai';
-        document.getElementById('timer-status-badge').textContent = timerInterval ? 'Berjalan' : 'Siap';
+        document.getElementById('btn-timer-toggle').textContent = timerInterval ? 'Jeda' : 'Mulai Fokus';
+        const statusBadge = document.getElementById('timer-status-badge');
+        statusBadge.textContent = timerInterval ? 'Berjalan' : 'Siap';
+        statusBadge.className = timerInterval
+          ? 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sun-100 text-sun-700 dark:bg-sun-950 dark:text-sun-200'
+          : 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-paper-muted dark:bg-night-muted text-slate-700 dark:text-slate-300';
 
         document.querySelectorAll('.timer-mode-btn').forEach(btn => {
           const active = btn.dataset.timerMode === timerMode;
+          btn.setAttribute('aria-pressed', String(active));
           btn.className = active
-            ? 'timer-mode-btn px-3 py-2 rounded-xl text-xs font-semibold border border-indigo-600 bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 transition-colors'
-            : 'timer-mode-btn px-3 py-2 rounded-xl text-xs font-medium border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors';
+            ? 'timer-mode-btn min-h-[52px] px-2 py-2 rounded-xl text-xs font-bold border border-pine-700 bg-pine-50 text-pine-900 dark:bg-pine-900/70 dark:text-pine-100 dark:border-pine-200 transition-colors'
+            : 'timer-mode-btn min-h-[52px] px-2 py-2 rounded-xl text-xs font-semibold border border-paper-line dark:border-night-line text-slate-700 dark:text-slate-300 hover:bg-paper-muted dark:hover:bg-night-muted transition-colors';
         });
       }
 
-      // ==========================================
-      // 8. EVENT LISTENERS & INIT
-      // ==========================================
+      // Event Listeners
       document.getElementById('theme-toggle').addEventListener('click', () => {
         state.theme = state.theme === 'dark' ? 'light' : 'dark';
         saveState();
         applyTheme();
       });
+
+      document.getElementById('btn-header-streak').addEventListener('click', () => switchTab('progres'));
 
       document.getElementById('btn-next-quote').addEventListener('click', () => {
         state.quoteIdx = (state.quoteIdx + 1) % QUOTES.length;
@@ -1424,18 +1613,14 @@
           state.favQuotes.splice(idx, 1);
         } else {
           state.favQuotes.push(state.quoteIdx);
-          showToast('Kutipan Disimpan', 'Kutipan ditambahkan ke daftar favorit Anda.', 'success');
+          showToast('Kutipan Disimpan', 'Ditambahkan ke daftar kutipan favorit Anda.', 'success');
         }
         saveState();
         renderQuote();
       });
 
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.activeTab = btn.dataset.tab;
-          saveState();
-          renderTabs();
-        });
+      document.querySelectorAll('.tab-btn, .tab-btn-mobile').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
       });
 
       document.getElementById('btn-prev-month').addEventListener('click', () => {
@@ -1464,7 +1649,6 @@
         renderDailyDetail();
       });
 
-      // Auto-save note
       let noteTimeout = null;
       document.getElementById('detail-note').addEventListener('input', (e) => {
         state.notes[state.selectedDate] = e.target.value;
@@ -1475,7 +1659,6 @@
         noteTimeout = setTimeout(() => ind.classList.add('opacity-0'), 1500);
       });
 
-      // Notifications
       document.getElementById('btn-enable-notif').addEventListener('click', async () => {
         if (!('Notification' in window)) return;
         const perm = await Notification.requestPermission();
@@ -1483,25 +1666,24 @@
           state.notifEnabled = true;
           saveState();
           renderPatterns();
-          showToast('Notifikasi Aktif', 'Anda akan menerima pengingat sesi belajar tepat waktu.', 'success');
+          showToast('Notifikasi Aktif', 'Anda akan diingatkan saat jam sesi belajar tiba.', 'success');
         } else {
-          showToast('Izin Ditolak', 'Aktifkan izin notifikasi melalui pengaturan browser Anda.', 'info');
+          showToast('Izin Ditolak', 'Aktifkan izin notifikasi di pengaturan browser Anda.', 'info');
         }
       });
 
       document.getElementById('btn-test-reminder').addEventListener('click', () => {
         const q = QUOTES[Math.floor(Math.random() * QUOTES.length)];
         playGentleChime();
-        showToast('Waktunya Belajar CPNS 2026!', `"${q.text}" — ${q.author}`, 'info');
+        showToast('Waktunya Belajar CPNS 2026', `"${q.text}" (${q.author})`, 'info');
         if ('Notification' in window && Notification.permission === 'granted' && state.notifEnabled) {
-          new Notification('Waktunya Belajar CPNS 2026!', { body: q.text });
+          new Notification('Waktunya Belajar CPNS 2026', { body: q.text });
         }
       });
 
       document.getElementById('btn-export-ics').addEventListener('click', exportToICS);
       document.getElementById('btn-export-ics-2').addEventListener('click', exportToICS);
 
-      // Timer Events
       document.querySelectorAll('.timer-mode-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           clearInterval(timerInterval);
@@ -1525,7 +1707,7 @@
               clearInterval(timerInterval);
               timerInterval = null;
               playGentleChime();
-              showToast('Sesi Fokus Selesai!', 'Kerja bagus! Istirahat sejenak sebelum melanjutkan.', 'success');
+              showToast('Sesi Fokus Selesai', 'Istirahat sejenak sebelum melanjutkan sesi berikutnya.', 'success');
               updateTimerUI();
             }
           }, 1000);
@@ -1540,7 +1722,6 @@
         updateTimerUI();
       });
 
-      // Tryout Form Submit
       document.getElementById('to-date').value = TODAY_STR;
       document.getElementById('tryout-form').addEventListener('submit', (e) => {
         e.preventDefault();
@@ -1559,7 +1740,6 @@
         showToast('Skor Tryout Tersimpan', `${name} (Total: ${twk + tiu + tkp}) berhasil dicatat.`, 'success');
       });
 
-      // Background minute check for scheduled reminders
       let lastNotifiedMin = '';
       setInterval(() => {
         if (!state.notifEnabled) return;
