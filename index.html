@@ -460,13 +460,19 @@
         </div>
 
         <!-- Recommended Study Topic -->
-        <div class="p-3.5 rounded-xl bg-sun-50 dark:bg-sun-950/40 border border-sun-200 dark:border-sun-700/40 space-y-1">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-bold text-sun-700 dark:text-sun-200">Fokus Materi Hari Ini</span>
-            <span id="detail-pattern-badge" class="text-[11px] font-medium text-sun-700/90 dark:text-sun-200/80">Pola Seimbang</span>
+        <div class="p-3.5 rounded-xl bg-sun-50 border border-sun-200 space-y-2.5">
+          <div class="space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-sun-700">Fokus Materi Hari Ini</span>
+              <span id="detail-pattern-badge" class="text-xs font-medium text-sun-700">Pola Seimbang</span>
+            </div>
+            <p id="detail-study-topic" class="text-sm font-bold text-pine-950"></p>
+            <p id="detail-study-tip" class="text-xs text-slate-700 leading-relaxed"></p>
           </div>
-          <p id="detail-study-topic" class="text-sm font-bold text-pine-950 dark:text-white"></p>
-          <p id="detail-study-tip" class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+          <button id="btn-daily-practice" type="button"
+            class="w-full min-h-[44px] px-4 py-2 rounded-xl bg-pine-700 hover:bg-pine-800 text-white text-xs font-bold transition-colors">
+            Mulai Latihan Soal SKD Sekarang
+          </button>
         </div>
 
         <!-- BKN Official Schedule on this Day -->
@@ -626,6 +632,25 @@
               </div>
             </div>
           </div>
+        </div>
+      </div>
+
+      <!-- Offline Backup & Restore Card (safe even without account) -->
+      <div class="bg-paper-card rounded-2xl border border-paper-line p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="min-w-0">
+          <h3 class="text-sm font-bold text-pine-950">Cadangkan & Pulihkan Data (File .json)</h3>
+          <p class="text-xs text-slate-600 mt-0.5">Simpan cadangan progres ke HP Anda atau pindahkan ke perangkat lain kapan saja.</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="btn-backup-export" type="button"
+            class="min-h-[44px] px-4 py-2 rounded-xl bg-paper-muted hover:bg-paper-line text-pine-950 text-xs font-bold transition-colors">
+            Unduh Backup
+          </button>
+          <label for="input-backup-import"
+            class="min-h-[44px] px-4 py-2 rounded-xl border border-pine-700 text-pine-800 hover:bg-pine-50 text-xs font-bold inline-flex items-center transition-colors">
+            Pulihkan
+          </label>
+          <input id="input-backup-import" type="file" accept="application/json,.json" class="sr-only" />
         </div>
       </div>
     </section>
@@ -840,7 +865,19 @@
           </div>
 
           <div id="cbt-result-breakdown" class="grid grid-cols-3 gap-2 sm:gap-3"></div>
-          <p id="cbt-result-note" class="text-[11px] text-slate-600 leading-relaxed"></p>
+          <p id="cbt-result-note" class="text-xs text-slate-600 leading-relaxed"></p>
+
+          <!-- HR Coaching Recommendation Box -->
+          <div id="cbt-coaching-box" class="hidden p-3.5 rounded-xl bg-sun-50 border border-sun-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="min-w-0 space-y-0.5">
+              <p class="text-xs font-extrabold text-sun-700">Rekomendasi Belajar Berikutnya</p>
+              <p id="cbt-coaching-text" class="text-xs text-slate-800 leading-relaxed"></p>
+            </div>
+            <button id="btn-cbt-train-weak" type="button"
+              class="min-h-[42px] px-4 py-2 rounded-xl bg-sun-600 hover:bg-sun-700 text-white text-xs font-bold shrink-0 transition-colors">
+              Latih Sekarang
+            </button>
+          </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <button id="btn-cbt-save-progress" type="button"
@@ -852,18 +889,26 @@
               Ulangi / Pilih Mode Lain
             </button>
           </div>
+
+          <!-- Earned, warm coffee gratitude note -->
+          <div class="pt-3 border-t border-paper-line flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-700">
+            <span>Merasa latihan ini membantu persiapanmu?</span>
+            <button id="btn-result-donate" type="button" class="self-start sm:self-auto font-bold text-sun-700 hover:text-sun-600 underline underline-offset-2">
+              Traktir kopi pembuat (QRIS)
+            </button>
+          </div>
         </div>
 
         <!-- Review Pembahasan -->
         <div class="bg-paper-card rounded-2xl border border-paper-line p-4 sm:p-6 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="space-y-2.5">
             <h3 class="text-base font-bold text-pine-950">Pembahasan Soal</h3>
-            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="cbt-review-filters">
-              <button type="button" data-filter="all" class="cbt-filter-btn min-h-[36px] px-3 rounded-lg text-xs font-bold bg-pine-700 text-white shrink-0">Semua</button>
-              <button type="button" data-filter="wrong" class="cbt-filter-btn min-h-[36px] px-3 rounded-lg text-xs font-semibold bg-paper-muted text-slate-700 shrink-0">Perlu Diperbaiki</button>
-              <button type="button" data-filter="TWK" class="cbt-filter-btn min-h-[36px] px-3 rounded-lg text-xs font-semibold bg-paper-muted text-slate-700 shrink-0">TWK</button>
-              <button type="button" data-filter="TIU" class="cbt-filter-btn min-h-[36px] px-3 rounded-lg text-xs font-semibold bg-paper-muted text-slate-700 shrink-0">TIU</button>
-              <button type="button" data-filter="TKP" class="cbt-filter-btn min-h-[36px] px-3 rounded-lg text-xs font-semibold bg-paper-muted text-slate-700 shrink-0">TKP</button>
+            <div class="flex flex-wrap items-center gap-1.5" id="cbt-review-filters">
+              <button type="button" data-filter="all" class="cbt-filter-btn min-h-[38px] px-3 rounded-lg text-xs font-bold bg-pine-700 text-white">Semua</button>
+              <button type="button" data-filter="wrong" class="cbt-filter-btn min-h-[38px] px-3 rounded-lg text-xs font-semibold bg-paper-muted text-slate-700">Perlu Diperbaiki</button>
+              <button type="button" data-filter="TWK" class="cbt-filter-btn min-h-[38px] px-3 rounded-lg text-xs font-semibold bg-paper-muted text-slate-700">TWK</button>
+              <button type="button" data-filter="TIU" class="cbt-filter-btn min-h-[38px] px-3 rounded-lg text-xs font-semibold bg-paper-muted text-slate-700">TIU</button>
+              <button type="button" data-filter="TKP" class="cbt-filter-btn min-h-[38px] px-3 rounded-lg text-xs font-semibold bg-paper-muted text-slate-700">TKP</button>
             </div>
           </div>
           <div id="cbt-review-list" class="space-y-3"></div>
@@ -986,6 +1031,25 @@
               </tbody>
             </table>
           </div>
+        </div>
+      </div>
+
+      <!-- Offline Backup & Restore Card (safe even without account) -->
+      <div class="bg-paper-card rounded-2xl border border-paper-line p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="min-w-0">
+          <h3 class="text-sm font-bold text-pine-950">Cadangkan & Pulihkan Data (File .json)</h3>
+          <p class="text-xs text-slate-600 mt-0.5">Simpan cadangan progres ke HP Anda atau pindahkan ke perangkat lain kapan saja.</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="btn-backup-export" type="button"
+            class="min-h-[44px] px-4 py-2 rounded-xl bg-paper-muted hover:bg-paper-line text-pine-950 text-xs font-bold transition-colors">
+            Unduh Backup
+          </button>
+          <label for="input-backup-import"
+            class="min-h-[44px] px-4 py-2 rounded-xl border border-pine-700 text-pine-800 hover:bg-pine-50 text-xs font-bold inline-flex items-center transition-colors">
+            Pulihkan
+          </label>
+          <input id="input-backup-import" type="file" accept="application/json,.json" class="sr-only" />
         </div>
       </div>
     </section>
@@ -4033,6 +4097,27 @@
           ? 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-pine-100 text-pine-900'
           : 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-sun-100 text-sun-700';
 
+        // HR Coaching insight: find weakest subtest & give tailored tip
+        const coachingBox = document.getElementById('cbt-coaching-box');
+        const coachingText = document.getElementById('cbt-coaching-text');
+        const trainWeakBtn = document.getElementById('btn-cbt-train-weak');
+        const testedCats = ['TWK', 'TIU', 'TKP'].filter(k => result.max[k] > 0);
+        if (testedCats.length > 0) {
+          const weakest = testedCats.reduce((a, b) => (result.scores[a] / result.max[a] <= result.scores[b] / result.max[b] ? a : b));
+          const weakPct = Math.round((result.scores[weakest] / result.max[weakest]) * 100);
+          const tips = {
+            TWK: `Skor TWK Anda ${weakPct}%. Perkuat pemahaman pasal UUD 1945, pengamalan Pancasila, dan studi kasus integritas.`,
+            TIU: `Skor TIU Anda ${weakPct}%. Latih deret angka, perbandingan, dan silogisme rutin 20 menit per hari agar makin cepat.`,
+            TKP: `Skor TKP Anda ${weakPct}%. Prioritaskan jawaban yang paling proaktif, solutif, ramah disabilitas, dan berorientasi layanan publik.`
+          };
+          coachingText.textContent = tips[weakest];
+          trainWeakBtn.textContent = `Latih ${weakest} (10 Soal)`;
+          trainWeakBtn.dataset.weakCat = weakest;
+          coachingBox.classList.remove('hidden');
+        } else {
+          coachingBox.classList.add('hidden');
+        }
+
         document.getElementById('cbt-result-note').textContent = 'Target dihitung proporsional terhadap Passing Grade resmi SKD (TWK 65/150, TIU 80/175, TKP 166/225). Pelajari pembahasan di bawah untuk meningkatkan skor.';
 
         const saveBtn = document.getElementById('btn-cbt-save-progress');
@@ -4138,6 +4223,94 @@
           renderCbtReview();
         });
       });
+
+      document.getElementById('btn-daily-practice').addEventListener('click', () => switchTab('tryout'));
+      document.getElementById('btn-result-donate').addEventListener('click', openDonateModal);
+      document.getElementById('btn-cbt-train-weak').addEventListener('click', (e) => {
+        const cat = e.currentTarget.dataset.weakCat || 'TWK';
+        startCbtExam(cat);
+      });
+
+      // Desktop keyboard shortcuts during active CAT exam (A-E, Left/Right)
+      document.addEventListener('keydown', (e) => {
+        const examVisible = !document.getElementById('cbt-exam').classList.contains('hidden');
+        if (!examVisible || !cbt.questions.length) return;
+        const tag = (e.target && e.target.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        const key = e.key.toUpperCase();
+        const optIdx = CBT_LETTERS.indexOf(key);
+        if (optIdx >= 0 && cbt.questions[cbt.currentIdx].opts[optIdx] !== undefined) {
+          cbt.answers[cbt.currentIdx] = optIdx;
+          delete cbt.flags[cbt.currentIdx];
+          renderCbtQuestion();
+          renderCbtNumberGrid();
+        } else if (e.key === 'ArrowRight' && cbt.currentIdx < cbt.questions.length - 1) {
+          cbt.currentIdx++;
+          renderCbtQuestion();
+          renderCbtNumberGrid();
+        } else if (e.key === 'ArrowLeft' && cbt.currentIdx > 0) {
+          cbt.currentIdx--;
+          renderCbtQuestion();
+          renderCbtNumberGrid();
+        }
+      });
+
+      // Protect active exam from accidental tab close/reload
+      window.addEventListener('beforeunload', (e) => {
+        if (cbt.timerId && !document.getElementById('cbt-exam').classList.contains('hidden')) {
+          e.preventDefault();
+          e.returnValue = '';
+        }
+      });
+
+      // Offline JSON Backup & Restore
+      document.getElementById('btn-backup-export').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Backup-KalenderCPNS-${TODAY_STR}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Backup Diunduh', 'Simpan file .json ini untuk memulihkan progres kapan saja.', 'success');
+      });
+
+      document.getElementById('input-backup-import').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || '{}'));
+            if (!parsed || typeof parsed !== 'object') throw new Error('Format file tidak valid');
+            state = { ...defaultState, ...parsed };
+            saveState();
+            renderQuote();
+            renderCountdowns();
+            renderTabs();
+            renderCalendar();
+            renderDailyDetail();
+            renderPatterns();
+            renderTimeline();
+            renderStats();
+            showToast('Backup Dipulihkan', 'Semua progres, catatan, dan riwayat tryout berhasil dimuat.', 'success');
+          } catch (err) {
+            showToast('Gagal Membaca File', 'Pastikan Anda memilih file backup .json dari aplikasi ini.', 'info');
+          } finally {
+            e.target.value = '';
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      // Auto-align calendar month with selectedDate on initial load
+      {
+        const sd = parseDateISO(state.selectedDate);
+        const matchedIdx = CALENDAR_MONTHS.findIndex(m => m.year === sd.getFullYear() && m.month === sd.getMonth());
+        if (matchedIdx >= 0) state.selectedMonthIdx = matchedIdx;
+      }
 
       // Initial Render
       renderAccountUI();
