@@ -4446,14 +4446,83 @@
       // ==========================================
       // HARRY POTTER-INSPIRED MAGIC SPARKLES & OWL
       // ==========================================
-      const WIZARD_QUIPS = [
-        'Wingardium Fokus-a! Cukup 15 soal dulu, nanti istirahat.',
-        'Pesan burung hantu: surat kelulusanmu menunggu usaha kecil hari ini.',
-        'Even the greatest wizards started with one chapter a day.',
-        'Expecto Lulus-um! Napas dulu, lalu kerjakan soal berikutnya pelan-pelan.',
-        'Lumos! Terangi satu topik yang masih gelap hari ini.',
-        'Kopi sudah siap? Burung hantu bangga melihatmu tetap belajar sepulang kerja.'
+      // Combinatorial generator: 20 x 15 x 10 x 10 = 30,000 unique Harry Potter-themed owl messages (~4 KB, 0 ms load).
+      const OWL_OPENERS = [
+        'Wingardium Fokus-a!',
+        'Expecto Lulus-um!',
+        'Lumos!',
+        'Accio Nilai Tinggi!',
+        'Alohomora!',
+        'Protego Konsentrasi!',
+        'Expelliarmus Malas!',
+        'Reparo Semangat!',
+        'Felix Felicis!',
+        'Nox Gangguan!',
+        'Riddikulus Soal Sulit!',
+        'Aguamenti Kopi!',
+        'Stupefy Kantuk!',
+        'Confundo Rasa Panik!',
+        'Pesan burung hantu:',
+        'Surat dari menara owlery:',
+        'Bisikan Topi Seleksi:',
+        'Catatan dari ruang rekreasi:',
+        'Kabar dari peron 9 3/4:',
+        'Ramalan kelas Ramalan:'
       ];
+      const OWL_TARGETS = [
+        'materi TWK',
+        'deret angka TIU',
+        'studi kasus TKP',
+        'pasal UUD 1945',
+        'soal silogisme',
+        'target 15 soal',
+        'sesi malam sepulang kerja',
+        'simulasi CAT 100 menit',
+        'soal perbandingan cepat',
+        'catatan evaluasi tryout',
+        'nilai Passing Grade',
+        'kebiasaan belajar harian',
+        'konsentrasi jam istirahat',
+        'modal hafalan Pancasila',
+        'misi jadi abdi negara'
+      ];
+      const OWL_ACTIONS = [
+        'sudah siap kamu taklukkan',
+        'bukan lawan berat kalau dicicil',
+        'sedang membuka jalan lurus',
+        'lebih jinak daripada naga Hungaria',
+        'terasa ringan kalau dikerjakan tenang',
+        'mulai terang satu per satu',
+        'tidak butuh sihir, cukup konsisten',
+        'lebih mudah dari ramuan Polyjuice',
+        'siap menambah poin berharga',
+        'menunggu sentuhan kecil darimu'
+      ];
+      const OWL_CLOSINGS = [
+        'Tarik napas, lalu mulai satu nomor lagi.',
+        'Jangan lupa minum air sebelum lanjut.',
+        'Surat kelulusanmu suka orang yang sabar.',
+        'Burung hantu bangga melihat usahamu malam ini.',
+        'Sedikit demi sedikit, skor pasti naik.',
+        'Matikan notifikasi lain selama 20 menit ya.',
+        'Bahkan penyihir terhebat pun mulai dari bab satu.',
+        'Besok ulangi lagi, biar makin tajam.',
+        'Istirahat cukup juga bagian dari strategi menang.',
+        'Tetap hangat, tetap jujur, tetap melangkah.'
+      ];
+      const OWL_TOTAL = OWL_OPENERS.length * OWL_TARGETS.length * OWL_ACTIONS.length * OWL_CLOSINGS.length; // 30,000
+      const OWL_STRIDE = 7919; // prime coprime to 30,000 for non-repeating traversal
+      let owlCursor = Math.floor(Math.random() * OWL_TOTAL);
+
+      function getNextOwlMessage() {
+        const idx = owlCursor;
+        owlCursor = (owlCursor + OWL_STRIDE) % OWL_TOTAL;
+        const a = idx % OWL_OPENERS.length;
+        const b = Math.floor(idx / OWL_OPENERS.length) % OWL_TARGETS.length;
+        const c = Math.floor(idx / (OWL_OPENERS.length * OWL_TARGETS.length)) % OWL_ACTIONS.length;
+        const d = Math.floor(idx / (OWL_OPENERS.length * OWL_TARGETS.length * OWL_ACTIONS.length)) % OWL_CLOSINGS.length;
+        return `${OWL_OPENERS[a]} ${OWL_TARGETS[b][0].toUpperCase()}${OWL_TARGETS[b].slice(1)} ${OWL_ACTIONS[c]}. ${OWL_CLOSINGS[d]}`;
+      }
 
       function castGoldenSparkles(originX, originY, count = 12) {
         if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -4473,7 +4542,6 @@
       }
 
       const owlBtn = document.getElementById('btn-magic-owl');
-      let quipIdx = 0;
       if (owlBtn) {
         owlBtn.addEventListener('click', () => {
           const rect = owlBtn.getBoundingClientRect();
@@ -4481,8 +4549,7 @@
           void owlBtn.offsetWidth;
           owlBtn.classList.add('owl-hop');
           castGoldenSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 12);
-          showToast('Pesan Burung Hantu', WIZARD_QUIPS[quipIdx % WIZARD_QUIPS.length], 'info');
-          quipIdx++;
+          showToast('Pesan Burung Hantu', getNextOwlMessage(), 'info');
         });
       }
 
