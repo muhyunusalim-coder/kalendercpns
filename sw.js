@@ -1,7 +1,8 @@
-const CACHE_NAME = 'kalendercpns-v9';
+const CACHE_NAME = 'kalendercpns-v10';
 const ASSETS = [
   './',
   './index.html',
+  './questions.js',
   './manifest.json',
   './qris.jpg',
   './wizard-banner.jpg',
