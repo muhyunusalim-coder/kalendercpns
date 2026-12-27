@@ -622,7 +622,7 @@
               <h2 class="text-base sm:text-lg font-bold text-pine-950">Simulasi Tryout SKD (Format CAT BKN)</h2>
               <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Bank soal latihan original berformat kisi-kisi resmi CAT BKN: TWK, TIU, dan TKP lengkap dengan pembahasan.</p>
             </div>
-            <span class="self-start sm:self-center px-2.5 py-1 rounded-lg bg-sun-100 text-sun-700 text-[11px] font-bold shrink-0">30 Soal Tersedia</span>
+            <span class="self-start sm:self-center px-2.5 py-1 rounded-lg bg-sun-100 text-sun-700 text-[11px] font-bold shrink-0">110 Soal Tersedia</span>
           </div>
 
           <!-- Official Scoring Guide Strip -->
@@ -645,14 +645,23 @@
           </div>
 
           <!-- Mode Cards -->
+          <button type="button" data-cbt-mode="full"
+            class="cbt-start-btn w-full text-left p-4 rounded-2xl border-2 border-pine-700 bg-pine-50 hover:bg-pine-100/70 transition-colors space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm sm:text-base font-extrabold text-pine-950">Tryout SKD Penuh (Format Resmi)</span>
+              <span class="px-2 py-0.5 rounded-md bg-pine-700 text-white text-[11px] font-bold shrink-0">100 Menit</span>
+            </div>
+            <p class="text-xs text-slate-700">110 soal lengkap (30 TWK, 35 TIU, 45 TKP) • Skor maks 550 • Passing Grade resmi TWK 65, TIU 80, TKP 166.</p>
+          </button>
+
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
             <button type="button" data-cbt-mode="mini"
-              class="cbt-start-btn text-left p-4 rounded-2xl border-2 border-pine-700 bg-pine-50 hover:bg-pine-100/70 transition-colors space-y-1.5">
+              class="cbt-start-btn text-left p-4 rounded-2xl border border-paper-line bg-paper hover:border-pine-600 transition-colors space-y-1.5">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-sm sm:text-base font-extrabold text-pine-950">Tryout Mini Lengkap</span>
-                <span class="px-2 py-0.5 rounded-md bg-pine-700 text-white text-[11px] font-bold">Populer</span>
+                <span class="text-sm sm:text-base font-bold text-pine-950">Tryout Mini</span>
+                <span class="px-2 py-0.5 rounded-md bg-pine-100 text-pine-900 text-[11px] font-bold">30 Menit</span>
               </div>
-              <p class="text-xs text-slate-700">30 soal (10 TWK, 10 TIU, 10 TKP) • Waktu 30 menit. Pas untuk latihan serius di rumah atau akhir pekan.</p>
+              <p class="text-xs text-slate-700">30 soal acak (10 TWK, 10 TIU, 10 TKP) • Pas untuk latihan di rumah sepulang kerja.</p>
             </button>
 
             <button type="button" data-cbt-mode="quick"
@@ -2875,6 +2884,848 @@
           ],
           scores: [1, 5, 1, 3, 2],
           exp: 'Profesionalisme dan kepedulian tim (nilai 5) memanfaatkan waktu luang secara produktif untuk peningkatan mutu dan kolaborasi.'
+        },
+
+        // --- +20 TWK (Total 30 TWK) ---
+        {
+          id: 'twk11', cat: 'TWK',
+          q: 'Berdasarkan UU No. 20 Tahun 2023 tentang ASN, nilai dasar ASN yang dikenal dengan akronim BerAKHLAK mencakup huruf "A" pertama yaitu...',
+          opts: ['Adil', 'Akuntabel', 'Adaptif', 'Amanah', 'Aktif'],
+          ans: 1,
+          exp: 'Akronim BerAKHLAK terdiri atas: Berorientasi Pelayanan, Akuntabel, Kompeten, Harmonis, Loyal, Adaptif, dan Kolaboratif.'
+        },
+        {
+          id: 'twk12', cat: 'TWK',
+          q: 'Pasal 27 ayat (3) UUD NRI Tahun 1945 menegaskan bahwa setiap warga negara berhak dan wajib ikut serta dalam upaya...',
+          opts: ['Pendidikan dasar', 'Pembelaan negara', 'Pemilihan umum', 'Pengawasan keuangan negara', 'Pembentukan undang-undang'],
+          ans: 1,
+          exp: 'Pasal 27 ayat (3) UUD 1945 berbunyi: "Setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara."'
+        },
+        {
+          id: 'twk13', cat: 'TWK',
+          q: 'Prinsip utama dalam Pasal 1 ayat (3) UUD NRI Tahun 1945 menyatakan bahwa Negara Indonesia adalah negara...',
+          opts: ['Kesatuan berbentuk serikat', 'Kedaulatan absolut', 'Hukum', 'Federasi maritim', 'Otonomi penuh'],
+          ans: 2,
+          exp: 'Pasal 1 ayat (3) UUD 1945 hasil amandemen menegaskan: "Negara Indonesia adalah negara hukum."'
+        },
+        {
+          id: 'twk14', cat: 'TWK',
+          q: 'Peristiwa Sumpah Pemuda tanggal 28 Oktober 1928 terutama menegaskan semangat persatuan bangsa melalui tiga ikrar, yaitu...',
+          opts: [
+            'Satu wilayah, satu mata uang, satu pemimpin',
+            'Satu tanah air, satu bangsa, dan satu bahasa persatuan',
+            'Satu partai politik, satu organisasi, satu ideologi',
+            'Satu tentara, satu hukum adat, satu bendera',
+            'Satu ekonomi, satu budaya lokal, satu agama'
+          ],
+          ans: 1,
+          exp: 'Sumpah Pemuda 1928 berisi ikrar bertumpah darah satu (Indonesia), berbangsa satu (Indonesia), dan menjunjung bahasa persatuan (Bahasa Indonesia).'
+        },
+        {
+          id: 'twk15', cat: 'TWK',
+          q: 'Bahasa Indonesia ditetapkan sebagai bahasa negara dalam UUD NRI Tahun 1945 pada pasal...',
+          opts: ['Pasal 35', 'Pasal 36', 'Pasal 36A', 'Pasal 36B', 'Pasal 37'],
+          ans: 1,
+          exp: 'Pasal 35 mengatur bendera, Pasal 36 mengatur bahasa negara yaitu Bahasa Indonesia, Pasal 36A lambang negara, dan Pasal 36B lagu kebangsaan.'
+        },
+        {
+          id: 'twk16', cat: 'TWK',
+          q: 'Lembaga negara yang bertugas memeriksa pengelolaan dan tanggung jawab tentang keuangan negara adalah...',
+          opts: ['Bank Indonesia', 'Kementerian Keuangan', 'Badan Pemeriksa Keuangan (BPK)', 'Otoritas Jasa Keuangan', 'Komisi Pemberantasan Korupsi'],
+          ans: 2,
+          exp: 'Sesuai Pasal 23E ayat (1) UUD 1945, BPK adalah lembaga negara yang bebas dan mandiri untuk memeriksa pengelolaan dan tanggung jawab keuangan negara.'
+        },
+        {
+          id: 'twk17', cat: 'TWK',
+          q: 'Dalam tata urutan peraturan perundang-undangan menurut UU No. 12 Tahun 2011, peraturan yang berada tepat di bawah Undang-Undang/Perppu adalah...',
+          opts: ['Ketetapan MPR', 'Peraturan Pemerintah (PP)', 'Peraturan Presiden (Perpres)', 'Peraturan Daerah Provinsi', 'Peraturan Menteri'],
+          ans: 1,
+          exp: 'Hierarki UU No. 12 Tahun 2011: UUD 1945, Tap MPR, UU/Perppu, Peraturan Pemerintah (PP), Peraturan Presiden (Perpres), Perda Provinsi, Perda Kabupaten/Kota.'
+        },
+        {
+          id: 'twk18', cat: 'TWK',
+          q: 'Hak DPR untuk melakukan penyelidikan terhadap pelaksanaan suatu undang-undang atau kebijakan pemerintah yang diduga bertentangan dengan peraturan disebut hak...',
+          opts: ['Interpelasi', 'Angket', 'Menyatakan pendapat', 'Inisiatif', 'Budget'],
+          ans: 1,
+          exp: 'Hak angket adalah hak DPR untuk melakukan penyelidikan; hak interpelasi untuk meminta keterangan; hak menyatakan pendapat atas kebijakan pemerintah.'
+        },
+        {
+          id: 'twk19', cat: 'TWK',
+          q: 'Seorang pejabat menggunakan mobil dinas untuk liburan keluarga ke luar kota dengan alasan bahan bakar dibayar pribadi. Tindakan ini melanggar nilai...',
+          opts: ['Adaptif', 'Integritas dan akuntabilitas penggunaan aset negara', 'Kebebasan berpendapat', 'Kesejahteraan pegawai', 'Solidaritas internal'],
+          ans: 1,
+          exp: 'Fasilitas/aset negara hanya boleh digunakan untuk keperluan kedinasan sesuai prinsip akuntabilitas dan integritas ASN.'
+        },
+        {
+          id: 'twk20', cat: 'TWK',
+          q: 'Sikap menghormati perbedaan keyakinan dan tidak memaksakan suatu agama kepada orang lain merupakan pengamalan Pancasila sila ke...',
+          opts: ['Pertama', 'Kedua', 'Ketiga', 'Keempat', 'Kelima'],
+          ans: 0,
+          exp: 'Sila pertama, Ketuhanan Yang Maha Esa, menjamin kebebasan beragama serta sikap saling menghormati antarumat beragama.'
+        },
+        {
+          id: 'twk21', cat: 'TWK',
+          q: 'Penulisan kalimat yang sesuai dengan kaidah EYD V adalah...',
+          opts: [
+            'Di mana kamu tinggal sekarang?',
+            'Dimana kamu tinggal sekarang?',
+            'Surat itu dikirim di Jakarta pada hari senin.',
+            'Para peserta-peserta diharapkan hadir tepat waktu.',
+            'Ia membeli buku, pensil dan penghapus di toko itu.'
+          ],
+          ans: 0,
+          exp: 'Kata depan "di" yang menunjukkan tempat ditulis terpisah ("Di mana"). Nama hari diawali huruf kapital ("Senin"), dan "para peserta" tidak perlu diulang.'
+        },
+        {
+          id: 'twk22', cat: 'TWK',
+          q: 'Kalimat efektif berikut yang paling tepat digunakan dalam surat dinas resmi adalah...',
+          opts: [
+            'Sehubungan dengan hal tersebut di atas maka dengan ini kami beritahukan bahwa rapat diundur.',
+            'Sehubungan dengan hal tersebut, kami memberitahukan bahwa rapat diundur.',
+            'Berhubung karena ada urusan mendadak, rapat kita undur saja.',
+            'Untuk menyingkat waktu, rapat akan segera kami mulai sekarang juga.',
+            'Demikianlah atas perhatiannya diucapkan banyak-banyak terima kasih.'
+          ],
+          ans: 1,
+          exp: 'Kalimat efektif bersifat ringkas, lugas, tidak pleonasme ("di atas maka dengan ini"), dan menggunakan kata baku yang jelas.'
+        },
+        {
+          id: 'twk23', cat: 'TWK',
+          q: 'Wawasan Nusantara memiliki fungsi utama sebagai...',
+          opts: [
+            'Pedoman dalam membagi wilayah negara menjadi negara bagian',
+            'Cara pandang bangsa Indonesia tentang diri dan lingkungannya sebagai satu kesatuan utuh',
+            'Doktrin untuk memperluas wilayah ke negara tetangga',
+            'Strategi perdagangan bebas antarprovinsi',
+            'Kebijakan penyeragaman adat istiadat daerah'
+          ],
+          ans: 1,
+          exp: 'Wawasan Nusantara memandang Indonesia sebagai satu kesatuan politik, ekonomi, sosial budaya, dan pertahanan keamanan.'
+        },
+        {
+          id: 'twk24', cat: 'TWK',
+          q: 'Perilaku berikut yang termasuk gratifikasi wajib lapor kepada KPK menurut UU Pemberantasan Tindak Pidana Korupsi adalah...',
+          opts: [
+            'Hadiah ulang tahun dari orang tua kandung tanpa kaitan jabatan',
+            'Komisi dari rekanan proyek sebagai ucapan terima kasih atas penunjukan pemenang',
+            'Bonus kinerja resmi yang tercantum dalam slip gaji',
+            'Buku catatan seminar yang dibagikan sama rata kepada seluruh peserta',
+            'Beasiswa resmi yang diperoleh melalui seleksi terbuka'
+          ],
+          ans: 1,
+          exp: 'Pemberian yang berhubungan dengan jabatan dan berlawanan dengan kewajiban/tugas ASN wajib ditolak atau dilaporkan paling lambat 30 hari kerja.'
+        },
+        {
+          id: 'twk25', cat: 'TWK',
+          q: 'Amandemen UUD NRI Tahun 1945 dilaksanakan sebanyak empat kali pada rentang tahun...',
+          opts: ['1997-2000', '1998-2001', '1999-2002', '2000-2003', '2001-2004'],
+          ans: 2,
+          exp: 'Empat kali amandemen UUD 1945 dilakukan oleh MPR pada tahun 1999, 2000, 2001, dan 2002.'
+        },
+        {
+          id: 'twk26', cat: 'TWK',
+          q: 'Komisi Yudisial dibentuk berdasarkan UUD NRI Tahun 1945 dengan salah satu wewenang utama yaitu...',
+          opts: [
+            'Menguji undang-undang terhadap UUD',
+            'Mengusulkan pengangkatan hakim agung',
+            'Memutus sengketa hasil pemilihan umum',
+            'Mengadili perkara pidana tingkat kasasi',
+            'Menetapkan anggaran peradilan'
+          ],
+          ans: 1,
+          exp: 'Sesuai Pasal 24B ayat (1) UUD 1945, Komisi Yudisial berwenang mengusulkan pengangkatan hakim agung dan menjaga kehormatan serta perilaku hakim.'
+        },
+        {
+          id: 'twk27', cat: 'TWK',
+          q: 'Bentuk partisipasi ASN dalam menjaga netralitas politik menjelang pemilihan umum adalah...',
+          opts: [
+            'Ikut mengampanyekan salah satu calon melalui akun pribadi',
+            'Membagikan stiker pasangan calon di ruang pelayanan',
+            'Tetap menjaga profesionalitas, tidak memihak, dan fokus melayani seluruh masyarakat',
+            'Mengarahkan rekan kerja untuk memilih calon tertentu',
+            'Menghadiri rapat tim sukses menggunakan atribut kantor'
+          ],
+          ans: 2,
+          exp: 'Prinsip netralitas ASN mewajibkan pegawai bebas dari pengaruh dan intervensi semua golongan dan partai politik.'
+        },
+        {
+          id: 'twk28', cat: 'TWK',
+          q: 'Tokoh yang mengetik naskah Proklamasi Kemerdekaan Indonesia pada 17 Agustus 1945 adalah...',
+          opts: ['Ahmad Subardjo', 'Sukarni', 'Sayuti Melik', 'Latif Hendraningrat', 'S. Suhud'],
+          ans: 2,
+          exp: 'Naskah Proklamasi dirumuskan oleh Soekarno, Hatta, dan Ahmad Subardjo, lalu diketik oleh Sayuti Melik.'
+        },
+        {
+          id: 'twk29', cat: 'TWK',
+          q: 'Pasal 33 ayat (3) UUD NRI Tahun 1945 menegaskan bahwa bumi, air, dan kekayaan alam yang terkandung di dalamnya dikuasai oleh negara dan dipergunakan untuk...',
+          opts: [
+            'Kepentingan investasi asing semata',
+            'Sebesar-besar kemakmuran rakyat',
+            'Keuntungan badan usaha swasta',
+            'Cadangan devisa luar negeri',
+            'Pembangunan ibu kota saja'
+          ],
+          ans: 1,
+          exp: 'Pasal 33 ayat (3) UUD 1945 berlandaskan asas keadilan sosial agar sumber daya alam dimanfaatkan untuk sebesar-besar kemakmuran rakyat.'
+        },
+        {
+          id: 'twk30', cat: 'TWK',
+          q: 'Sikap empati, menjunjung hak asasi manusia, dan tidak melakukan perundungan terhadap rekan kerja merupakan pengamalan Pancasila sila ke...',
+          opts: ['Pertama', 'Kedua', 'Ketiga', 'Keempat', 'Kelima'],
+          ans: 1,
+          exp: 'Sila kedua, Kemanusiaan yang Adil dan Beradab, menuntut penghormatan terhadap martabat dan hak asasi setiap manusia.'
+        },
+
+        // --- +25 TIU (Total 35 TIU) ---
+        {
+          id: 'tiu11', cat: 'TIU',
+          q: 'Lanjutkan deret angka berikut: 5, 11, 17, 23, 29, ...',
+          opts: ['33', '34', '35', '36', '38'],
+          ans: 2,
+          exp: 'Pola aritmetika +6 setiap suku: 29 + 6 = 35.'
+        },
+        {
+          id: 'tiu12', cat: 'TIU',
+          q: 'Lanjutkan deret angka berikut: 100, 95, 85, 70, 50, ...',
+          opts: ['20', '25', '30', '35', '40'],
+          ans: 1,
+          exp: 'Pengurangan bertambah 5: -5, -10, -15, -20, berikutnya -25. Jadi 50 - 25 = 25.'
+        },
+        {
+          id: 'tiu13', cat: 'TIU',
+          q: 'Lanjutkan deret angka berikut: 2, 6, 18, 54, ...',
+          opts: ['108', '142', '162', '168', '180'],
+          ans: 2,
+          exp: 'Pola perkalian ×3: 54 × 3 = 162.'
+        },
+        {
+          id: 'tiu14', cat: 'TIU',
+          q: 'Lanjutkan deret dua larik berikut: 4, 20, 8, 17, 16, 14, ...',
+          opts: ['11', '20', '24', '28', '32'],
+          ans: 4,
+          exp: 'Suku ganjil dikali 2: 4, 8, 16, berikutnya 32. (Suku genap dikurangi 3: 20, 17, 14).'
+        },
+        {
+          id: 'tiu15', cat: 'TIU',
+          q: 'Jika 3x - 7 = 20, maka nilai x adalah...',
+          opts: ['7', '8', '9', '10', '11'],
+          ans: 2,
+          exp: '3x = 20 + 7 = 27, sehingga x = 27 / 3 = 9.'
+        },
+        {
+          id: 'tiu16', cat: 'TIU',
+          q: 'Rata-rata nilai 5 kali tryout Rani adalah 380. Jika 4 nilai pertamanya adalah 360, 375, 390, dan 385, nilai tryout kelimanya adalah...',
+          opts: ['380', '385', '390', '395', '400'],
+          ans: 2,
+          exp: 'Total nilai = 5 × 380 = 1900. Jumlah 4 nilai = 360+375+390+385 = 1510. Nilai ke-5 = 1900 - 1510 = 390.'
+        },
+        {
+          id: 'tiu17', cat: 'TIU',
+          q: 'Seorang pekerja menabung 20% dari gajinya sebesar Rp4.500.000 setiap bulan. Jumlah tabungan selama 6 bulan adalah...',
+          opts: ['Rp4.500.000', 'Rp5.000.000', 'Rp5.200.000', 'Rp5.400.000', 'Rp6.000.000'],
+          ans: 3,
+          exp: 'Tabungan/bulan = 20% × 4.500.000 = 900.000. Selama 6 bulan = 6 × 900.000 = Rp5.400.000.'
+        },
+        {
+          id: 'tiu18', cat: 'TIU',
+          q: 'Sebuah bus berangkat pukul 07.15 dan tiba di kota tujuan pukul 11.45 tanpa berhenti. Jika jarak kedua kota 270 km, kecepatan rata-rata bus adalah...',
+          opts: ['50 km/jam', '55 km/jam', '60 km/jam', '65 km/jam', '70 km/jam'],
+          ans: 2,
+          exp: 'Waktu tempuh = 4 jam 30 menit = 4,5 jam. Kecepatan = 270 / 4,5 = 60 km/jam.'
+        },
+        {
+          id: 'tiu19', cat: 'TIU',
+          q: 'Jika 4 liter bensin cukup untuk menempuh 64 km, berapa liter bensin yang dibutuhkan untuk menempuh 112 km?',
+          opts: ['6 liter', '7 liter', '8 liter', '9 liter', '10 liter'],
+          ans: 1,
+          exp: 'Konsumsi = 64 / 4 = 16 km/liter. Untuk 112 km dibutuhkan 112 / 16 = 7 liter.'
+        },
+        {
+          id: 'tiu20', cat: 'TIU',
+          q: 'Hasil dari 3/4 + 2/5 adalah...',
+          opts: ['5/9', '19/20', '23/20', '25/20', '1/2'],
+          ans: 2,
+          exp: 'Samakan penyebut menjadi 20: 15/20 + 8/20 = 23/20.'
+        },
+        {
+          id: 'tiu21', cat: 'TIU',
+          q: 'Analogi kata: Penulis : Buku = ...',
+          opts: ['Koki : Restoran', 'Arsitek : Gedung', 'Sopir : Jalan', 'Pedagang : Pasar', 'Nelayan : Laut'],
+          ans: 1,
+          exp: 'Hubungan profesi dan hasil karya. Penulis menghasilkan buku, arsitek merancang gedung.'
+        },
+        {
+          id: 'tiu22', cat: 'TIU',
+          q: 'Analogi kata: Lapar : Makan = ...',
+          opts: ['Dingin : Selimut', 'Haus : Minum', 'Lelah : Berlari', 'Gelap : Tidur', 'Cepat : Lambat'],
+          ans: 1,
+          exp: 'Hubungan kebutuhan biologis dan tindakan pemenuhan langsung. Lapar diatasi dengan makan, haus diatasi dengan minum.'
+        },
+        {
+          id: 'tiu23', cat: 'TIU',
+          q: 'Analogi kata: Hujan : Payung = ...',
+          opts: ['Panas : Jaket', 'Sakit : Obat', 'Api : Kayu', 'Angin : Daun', 'Air : Gelas'],
+          ans: 1,
+          exp: 'Hubungan kondisi/masalah dan solusi penangkalnya. Hujan diatasi dengan payung, sakit diatasi dengan obat.'
+        },
+        {
+          id: 'tiu24', cat: 'TIU',
+          q: 'Semua peserta pelatihan membawa kartu identitas. Dita adalah peserta pelatihan. Kesimpulan yang sah adalah...',
+          opts: [
+            'Dita tidak membawa kartu identitas',
+            'Sebagian peserta bukan Dita',
+            'Dita membawa kartu identitas',
+            'Semua pembawa kartu identitas adalah Dita',
+            'Tidak dapat disimpulkan'
+          ],
+          ans: 2,
+          exp: 'Silogisme kategorik modus ponens: karena Dita termasuk himpunan peserta pelatihan, maka ia pasti membawa kartu identitas.'
+        },
+        {
+          id: 'tiu25', cat: 'TIU',
+          q: 'Jika hari ini hujan, maka acara upacara dipindahkan ke aula. Hari ini acara upacara tidak dipindahkan ke aula. Kesimpulan yang tepat adalah...',
+          opts: [
+            'Hari ini hujan deras',
+            'Hari ini tidak hujan',
+            'Aula sedang diperbaiki',
+            'Acara tetap di aula',
+            'Besok pasti hujan'
+          ],
+          ans: 1,
+          exp: 'Modus tollens: jika P maka Q, dan bukan Q, maka pasti bukan P (hari ini tidak hujan).'
+        },
+        {
+          id: 'tiu26', cat: 'TIU',
+          q: 'Tidak ada buah mangga yang rasanya asin. Semua yang dijual di lapak Pak Dedi adalah buah mangga. Kesimpulan yang tepat adalah...',
+          opts: [
+            'Sebagian buah di lapak Pak Dedi rasanya asin',
+            'Semua buah di lapak Pak Dedi rasanya asin',
+            'Tidak ada buah di lapak Pak Dedi yang rasanya asin',
+            'Pak Dedi hanya menjual buah jeruk',
+            'Buah mangga rasanya selalu pahit'
+          ],
+          ans: 2,
+          exp: 'Seluruh isi lapak Pak Dedi adalah mangga, dan tidak satu pun mangga berasa asin. Jadi tidak ada buah di lapaknya yang berasa asin.'
+        },
+        {
+          id: 'tiu27', cat: 'TIU',
+          q: 'Urutan tinggi badan 4 orang: A lebih tinggi dari B, C lebih tinggi dari A, dan D lebih pendek dari B. Siapa yang paling tinggi?',
+          opts: ['A', 'B', 'C', 'D', 'A dan C sama'],
+          ans: 2,
+          exp: 'Urutan dari tertinggi ke terpendek: C > A > B > D. Jadi yang paling tinggi adalah C.'
+        },
+        {
+          id: 'tiu28', cat: 'TIU',
+          q: 'Sebuah persegi panjang memiliki panjang 14 cm dan lebar 8 cm. Keliling persegi panjang tersebut adalah...',
+          opts: ['22 cm', '36 cm', '44 cm', '56 cm', '112 cm'],
+          ans: 2,
+          exp: 'Keliling = 2 × (p + l) = 2 × (14 + 8) = 2 × 22 = 44 cm.'
+        },
+        {
+          id: 'tiu29', cat: 'TIU',
+          q: 'Luas sebuah segitiga yang memiliki alas 12 cm dan tinggi 9 cm adalah...',
+          opts: ['21 cm²', '48 cm²', '54 cm²', '72 cm²', '108 cm²'],
+          ans: 2,
+          exp: 'Luas segitiga = 1/2 × alas × tinggi = 1/2 × 12 × 9 = 54 cm².'
+        },
+        {
+          id: 'tiu30', cat: 'TIU',
+          q: 'Berapa persenkah 36 dari 120?',
+          opts: ['20%', '25%', '30%', '32%', '36%'],
+          ans: 2,
+          exp: '(36 / 120) × 100% = 0,3 × 100% = 30%.'
+        },
+        {
+          id: 'tiu31', cat: 'TIU',
+          q: 'Sebuah barang dibeli dengan harga Rp80.000 dan dijual seharga Rp100.000. Persentase keuntungan dari harga beli adalah...',
+          opts: ['15%', '20%', '25%', '30%', '40%'],
+          ans: 2,
+          exp: 'Untung = 100.000 - 80.000 = 20.000. Persentase = (20.000 / 80.000) × 100% = 25%.'
+        },
+        {
+          id: 'tiu32', cat: 'TIU',
+          q: 'Jika 15% dari suatu bilangan adalah 45, maka bilangan tersebut adalah...',
+          opts: ['200', '250', '300', '320', '350'],
+          ans: 2,
+          exp: 'Bilangan = 45 / 0,15 = 300.'
+        },
+        {
+          id: 'tiu33', cat: 'TIU',
+          q: 'Lanjutkan deret huruf berikut: B, D, F, H, J, ...',
+          opts: ['K', 'L', 'M', 'N', 'O'],
+          ans: 1,
+          exp: 'Loncat +2 huruf: B(2), D(4), F(6), H(8), J(10), berikutnya huruf ke-12 yaitu L.'
+        },
+        {
+          id: 'tiu34', cat: 'TIU',
+          q: 'Sebuah kubus memiliki panjang rusuk 5 cm. Volume kubus tersebut adalah...',
+          opts: ['25 cm³', '75 cm³', '100 cm³', '125 cm³', '150 cm³'],
+          ans: 3,
+          exp: 'Volume kubus = s³ = 5 × 5 × 5 = 125 cm³.'
+        },
+        {
+          id: 'tiu35', cat: 'TIU',
+          q: 'Dalam sebuah kotak terdapat 3 bola merah, 5 bola biru, dan 2 bola hijau. Peluang terambil 1 bola biru secara acak adalah...',
+          opts: ['1/5', '3/10', '1/2', '3/5', '2/3'],
+          ans: 2,
+          exp: 'Total bola = 3 + 5 + 2 = 10. Peluang bola biru = 5/10 = 1/2.'
+        },
+
+        // --- +35 TKP (Total 45 TKP) ---
+        {
+          id: 'tkp11', cat: 'TKP',
+          q: 'Seorang warga penyandang disabilitas kesulitan mengakses meja informasi karena jalur landai tertutup pot tanaman. Tindakan Anda adalah...',
+          opts: [
+            'Membiarkannya karena penataan tanaman bukan tugas Anda',
+            'Meminta warga menunggu di luar saja',
+            'Segera membantu memindahkan penghalang, memandu warga menuju layanan, lalu mengusulkan penataan permanen yang ramah disabilitas',
+            'Menegur petugas kebersihan dengan keras di depan umum',
+            'Menyarankan warga datang bersama pendamping'
+          ],
+          scores: [1, 2, 5, 2, 1],
+          exp: 'Pelayanan publik inklusif (nilai 5): bertindak cepat membantu warga sekaligus memperbaiki sistem/akses secara berkelanjutan.'
+        },
+        {
+          id: 'tkp12', cat: 'TKP',
+          q: 'Sistem antrean daring di kantor Anda tiba-tiba mengalami gangguan saat ruang tunggu sudah penuh. Langkah terbaik Anda adalah...',
+          opts: [
+            'Menutup loket sementara sampai sistem kembali normal',
+            'Beralih sementara ke antrean manual yang rapi, menginformasikan estimasi waktu kepada warga, dan segera berkoordinasi dengan tim TI',
+            'Menunggu arahan tertulis dari pimpinan tanpa melakukan apa-apa',
+            'Menyalahkan vendor aplikasi di hadapan warga',
+            'Meminta warga pulang dan mendaftar ulang minggu depan'
+          ],
+          scores: [2, 5, 2, 1, 1],
+          exp: 'Solutif dan komunikatif saat krisis layanan (nilai 5): layanan tidak berhenti total dan warga mendapat kepastian.'
+        },
+        {
+          id: 'tkp13', cat: 'TKP',
+          q: 'Anda menerima telepon dari warga yang salah sambung ke instansi Anda namun terdengar sangat bingung. Sikap Anda adalah...',
+          opts: [
+            'Langsung menutup telepon agar tidak membuang waktu',
+            'Menjawab singkat bahwa ini salah sambung',
+            'Menyampaikan dengan ramah bahwa ini salah sambung lalu membantu mengarahkan ke nomor layanan yang tepat jika mengetahuinya',
+            'Memarahi warga karena tidak teliti melihat nomor',
+            'Memindahkan panggilan secara acak ke ruangan lain'
+          ],
+          scores: [1, 3, 5, 1, 1],
+          exp: 'Pelayanan prima (nilai 5) tetap ramah dan solutif meskipun di luar tugas langsung.'
+        },
+        {
+          id: 'tkp14', cat: 'TKP',
+          q: 'Rekan kerja baru tampak kewalahan memahami alur surat-menyurat digital di kantor. Apa yang Anda lakukan?',
+          opts: [
+            'Membiarkannya belajar sendiri supaya cepat mandiri',
+            'Mengeluh kepada atasan bahwa ia lambat bekerja',
+            'Meluangkan waktu sejenak untuk memandu alur kerjanya dan berbagi contoh format yang rapi',
+            'Mengerjakan seluruh tugasnya terus-menerus agar cepat beres',
+            'Menyuruhnya membaca manual tebal tanpa penjelasan'
+          ],
+          scores: [2, 1, 5, 3, 2],
+          exp: 'Jejaring kerja dan kolaborasi (nilai 5): memberdayakan rekan baru dengan bimbingan yang tepat.'
+        },
+        {
+          id: 'tkp15', cat: 'TKP',
+          q: 'Tim Anda sedang terbagi menjadi dua kubu akibat perbedaan cara pelaksanaan kegiatan. Sebagai anggota tim, sikap Anda adalah...',
+          opts: [
+            'Ikut mendukung kubu yang paling dekat secara pribadi',
+            'Menghindar dari seluruh diskusi tim',
+            'Menjadi penengah yang mengajak kedua pihak fokus kembali pada tujuan bersama dan data lapangan',
+            'Menyebarkan keluhan di grup di luar tim',
+            'Mengusulkan agar kegiatan dibatalkan saja'
+          ],
+          scores: [1, 2, 5, 1, 1],
+          exp: 'Harmonis dan kolaboratif (nilai 5): meredam konflik dengan fokus pada tujuan bersama.'
+        },
+        {
+          id: 'tkp16', cat: 'TKP',
+          q: 'Atasan meminta Anda berkoordinasi dengan divisi lain yang dikenal sulit diajak berkomunikasi. Langkah Anda adalah...',
+          opts: [
+            'Menolak tugas tersebut secara langsung',
+            'Mengirim pesan singkat lalu membiarkannya jika tidak dibalas',
+            'Menyusun pokok kebutuhan dengan jelas, lalu menemui penanggung jawab divisi tersebut secara sopan dan profesional',
+            'Melaporkan langsung ke pimpinan bahwa divisi itu tidak kooperatif',
+            'Mengerjakan sendiri tanpa koordinasi meski berisiko salah'
+          ],
+          scores: [1, 2, 5, 2, 2],
+          exp: 'Jejaring kerja efektif (nilai 5): proaktif, terstruktur, dan menjaga hubungan kerja lintas unit.'
+        },
+        {
+          id: 'tkp17', cat: 'TKP',
+          q: 'Sebagian besar pekerjaan kantor kini mewajibkan kolaborasi dokumen berbasis cloud. Sikap Anda terhadap perubahan ini adalah...',
+          opts: [
+            'Tetap mencetak semua berkas karena takut data hilang',
+            'Menunggu dipaksa atasan baru mau mencoba',
+            'Mempelajari fitur dasar dan keamanan akses cloud agar kerja tim lebih cepat dan aman',
+            'Menganggap perubahan itu tidak perlu bagi instansi lama',
+            'Menitipkan semua pekerjaan unggah file ke rekan junior'
+          ],
+          scores: [2, 2, 5, 1, 1],
+          exp: 'Adaptasi TIK (nilai 5): aktif memanfaatkan teknologi sekaligus memperhatikan keamanan data.'
+        },
+        {
+          id: 'tkp18', cat: 'TKP',
+          q: 'Anda menemukan tautan mencurigakan mengatasnamakan instansi yang meminta kata sandi pegawai melalui surel. Tindakan Anda adalah...',
+          opts: [
+            'Mengisi data seperlunya untuk mengecek isinya',
+            'Meneruskan surel itu ke semua rekan kantor',
+            'Tidak mengklik tautan, lalu segera melaporkannya kepada tim keamanan informasi/TI',
+            'Membalas surel dengan kata-kata kasar',
+            'Menghapusnya tanpa memberi tahu siapa pun'
+          ],
+          scores: [1, 1, 5, 1, 3],
+          exp: 'Kesadaran keamanan siber ASN (nilai 5): tidak terpancing phishing dan melaporkannya agar rekan lain terlindungi.'
+        },
+        {
+          id: 'tkp19', cat: 'TKP',
+          q: 'Anda diminta membuat presentasi data bulanan menggunakan aplikasi yang belum pernah Anda pakai sebelumnya. Langkah Anda adalah...',
+          opts: [
+            'Menolak karena bukan keahlian Anda',
+            'Mencoba sambil menonton panduan singkat sehingga presentasi selesai tepat waktu dan informatif',
+            'Membuat dengan format lama tanpa izin',
+            'Meminta orang lain mengerjakannya penuh',
+            'Menyerahkan data mentah saja tanpa penjelasan'
+          ],
+          scores: [1, 5, 2, 2, 1],
+          exp: 'Semangat belajar dan penguasaan TIK (nilai 5): cepat beradaptasi demi hasil kerja terbaik.'
+        },
+        {
+          id: 'tkp20', cat: 'TKP',
+          q: 'Seorang rekan meminta Anda menandatangani daftar hadir rapat padahal ia tidak hadir karena urusan pribadi. Sikap Anda adalah...',
+          opts: [
+            'Menandatanganinya demi menjaga pertemanan',
+            'Menolak dengan sopan karena itu tidak sesuai fakta dan aturan kehadiran',
+            'Menyuruh rekan lain yang menandatangani',
+            'Menandatanganinya asal ia membelikan makan siang',
+            'Membiarkan ia menulis namanya sendiri diam-diam'
+          ],
+          scores: [1, 5, 1, 1, 2],
+          exp: 'Integritas (nilai 5): jujur dan tegas menolak pemalsuan dokumen administrasi.'
+        },
+        {
+          id: 'tkp21', cat: 'TKP',
+          q: 'Saat sedang cuti tahunan, Anda menerima telepon mendesak terkait lokasi berkas penting yang hanya Anda ketahui. Sikap Anda adalah...',
+          opts: [
+            'Mematikan HP karena sedang hak cuti',
+            'Memarahi rekan yang mengganggu waktu istirahat',
+            'Memberikan petunjuk singkat lokasi berkas dengan ramah agar layanan tidak terhambat',
+            'Menyuruh mereka mencari sendiri sampai ketemu',
+            'Meminta imbalan tambahan atas bantuan tersebut'
+          ],
+          scores: [2, 1, 5, 2, 1],
+          exp: 'Profesionalisme dan kepedulian tim (nilai 5): tetap kooperatif sebatas informasi yang dibutuhkan tanpa mengorbankan integritas.'
+        },
+        {
+          id: 'tkp22', cat: 'TKP',
+          q: 'Anda diberi target baru yang lebih menantang daripada bulan sebelumnya. Bagaimana sikap Anda?',
+          opts: [
+            'Mengeluh karena target sebelumnya sudah berat',
+            'Menyusun rencana kerja bertahap dan mulai mengeksekusi dari prioritas tertinggi',
+            'Bekerja seadanya karena tidak ada tambahan tunjangan',
+            'Menunggu akhir bulan baru mengebut pekerjaan',
+            'Meminta target diturunkan tanpa mencoba'
+          ],
+          scores: [1, 5, 2, 2, 1],
+          exp: 'Profesionalisme dan orientasi hasil (nilai 5): terencana, optimis, dan konsisten.'
+        },
+        {
+          id: 'tkp23', cat: 'TKP',
+          q: 'Dalam sebuah diskusi publik, ada peserta yang terus-menerus memotong pembicaraan dengan nada emosi. Cara terbaik menanganinya adalah...',
+          opts: [
+            'Ikut berbicara lebih keras agar tidak kalah',
+            'Mengusir peserta dari ruangan secara langsung',
+            'Tetap tenang, memberi ruang ia menyelesaikan poinnya, lalu merespons secara objektif dengan fakta',
+            'Menutup forum diskusi secara mendadak',
+            'Menyindirnya di depan peserta lain'
+          ],
+          scores: [1, 1, 5, 2, 1],
+          exp: 'Pengendalian diri dan komunikasi profesional (nilai 5): mampu menjaga suasana kondusif.'
+        },
+        {
+          id: 'tkp24', cat: 'TKP',
+          q: 'Anda melihat rekan kerja menyimpan dokumen rahasia warga di meja terbuka saat ia pulang. Apa tindakan Anda?',
+          opts: [
+            'Memotret dokumen tersebut sebagai bahan candaan',
+            'Membiarkannya karena bukan tugas Anda',
+            'Mengamankan dokumen ke tempat semestinya dan mengingatkan rekan secara pribadi keesokan harinya',
+            'Membuangnya ke tempat sampah agar meja terlihat rapi',
+            'Membacakannya kepada rekan lain yang masih ada'
+          ],
+          scores: [1, 2, 5, 1, 1],
+          exp: 'Tanggung jawab dan perlindungan data publik (nilai 5): menjaga kerahasiaan instansi serta mengingatkan secara baik.'
+        },
+        {
+          id: 'tkp25', cat: 'TKP',
+          q: 'Ketika bekerja dalam tim lintas generasi, muncul perbedaan pandangan antara pegawai senior dan pegawai muda tentang cara kerja. Sikap Anda adalah...',
+          opts: [
+            'Menganggap cara lama pasti sudah ketinggalan zaman',
+            'Menganggap ide pegawai muda tidak berpengalaman',
+            'Menggabungkan kebijaksanaan pengalaman senior dengan efisiensi ide baru untuk mencapai hasil terbaik',
+            'Hanya bekerja dengan rekan seusia saja',
+            'Membiarkan kedua kelompok berjalan sendiri-sendiri'
+          ],
+          scores: [2, 2, 5, 1, 1],
+          exp: 'Sosial budaya dan kolaborasi (nilai 5): menghargai keragaman perspektif demi kemajuan tim.'
+        },
+        {
+          id: 'tkp26', cat: 'TKP',
+          q: 'Salah satu rekan kantor tidak bisa menghadiri rapat penting karena harus menjalankan ibadah. Respons tim yang paling tepat adalah...',
+          opts: [
+            'Mengejeknya karena dianggap menghambat pekerjaan',
+            'Menghormati jadwal ibadahnya, menyesuaikan waktu bila memungkinkan, atau mengirimkan ringkasan hasil rapat',
+            'Mencatatnya sebagai pegawai yang tidak peduli pada tim',
+            'Menolak melibatkan dia pada proyek berikutnya',
+            'Memaksanya membatalkan jadwal ibadah'
+          ],
+          scores: [1, 5, 1, 1, 1],
+          exp: 'Toleransi beragama dan keharmonisan kerja (nilai 5): saling menghormati hak beribadah.'
+        },
+        {
+          id: 'tkp27', cat: 'TKP',
+          q: 'Anda mendapati ada warga dari daerah terpencil yang kurang lancar berbahasa Indonesia saat mengurus layanan. Sikap Anda adalah...',
+          opts: [
+            'Menyuruhnya pulang dan belajar bahasa lebih dulu',
+            'Menampakkan wajah kesal karena sulit memahami',
+            'Berbicara pelan, sabar, menggunakan bahasa sederhana atau meminta bantuan rekan yang memahami bahasa daerahnya',
+            'Melangkahinya untuk melayani antrean belakang',
+            'Menyerahkan formulir tanpa penjelasan sama sekali'
+          ],
+          scores: [1, 1, 5, 1, 2],
+          exp: 'Pelayanan publik dan sosial budaya (nilai 5): inklusif, sabar, dan solutif.'
+        },
+        {
+          id: 'tkp28', cat: 'TKP',
+          q: 'Di lingkungan tempat tinggal Anda, muncul isu yang berpotensi memicu ketegangan antarkelompok. Sikap Anda sebagai ASN adalah...',
+          opts: [
+            'Ikut menyebarkan kabar sebelum jelas kebenarannya',
+            'Bersikap pasif karena itu di luar jam kantor',
+            'Menenangkan suasana, mengajak warga memverifikasi informasi, dan mendukung dialog damai dengan tokoh setempat',
+            'Memihak kelompok yang paling banyak pengikutnya',
+            'Menghasut warga agar bertindak keras'
+          ],
+          scores: [1, 2, 5, 1, 1],
+          exp: 'Anti-radikalisme dan peran perekat bangsa (nilai 5): menjaga ketenteraman sosial baik di dalam maupun luar jam kerja.'
+        },
+        {
+          id: 'tkp29', cat: 'TKP',
+          q: 'Seorang teman lama mengajak Anda bergabung dalam kelompok daring yang kerap merendahkan dasar negara Pancasila. Langkah Anda adalah...',
+          opts: [
+            'Ikut bergabung karena menghargai teman lama',
+            'Diam-diam mendukung dari belakang',
+            'Menolak dengan tegas namun santun serta keluar/tidak terlibat dalam kelompok tersebut',
+            'Ikut menyebarkan materinya agar ramai dibahas',
+            'Menyerangnya dengan ujaran kebencian'
+          ],
+          scores: [1, 1, 5, 1, 1],
+          exp: 'Kesetiaan pada Pancasila dan UUD 1945 (nilai 5): tegas menolak ideologi yang bertentangan dengan dasar negara.'
+        },
+        {
+          id: 'tkp30', cat: 'TKP',
+          q: 'Saat berbelanja menggunakan uang pribadi di toko langganan, kasir salah mengembalikan uang kembalian lebih besar dari seharusnya. Sikap Anda adalah...',
+          opts: [
+            'Mengambilnya saja karena itu salah kasir',
+            'Segera mengembalikan kelebihan uang tersebut kepada kasir',
+            'Menunggu apakah kasir sadar sebelum keluar toko',
+            'Membagikannya ke teman kantor',
+            'Tidak peduli karena jumlahnya kecil'
+          ],
+          scores: [1, 5, 3, 2, 1],
+          exp: 'Integritas pribadi (nilai 5): jujur bahkan dalam hal kecil saat tidak ada yang mengawasi.'
+        },
+        {
+          id: 'tkp31', cat: 'TKP',
+          q: 'Atasan mengapresiasi hasil kerja tim Anda di depan forum, padahal bagian paling berat dikerjakan oleh rekan Anda. Sikap Anda adalah...',
+          opts: [
+            'Menerima semua pujian sebagai hasil kerja sendiri',
+            'Menyebutkan secara jujur kontribusi besar rekan kerja sehingga keberhasilan diakui bersama',
+            'Merendahkan peran anggota tim lainnya',
+            'Mengatakan bahwa itu hanya kebetulan saja',
+            'Diam saja tanpa menghargai rekan Anda'
+          ],
+          scores: [1, 5, 1, 2, 3],
+          exp: 'Jejaring kerja dan sportivitas (nilai 5): jujur mengakui kontribusi tim membangun kepercayaan jangka panjang.'
+        },
+        {
+          id: 'tkp32', cat: 'TKP',
+          q: 'Instansi Anda meluncurkan program penghematan kertas dan listrik. Hal yang Anda lakukan adalah...',
+          opts: [
+            'Tetap mencetak semua draf karena lebih enak dibaca',
+            'Hanya mematuhi saat ada sidak pimpinan',
+            'Membiasakan dokumen digital, mencetak hanya yang perlu, dan mematikan perangkat saat tidak dipakai',
+            'Menyuruh petugas kebersihan mematikan komputer Anda',
+            'Menganggap penghematan tidak berdampak apa pun'
+          ],
+          scores: [1, 2, 5, 2, 1],
+          exp: 'Profesionalisme dan akuntabilitas sumber daya (nilai 5): disiplin menerapkan efisiensi sehari-hari.'
+        },
+        {
+          id: 'tkp33', cat: 'TKP',
+          q: 'Saat menginput data penduduk, Anda merasa mengantuk berat karena kelelahan. Langkah paling bijak adalah...',
+          opts: [
+            'Terus mengetik seadanya agar cepat pulang',
+            'Beristirahat sejenak, minum air, mencuci muka, lalu memeriksa ulang data yang sudah diketik agar akurat',
+            'Menyalin data lama tanpa memeriksa kesesuaian',
+            'Menutup aplikasi dan pulang tanpa laporan',
+            'Mengisi kolom yang bingung secara acak'
+          ],
+          scores: [2, 5, 1, 1, 1],
+          exp: 'Ketelitian dan profesionalisme (nilai 5): menjaga akurasi data publik sekaligus mengelola kondisi kerja.'
+        },
+        {
+          id: 'tkp34', cat: 'TKP',
+          q: 'Rekan kerja menceritakan masalah pribadinya yang sensitif kepada Anda saat istirahat. Sikap Anda adalah...',
+          opts: [
+            'Menceritakannya lagi ke grup kantor agar ramai',
+            'Mendengarkan dengan empati, menjaga kerahasiaannya, dan memberi dukungan sewajarnya',
+            'Menertawakan masalah yang ia hadapi',
+            'Menyebarkannya lewat status media sosial',
+            'Menasihatinya dengan nada menggurui di depan umum'
+          ],
+          scores: [1, 5, 1, 1, 2],
+          exp: 'Harmonis dan etika kerja (nilai 5): menjaga kepercayaan dan privasi sesama rekan.'
+        },
+        {
+          id: 'tkp35', cat: 'TKP',
+          q: 'Anda menerima tugas yang aturan teknisnya baru saja direvisi minggu ini. Langkah pertama Anda adalah...',
+          opts: [
+            'Mengerjakan memakai aturan lama agar lebih cepat',
+            'Membaca dokumen revisi terbaru secara teliti sebelum mulai mengeksekusi',
+            'Menebak-nebak isi aturan berdasarkan kebiasaan',
+            'Menunggu orang lain melakukan kesalahan lebih dulu',
+            'Mengabaikan revisi karena dianggap merepotkan'
+          ],
+          scores: [2, 5, 1, 1, 1],
+          exp: 'Profesionalisme dan kepatuhan regulasi (nilai 5): selalu merujuk pada aturan terbaru.'
+        },
+        {
+          id: 'tkp36', cat: 'TKP',
+          q: 'Jika Anda melihat ada antrean masyarakat yang tidak tertib karena kurangnya petunjuk arah, apa yang Anda lakukan?',
+          opts: [
+            'Membiarkannya karena bukan tugas humas',
+            'Berteriak meminta masyarakat diam',
+            'Membantu mengarahkan antrean secara tertib lalu mengusulkan pemasangan papan petunjuk yang jelas',
+            'Menutup loket sampai suasana sepi',
+            'Mengeluh di media sosial tentang sikap masyarakat'
+          ],
+          scores: [1, 1, 5, 1, 1],
+          exp: 'Pelayanan publik proaktif (nilai 5): menyelesaikan masalah langsung sekaligus mencegahnya terulang.'
+        },
+        {
+          id: 'tkp37', cat: 'TKP',
+          q: 'Dalam rapat daring, sebagian peserta kesulitan mendengar suara Anda akibat gangguan jaringan. Tindakan Anda adalah...',
+          opts: [
+            'Tetap berbicara cepat tanpa peduli mereka mendengar atau tidak',
+            'Mengecek mikrofon/koneksi, menuliskan poin penting di kolom chat, atau mematikan video sementara agar suara stabil',
+            'Keluar dari rapat tanpa pamit',
+            'Menyalahkan panitia atas gangguan sinyal',
+            'Mengakhiri presentasi secara tiba-tiba'
+          ],
+          scores: [1, 5, 1, 1, 1],
+          exp: 'Adaptabilitas TIK dan komunikasi efektif (nilai 5): cepat mencari solusi teknis agar pesan tetap tersampaikan.'
+        },
+        {
+          id: 'tkp38', cat: 'TKP',
+          q: 'Anda diberi umpan balik oleh atasan bahwa gaya penulisan laporan Anda masih terlalu bertele-tele. Respons terbaik adalah...',
+          opts: [
+            'Membela diri bahwa laporan panjang berarti lengkap',
+            'Merasa tersinggung lalu bekerja dengan malas',
+            'Menerima masukan dengan terbuka, mempelajari contoh laporan ringkas, dan memperbaiki gaya penulisan berikutnya',
+            'Tetap menulis dengan gaya lama tanpa perubahan',
+            'Menyalahkan rekan yang ikut menyusun laporan'
+          ],
+          scores: [2, 1, 5, 2, 1],
+          exp: 'Kemauan berkembang dan profesionalisme (nilai 5): terbuka terhadap kritik membangun.'
+        },
+        {
+          id: 'tkp39', cat: 'TKP',
+          q: 'Saat merayakan hari besar keagamaan, rekan dari latar belakang berbeda mengajak saling mengucapkan selamat sesuai norma masing-masing. Sikap Anda adalah...',
+          opts: [
+            'Menghindari semua interaksi dengan rekan tersebut',
+            'Saling menghormati dan menjaga kerukunan kerja sesuai keyakinan masing-masing tanpa memaksakan pandangan',
+            'Memicu perdebatan teologi di ruang kerja',
+            'Menghina keyakinan yang berbeda',
+            'Mengelompokkan pegawai berdasarkan agama'
+          ],
+          scores: [2, 5, 1, 1, 1],
+          exp: 'Sosial budaya dan moderasi (nilai 5): menjaga rasa saling hormat dan profesionalisme di tempat kerja.'
+        },
+        {
+          id: 'tkp40', cat: 'TKP',
+          q: 'Seseorang menawari Anda akses dokumen ujian atau kunci jawaban tidak resmi menjelang seleksi. Sikap Anda adalah...',
+          opts: [
+            'Membelinya agar peluang lulus lebih besar',
+            'Menolaknya dengan tegas dan memilih lulus dengan usaha sendiri yang jujur',
+            'Memintanya secara gratis untuk bahan pertimbangan',
+            'Menyebarkannya ke teman dekat',
+            'Menyimpannya untuk dibaca nanti'
+          ],
+          scores: [1, 5, 1, 1, 1],
+          exp: 'Integritas mutlak (nilai 5): menolak kecurangan dan menjaga kehormatan diri sebagai calon ASN.'
+        },
+        {
+          id: 'tkp41', cat: 'TKP',
+          q: 'Pimpinan meminta ringkasan data cepat untuk rapat 15 menit lagi, sementara data lengkap masih cukup panjang. Tindakan terbaik adalah...',
+          opts: [
+            'Menyerahkan tumpukan data mentah tanpa diringkas',
+            'Menyaring 3-5 angka utama paling relevan secara akurat dan menjelaskan bahwa rincian lengkap akan menyusul',
+            'Mengarang angka perkiraan supaya cepat selesai',
+            'Menolak karena waktunya tidak cukup',
+            'Menyerahkannya setelah rapat selesai'
+          ],
+          scores: [2, 5, 1, 1, 2],
+          exp: 'Profesionalisme dan akuntabilitas (nilai 5): cepat, akurat, dan tidak pernah mengarang data.'
+        },
+        {
+          id: 'tkp42', cat: 'TKP',
+          q: 'Anda menemukan ide sederhana yang dapat memangkas waktu verifikasi berkas dari 20 menit menjadi 10 menit. Apa langkah Anda?',
+          opts: [
+            'Menyimpannya sendiri agar terlihat paling cepat',
+            'Menyampaikannya dengan data pendukung kepada atasan dan tim agar seluruh layanan menjadi lebih efisien',
+            'Menerapkannya diam-diam tanpa izin',
+            'Mengabaikannya karena cara lama sudah berjalan',
+            'Hanya membagikannya ke satu rekan dekat'
+          ],
+          scores: [2, 5, 2, 1, 3],
+          exp: 'Inovasi layanan publik (nilai 5): berbagi perbaikan demi manfaat organisasi dan masyarakat luas.'
+        },
+        {
+          id: 'tkp43', cat: 'TKP',
+          q: 'Seorang warga memaksa meminta nomor pribadi pegawai lain tanpa izin karena ingin menagih berkas di luar jam kerja. Sikap Anda adalah...',
+          opts: [
+            'Langsung memberikan nomor pribadi tersebut agar ia pergi',
+            'Menolak secara santun demi privasi pegawai, lalu menawarkan jalur layanan resmi dan mencatat kontaknya untuk ditindaklanjuti',
+            'Memarahi warga tersebut karena tidak sopan',
+            'Mengabaikan permintaannya sambil bermain HP',
+            'Memberikan nomor palsu agar cepat selesai'
+          ],
+          scores: [1, 5, 1, 1, 1],
+          exp: 'Pelayanan publik profesional (nilai 5): melindungi privasi rekan sambil tetap memberi solusi resmi bagi warga.'
+        },
+        {
+          id: 'tkp44', cat: 'TKP',
+          q: 'Anda mengetahui ada pesan hoaks yang mengaitkan kebijakan instansi Anda dengan isu SARA di grup komunitas. Langkah paling tepat adalah...',
+          opts: [
+            'Ikut berkomentar emosional membela instansi',
+            'Mengabaikannya meski terus menyebar luas',
+            'Menyampaikan informasi faktual melalui jalur resmi/klarifikasi yang sopan dan melaporkan ke unit humas instansi',
+            'Meneruskan pesan tersebut untuk bertanya ke banyak grup',
+            'Membuat akun anonim untuk membalas penyebarnya'
+          ],
+          scores: [2, 2, 5, 1, 1],
+          exp: 'Anti-radikalisme dan literasi digital (nilai 5): merespons hoaks dengan fakta dan koordinasi resmi.'
+        },
+        {
+          id: 'tkp45', cat: 'TKP',
+          q: 'Ketika bekerja di luar jam kantor dalam kondisi darurat bencana untuk membantu layanan publik, sikap yang paling mencerminkan pengabdian ASN adalah...',
+          opts: [
+            'Menolak hadir karena bukan jam kerja reguler',
+            'Hadir sekadar mengisi daftar hadir lalu pulang',
+            'Berpartisipasi aktif sesuai penugasan dengan tulus, menjaga keselamatan tim, dan mengutamakan warga terdampak',
+            'Hanya membantu warga yang dikenal saja',
+            'Menunggu publikasi media sebelum turun tangan'
+          ],
+          scores: [1, 2, 5, 1, 1],
+          exp: 'Semangat pengabdian dan pelayanan kemanusiaan (nilai 5): hadir untuk masyarakat saat paling dibutuhkan.'
         }
       ];
 
@@ -2930,9 +3781,13 @@
         const tiu = shuffleArray(SKD_BANK.filter(q => q.cat === 'TIU'));
         const tkp = shuffleArray(SKD_BANK.filter(q => q.cat === 'TKP'));
 
-        if (mode === 'mini') {
+        if (mode === 'full') {
+          cbt.modeLabel = 'Tryout SKD Penuh (110 Soal)';
+          cbt.questions = [...twk.slice(0, 30), ...tiu.slice(0, 35), ...tkp.slice(0, 45)];
+          cbt.remaining = 100 * 60;
+        } else if (mode === 'mini') {
           cbt.modeLabel = 'Tryout Mini SKD (30 Soal)';
-          cbt.questions = [...twk, ...tiu, ...tkp];
+          cbt.questions = [...twk.slice(0, 10), ...tiu.slice(0, 10), ...tkp.slice(0, 10)];
           cbt.remaining = 30 * 60;
         } else if (mode === 'quick') {
           cbt.modeLabel = 'Latihan Cepat SKD (15 Soal)';
@@ -2941,7 +3796,7 @@
         } else {
           const picked = mode === 'TWK' ? twk : mode === 'TIU' ? tiu : tkp;
           cbt.modeLabel = `Fokus Subtes ${mode} (10 Soal)`;
-          cbt.questions = picked;
+          cbt.questions = picked.slice(0, 10);
           cbt.remaining = 10 * 60;
         }
 
@@ -3132,7 +3987,7 @@
         document.getElementById('cbt-result-note').textContent = 'Target dihitung proporsional terhadap Passing Grade resmi SKD (TWK 65/150, TIU 80/175, TKP 166/225). Pelajari pembahasan di bawah untuk meningkatkan skor.';
 
         const saveBtn = document.getElementById('btn-cbt-save-progress');
-        const canSave = cbt.mode === 'mini' || cbt.mode === 'quick';
+        const canSave = cbt.mode === 'full' || cbt.mode === 'mini' || cbt.mode === 'quick';
         saveBtn.disabled = !canSave || cbt.savedToProgress;
         saveBtn.textContent = canSave ? 'Simpan Skor ke Tab Progres' : 'Hanya Mode Campuran yang Disimpan';
         saveBtn.classList.toggle('opacity-50', saveBtn.disabled);
