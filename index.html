@@ -2295,11 +2295,13 @@
         showAccountError('');
         const clientId = getGoogleClientId();
         if (!clientId || !clientId.includes('.apps.googleusercontent.com')) {
+          openAccountModal();
           document.getElementById('google-setup-details').open = true;
           showAccountError('Masukkan Google OAuth Client ID yang valid terlebih dahulu (diakhiri .apps.googleusercontent.com).');
           return;
         }
         if (!window.google || !window.google.accounts || !window.google.accounts.oauth2) {
+          openAccountModal();
           showAccountError('Layanan login Google masih dimuat. Pastikan koneksi internet aktif lalu coba lagi.');
           return;
         }
@@ -2345,10 +2347,19 @@
         showToast('Keluar dari Akun Google', 'Progres lokal tetap aman tersimpan di browser ini.', 'info');
       }
 
+      function handleAccountButtonClick() {
+        const signedIn = Boolean(googleAuth.accessToken && googleAuth.profile);
+        if (signedIn) {
+          openAccountModal();
+          return;
+        }
+        startGoogleSignIn();
+      }
+
       // Google Account Modal & Sync Event Listeners
-      document.getElementById('btn-open-account').addEventListener('click', openAccountModal);
+      document.getElementById('btn-open-account').addEventListener('click', handleAccountButtonClick);
       document.getElementById('btn-open-account-2').addEventListener('click', openAccountModal);
-      document.getElementById('btn-banner-signin').addEventListener('click', openAccountModal);
+      document.getElementById('btn-banner-signin').addEventListener('click', handleAccountButtonClick);
       document.getElementById('btn-banner-dismiss').addEventListener('click', () => {
         try { sessionStorage.setItem('cpns2026_login_banner_dismissed', '1'); } catch (e) {}
         document.getElementById('login-prompt-banner').classList.add('hidden');
