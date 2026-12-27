@@ -1041,6 +1041,15 @@
         </div>
       </div>
 
+      <!-- Average per Subtest Strip (TWK / TIU / TKP vs Passing Grade) -->
+      <div id="subtest-avg-card" class="hidden bg-paper-card rounded-2xl border border-paper-line p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-sm font-bold text-pine-950">Rata-rata Skor per Subtes</h3>
+          <span id="subtest-avg-count" class="text-xs text-slate-600 tabular">0 tryout</span>
+        </div>
+        <div id="subtest-avg-grid" class="grid grid-cols-3 gap-2 sm:gap-3"></div>
+      </div>
+
       <!-- Tryout Input & History Grid -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
 
@@ -2088,10 +2097,38 @@
         const chartEl = document.getElementById('tryout-chart');
         const tbody = document.getElementById('tryout-table-body');
 
+        const avgCard = document.getElementById('subtest-avg-card');
+        const avgGrid = document.getElementById('subtest-avg-grid');
+        const avgCount = document.getElementById('subtest-avg-count');
+
         if (tryouts.length === 0) {
+          if (avgCard) avgCard.classList.add('hidden');
           chartEl.innerHTML = `<div class="text-xs text-slate-600 dark:text-slate-400 text-center py-6 px-4 bg-paper dark:bg-night-muted rounded-xl border border-dashed border-paper-line dark:border-night-line">Belum ada riwayat Tryout SKD. Isi formulir untuk mulai melacak perkembangan skormu.</div>`;
           tbody.innerHTML = '';
           return;
+        }
+
+        if (avgCard && avgGrid && avgCount) {
+          avgCard.classList.remove('hidden');
+          avgCount.textContent = `${tryouts.length} tryout`;
+          const n = tryouts.length;
+          const meta = [
+            { key: 'twk', label: 'TWK', pg: 65, avg: Math.round(tryouts.reduce((s, t) => s + t.twk, 0) / n) },
+            { key: 'tiu', label: 'TIU', pg: 80, avg: Math.round(tryouts.reduce((s, t) => s + t.tiu, 0) / n) },
+            { key: 'tkp', label: 'TKP', pg: 166, avg: Math.round(tryouts.reduce((s, t) => s + t.tkp, 0) / n) }
+          ];
+          avgGrid.innerHTML = meta.map(m => {
+            const diff = m.avg - m.pg;
+            const ok = diff >= 0;
+            const diffLabel = ok ? `+${diff} vs PG` : `${diff} vs PG`;
+            return `
+              <div class="p-3 rounded-xl border ${ok ? 'bg-pine-50 border-pine-200' : 'bg-rose-50 border-rose-200'}">
+                <p class="text-xs font-bold ${ok ? 'text-pine-900' : 'text-rose-900'}">${m.label}</p>
+                <p class="text-lg sm:text-xl font-bold tabular text-pine-950 mt-0.5">${m.avg}</p>
+                <p class="text-xs font-semibold tabular ${ok ? 'text-pine-700' : 'text-rose-700'}">${diffLabel}</p>
+              </div>
+            `;
+          }).join('');
         }
 
         chartEl.innerHTML = tryouts.slice(-6).map(t => {
