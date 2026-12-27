@@ -784,6 +784,24 @@
             </div>
           </div>
 
+          <!-- Wrong Answer Retry Bank (auto-collected from tryouts) -->
+          <div class="pt-2 border-t border-paper-line flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-pine-950">Bank Soal Salah Otomatis</p>
+              <p id="cbt-wrong-bank-desc" class="text-xs text-slate-600">Belum ada soal yang perlu diulang.</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button id="btn-cbt-start-wrong" type="button" disabled
+                class="min-h-[44px] px-4 py-2 rounded-xl bg-sun-600 hover:bg-sun-700 text-white text-xs font-bold disabled:opacity-40 transition-colors">
+                Ulangi Soal Salah (0)
+              </button>
+              <button id="btn-cbt-clear-wrong" type="button" aria-label="Kosongkan bank soal salah"
+                class="hidden min-h-[44px] px-3 py-2 rounded-xl border border-paper-line bg-paper hover:bg-rose-50 hover:text-rose-700 text-xs font-bold text-slate-700 transition-colors">
+                Bersihkan
+              </button>
+            </div>
+          </div>
+
           <p class="text-[11px] text-slate-600 leading-relaxed">
             Catatan jujur: soal disusun mandiri mengikuti kisi-kisi resmi PermenPANRB / simulasi CAT BKN untuk latihan persiapan (bukan soal bocoran atau koneksi langsung ke server BKN).
           </p>
@@ -1462,6 +1480,7 @@
         favQuotes: [],
         notifEnabled: false,
         tryouts: [],
+        wrongBank: [],
         updatedAt: 0
       };
 
@@ -3991,7 +4010,17 @@
         const tiu = shuffleArray(SKD_BANK.filter(q => q.cat === 'TIU'));
         const tkp = shuffleArray(SKD_BANK.filter(q => q.cat === 'TKP'));
 
-        if (mode === 'full') {
+        if (mode === 'wrong') {
+          const wrongIds = new Set(Array.isArray(state.wrongBank) ? state.wrongBank : []);
+          const picked = shuffleArray(SKD_BANK.filter(q => wrongIds.has(q.id)));
+          if (picked.length === 0) {
+            showToast('Bank Soal Kosong', 'Belum ada soal salah yang tersimpan. Kerjakan tryout dulu ya.', 'info');
+            return;
+          }
+          cbt.modeLabel = `Latihan Ulang Soal Salah (${picked.length} Soal)`;
+          cbt.questions = picked;
+          cbt.remaining = Math.max(5, picked.length) * 60;
+        } else if (mode === 'full') {
           cbt.modeLabel = 'Tryout SKD Penuh (110 Soal)';
           cbt.questions = [...twk.slice(0, 30), ...tiu.slice(0, 35), ...tkp.slice(0, 45)];
           cbt.remaining = 100 * 60;
@@ -4235,6 +4264,18 @@
             ? 'cbt-filter-btn min-h-[38px] px-3 rounded-lg text-xs font-bold bg-pine-700 text-white'
             : 'cbt-filter-btn min-h-[38px] px-3 rounded-lg text-xs font-semibold bg-paper-muted text-slate-700';
         });
+
+        // Auto-collect missed / non-5 questions into state.wrongBank; remove mastered (+5) questions
+        const wrongSet = new Set(Array.isArray(state.wrongBank) ? state.wrongBank : []);
+        cbt.questions.forEach((q, idx) => {
+          const chosen = cbt.answers[idx];
+          const got = chosen === undefined ? 0 : (q.cat === 'TKP' ? q.scores[chosen] : (chosen === q.ans ? 5 : 0));
+          if (got === 5) wrongSet.delete(q.id);
+          else wrongSet.add(q.id);
+        });
+        state.wrongBank = [...wrongSet];
+        saveState();
+        renderWrongBankUI();
 
         playGentleChime();
         if (allPassed) {
@@ -4572,7 +4613,31 @@
         });
       }
 
+      function renderWrongBankUI() {
+        const list = Array.isArray(state.wrongBank) ? state.wrongBank : [];
+        const validCount = SKD_BANK.filter(q => list.includes(q.id)).length;
+        const btn = document.getElementById('btn-cbt-start-wrong');
+        const desc = document.getElementById('cbt-wrong-bank-desc');
+        const clearBtn = document.getElementById('btn-cbt-clear-wrong');
+        if (!btn || !desc || !clearBtn) return;
+        btn.disabled = validCount === 0;
+        btn.textContent = `Ulangi Soal Salah (${validCount})`;
+        desc.textContent = validCount > 0
+          ? `${validCount} soal dari sesi sebelumnya menunggu untuk diulang sampai skor maksimal.`
+          : 'Belum ada soal yang perlu diulang. Soal yang salah akan terkumpul otomatis di sini.';
+        clearBtn.classList.toggle('hidden', validCount === 0);
+      }
+
+      document.getElementById('btn-cbt-start-wrong').addEventListener('click', () => startCbtExam('wrong'));
+      document.getElementById('btn-cbt-clear-wrong').addEventListener('click', () => {
+        state.wrongBank = [];
+        saveState();
+        renderWrongBankUI();
+        showToast('Bank Soal Dibersihkan', 'Daftar latihan ulang telah dikosongkan.', 'info');
+      });
+
       // Initial Render
+      renderWrongBankUI();
       renderAccountUI();
       renderQuote();
       renderCountdowns();
