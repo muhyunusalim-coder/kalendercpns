@@ -1,0 +1,24 @@
+{
+  "name": "Kalender Belajar CPNS 2026: Khusus Pekerja",
+  "short_name": "CPNS 2026",
+  "description": "Jadwal belajar CPNS 2026 khusus pekerja, simulasi Tryout SKD format CAT BKN (115 soal), dan sinkronisasi progres cloud.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FAF8F4",
+  "theme_color": "#0F5C53",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230F5C53'/%3E%3Crect x='42' y='54' width='108' height='96' rx='18' fill='none' stroke='%23FFFFFF' stroke-width='12'/%3E%3Cline x1='72' y1='36' x2='72' y2='66' stroke='%23FFFFFF' stroke-width='12' stroke-linecap='round'/%3E%3Cline x1='120' y1='36' x2='120' y2='66' stroke='%23FFFFFF' stroke-width='12' stroke-linecap='round'/%3E%3Cline x1='42' y1='87' x2='150' y2='87' stroke='%23FFFFFF' stroke-width='12'/%3E%3Ccircle cx='96' cy='120' r='12' fill='%23F59E0B'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%230F5C53'/%3E%3Crect x='112' y='144' width='288' height='256' rx='40' fill='none' stroke='%23FFFFFF' stroke-width='30'/%3E%3Cline x1='192' y1='96' x2='192' y2='176' stroke='%23FFFFFF' stroke-width='30' stroke-linecap='round'/%3E%3Cline x1='320' y1='96' x2='320' y2='176' stroke='%23FFFFFF' stroke-width='30' stroke-linecap='round'/%3E%3Cline x1='112' y1='232' x2='400' y2='232' stroke='%23FFFFFF' stroke-width='30'/%3E%3Ccircle cx='256' cy='320' r='32' fill='%23F59E0B'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
