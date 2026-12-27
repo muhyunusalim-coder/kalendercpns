@@ -366,8 +366,8 @@
         <!-- Calendar Header Controls -->
         <div class="flex items-center justify-between gap-2">
           <div class="min-w-0">
-            <h2 id="calendar-month-title" class="text-base sm:text-lg font-bold text-pine-950 dark:text-white truncate">Desember 2026</h2>
-            <p class="text-[11px] sm:text-xs text-slate-600 dark:text-slate-400">Ketuk tanggal untuk target belajar</p>
+            <h2 id="calendar-month-title" class="text-lg font-extrabold text-pine-950 truncate">Desember 2026</h2>
+            <p class="text-xs font-medium text-slate-700">Ketuk tanggal untuk target belajar</p>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <button id="btn-prev-month" type="button" aria-label="Bulan Sebelumnya"
@@ -391,14 +391,14 @@
         </div>
 
         <!-- Day of Week Header -->
-        <div class="grid grid-cols-7 gap-1 text-center text-[11px] sm:text-xs font-bold text-slate-500 dark:text-slate-400">
+        <div class="grid grid-cols-7 gap-1 text-center text-xs font-extrabold text-slate-700">
           <div class="py-1">Sen</div>
           <div class="py-1">Sel</div>
           <div class="py-1">Rab</div>
           <div class="py-1">Kam</div>
           <div class="py-1">Jum</div>
-          <div class="py-1 text-pine-700 dark:text-pine-200">Sab</div>
-          <div class="py-1 text-rose-700 dark:text-rose-300">Min</div>
+          <div class="py-1 text-pine-800">Sab</div>
+          <div class="py-1 text-rose-700">Min</div>
         </div>
 
         <!-- Calendar Days Grid (48px+ tall touch targets) -->
@@ -407,13 +407,13 @@
         </div>
 
         <!-- Legend -->
-        <div class="pt-3 border-t border-paper-line dark:border-night-line flex flex-wrap items-center gap-x-3.5 gap-y-2 text-[11px] text-slate-600 dark:text-slate-400">
+        <div class="pt-3 border-t border-paper-line flex flex-wrap items-center gap-x-3.5 gap-y-2 text-xs font-medium text-slate-700">
           <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-600"></span>Administrasi</span>
           <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>Jadwal SKD</span>
           <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-600"></span>Ujian SKD</span>
           <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-violet-600"></span>SKB</span>
           <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>Akhir & DRH</span>
-          <span class="flex items-center gap-1 text-pine-700 dark:text-pine-200 font-semibold">
+          <span class="flex items-center gap-1 text-pine-800 font-bold">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
             Selesai
           </span>
@@ -1656,19 +1656,19 @@
 
           html += `
             <button type="button" data-date="${dateStr}" aria-label="${formatDateIndo(dateStr)}${completed ? ', target selesai' : ''}" aria-pressed="${isSelected}"
-              class="relative min-h-[48px] sm:min-h-[58px] p-1 sm:p-2 rounded-xl border text-left flex flex-col justify-between transition-colors tabular
+              class="relative min-h-[50px] sm:min-h-[60px] p-1 sm:p-2 rounded-xl text-left flex flex-col justify-between transition-colors tabular
               ${isSelected
-                ? 'border-pine-700 bg-pine-50 dark:bg-pine-900/70 dark:border-pine-200 ring-1 ring-pine-700 dark:ring-pine-200'
-                : 'border-paper-line dark:border-night-line hover:border-pine-600 bg-paper-card dark:bg-night-card'}">
+                ? 'border-2 border-pine-700 bg-pine-50'
+                : 'border border-paper-line hover:border-pine-600 bg-paper-card'}">
               <div class="flex items-center justify-between w-full gap-0.5">
-                <span class="text-xs sm:text-sm font-bold leading-none ${isToday
-                  ? 'w-6 h-6 rounded-full bg-sun-600 text-white flex items-center justify-center'
-                  : 'text-pine-950 dark:text-slate-100'}">
+                <span class="text-[15px] sm:text-base font-extrabold leading-none ${isToday
+                  ? 'w-7 h-7 rounded-full bg-sun-600 text-white text-sm flex items-center justify-center'
+                  : 'text-pine-950'}">
                   ${day}
                 </span>
-                ${completed ? '<svg class="w-3.5 h-3.5 text-pine-700 dark:text-pine-200 shrink-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>' : ''}
+                ${completed ? '<svg class="w-3.5 h-3.5 text-pine-700 shrink-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>' : ''}
               </div>
-              <div class="flex items-center gap-0.5 mt-1">
+              <div class="flex items-center gap-1 mt-1">
                 ${dotsHtml}
               </div>
             </button>
