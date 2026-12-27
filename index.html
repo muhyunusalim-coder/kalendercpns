@@ -15,7 +15,6 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
-      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
@@ -48,12 +47,6 @@
               600: '#B45309',
               700: '#92400E',
               950: '#3D1E06',
-            },
-            night: {
-              bg: '#0E1311',
-              card: '#161D1A',
-              muted: '#1F2824',
-              line: '#2B3731',
             }
           }
         }
@@ -65,9 +58,6 @@
     :root {
       color-scheme: light;
     }
-    html.dark {
-      color-scheme: dark;
-    }
 
     body {
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
@@ -75,10 +65,6 @@
       color: #1C2420;
       -webkit-tap-highlight-color: transparent;
       overflow-x: clip;
-    }
-    html.dark body {
-      background-color: #0E1311;
-      color: #EEF2F0;
     }
 
     /* Base interactive cursor and focus (R-32, R-39) */
@@ -102,9 +88,6 @@
     :focus-visible {
       outline: 2px solid #0F6B60;
       outline-offset: 2px;
-    }
-    html.dark :focus-visible {
-      outline-color: #F59E0B;
     }
 
     /* Keep inputs clear of mobile on-screen keyboard */
@@ -162,9 +145,6 @@
       flex-shrink: 0;
       transition: background-color 0.15s ease, border-color 0.15s ease;
     }
-    html.dark .session-checkbox {
-      border-color: #5C6B63;
-    }
     .session-checkbox::before {
       content: "";
       width: 0.7rem;
@@ -178,10 +158,6 @@
     .session-checkbox:checked {
       background-color: #0F6B60;
       border-color: #0F6B60;
-    }
-    html.dark .session-checkbox:checked {
-      background-color: #168779;
-      border-color: #168779;
     }
     .session-checkbox:checked::before {
       transform: rotate(-45deg) scale(1);
@@ -237,18 +213,6 @@
             <path d="M10 18.2c-3.9 0-6.5-2.7-6.5-6.1 0-2.7 1.7-4.5 3-6-.2 1.2.1 2.3.7 3.1.5-1.9 1.9-3.7 2.8-6.4 0 0 0-.6.5-1-.1 0 0 0 0 0" fill="none"/>
           </svg>
           <span id="header-streak">0 hr</span>
-        </button>
-
-        <!-- Theme Toggle Button (>=44px tap target) -->
-        <button id="theme-toggle" type="button" aria-label="Ganti tema terang atau gelap"
-          class="w-11 h-11 rounded-xl bg-paper-muted hover:bg-paper-line dark:bg-night-muted dark:hover:bg-night-line text-slate-700 dark:text-slate-200 flex items-center justify-center transition-colors">
-          <svg id="icon-sun" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="5"></circle>
-            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
-          </svg>
-          <svg id="icon-moon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
         </button>
       </div>
     </div>
@@ -827,7 +791,6 @@
       ];
 
       const defaultState = {
-        theme: window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
         activeTab: 'kalender',
         selectedMonthIdx: 0,
         selectedDate: TODAY_STR >= '2026-12-01' && TODAY_STR <= '2027-05-31' ? TODAY_STR : '2026-12-27',
@@ -1068,24 +1031,6 @@
       // ==========================================
       // RENDER FUNCTIONS
       // ==========================================
-      function applyTheme() {
-        const html = document.documentElement;
-        const sun = document.getElementById('icon-sun');
-        const moon = document.getElementById('icon-moon');
-        const metaTheme = document.querySelector('meta[name="theme-color"]');
-        if (state.theme === 'dark') {
-          html.classList.add('dark');
-          sun.classList.remove('hidden');
-          moon.classList.add('hidden');
-          if (metaTheme) metaTheme.setAttribute('content', '#0E1311');
-        } else {
-          html.classList.remove('dark');
-          sun.classList.add('hidden');
-          moon.classList.remove('hidden');
-          if (metaTheme) metaTheme.setAttribute('content', '#0F5C53');
-        }
-      }
-
       function renderQuote() {
         const q = QUOTES[state.quoteIdx % QUOTES.length];
         document.getElementById('quote-text').textContent = `"${q.text}"`;
@@ -1593,12 +1538,6 @@
       }
 
       // Event Listeners
-      document.getElementById('theme-toggle').addEventListener('click', () => {
-        state.theme = state.theme === 'dark' ? 'light' : 'dark';
-        saveState();
-        applyTheme();
-      });
-
       document.getElementById('btn-header-streak').addEventListener('click', () => switchTab('progres'));
 
       document.getElementById('btn-next-quote').addEventListener('click', () => {
@@ -1760,7 +1699,6 @@
       }, 30000);
 
       // Initial Render
-      applyTheme();
       renderQuote();
       renderCountdowns();
       renderTabs();
