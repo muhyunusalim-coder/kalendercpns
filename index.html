@@ -713,7 +713,7 @@
                 <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Bank soal latihan original berformat kisi-kisi resmi CAT BKN: TWK, TIU, dan TKP lengkap dengan pembahasan.</p>
               </div>
             </div>
-            <span class="self-start sm:self-center px-2.5 py-1 rounded-lg bg-sun-100 text-sun-700 text-[11px] font-bold shrink-0">110 Soal Tersedia</span>
+            <span class="self-start sm:self-center px-2.5 py-1 rounded-lg bg-sun-100 text-sun-700 text-[11px] font-bold shrink-0">115 Soal Tersedia</span>
           </div>
 
           <!-- Official Scoring Guide Strip -->
@@ -874,6 +874,7 @@
           <!-- Left: Question & Options (8 cols on desktop) -->
           <div class="lg:col-span-8 bg-paper-card rounded-2xl border border-paper-line p-4 sm:p-6 space-y-4">
             <p id="cbt-question-text" class="text-sm sm:text-base font-semibold text-pine-950 leading-relaxed"></p>
+            <div id="cbt-question-figure" class="hidden p-3 rounded-xl bg-paper border border-paper-line overflow-x-auto"></div>
             <div id="cbt-options-list" class="space-y-2.5"></div>
 
             <!-- Classic CAT BKN Action Buttons -->
@@ -3535,6 +3536,46 @@
           ans: 2,
           exp: 'Total bola = 3 + 5 + 2 = 10. Peluang bola biru = 5/10 = 1/2.'
         },
+        {
+          id: 'tiu36', cat: 'TIU',
+          q: 'Figural (Rotasi): Perhatikan urutan arah panah berikut. Arah panah pada kotak keempat (?) adalah...',
+          svg: '<svg viewBox="0 0 280 68" class="w-full max-w-[300px] h-auto mx-auto" role="img" aria-label="Pola rotasi panah 90 derajat searah jarum jam"><rect x="4" y="6" width="56" height="56" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/><path d="M32 48V20m0 0l-9 9m9-9l9 9" stroke="#0F5C53" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="76" y="6" width="56" height="56" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/><path d="M90 34h28m0 0l-9-9m9 9l-9 9" stroke="#0F5C53" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="148" y="6" width="56" height="56" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/><path d="M176 20v28m0 0l-9-9m9 9l9-9" stroke="#0F5C53" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="220" y="6" width="56" height="56" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="2" stroke-dasharray="4 3"/><text x="248" y="40" text-anchor="middle" font-size="22" font-weight="700" fill="#B45309">?</text></svg>',
+          opts: ['Ke atas', 'Ke kanan', 'Ke bawah', 'Ke kiri', 'Diagonal kanan atas'],
+          ans: 3,
+          exp: 'Panah berputar 90° searah jarum jam setiap langkah: atas → kanan → bawah → berikutnya ke kiri.'
+        },
+        {
+          id: 'tiu37', cat: 'TIU',
+          q: 'Figural (Jumlah Sisi): Perhatikan deret bangun datar berikut. Bangun pada kotak keempat (?) memiliki berapa sisi?',
+          svg: '<svg viewBox="0 0 280 68" class="w-full max-w-[300px] h-auto mx-auto" role="img" aria-label="Pola segitiga, persegi, segilima, tanda tanya"><rect x="4" y="6" width="56" height="56" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/><polygon points="32,16 48,48 16,48" fill="#EEF8F6" stroke="#0F5C53" stroke-width="2.5"/><rect x="76" y="6" width="56" height="56" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/><rect x="88" y="18" width="32" height="32" fill="#EEF8F6" stroke="#0F5C53" stroke-width="2.5"/><rect x="148" y="6" width="56" height="56" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/><polygon points="176,16 193,29 187,49 165,49 159,29" fill="#EEF8F6" stroke="#0F5C53" stroke-width="2.5"/><rect x="220" y="6" width="56" height="56" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="2" stroke-dasharray="4 3"/><text x="248" y="40" text-anchor="middle" font-size="22" font-weight="700" fill="#B45309">?</text></svg>',
+          opts: ['4 sisi', '5 sisi', '6 sisi (Segienam)', '7 sisi', '8 sisi'],
+          ans: 2,
+          exp: 'Jumlah sisi bertambah +1 setiap langkah: 3 (segitiga) → 4 (persegi) → 5 (segilima) → 6 (segienam).'
+        },
+        {
+          id: 'tiu38', cat: 'TIU',
+          q: 'Figural (Seri Titik): Amati jumlah titik pada tiga kotak berikut. Berapa jumlah titik yang tepat pada kotak keempat (?)?',
+          svg: '<svg viewBox="0 0 280 68" class="w-full max-w-[300px] h-auto mx-auto" role="img" aria-label="Pola 1 titik, 3 titik, 5 titik, tanda tanya"><rect x="4" y="6" width="56" height="56" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/><circle cx="32" cy="34" r="5" fill="#0F5C53"/><rect x="76" y="6" width="56" height="56" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/><circle cx="92" cy="24" r="4.5" fill="#0F5C53"/><circle cx="104" cy="34" r="4.5" fill="#0F5C53"/><circle cx="116" cy="44" r="4.5" fill="#0F5C53"/><rect x="148" y="6" width="56" height="56" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/><circle cx="164" cy="22" r="4" fill="#0F5C53"/><circle cx="188" cy="22" r="4" fill="#0F5C53"/><circle cx="176" cy="34" r="4" fill="#0F5C53"/><circle cx="164" cy="46" r="4" fill="#0F5C53"/><circle cx="188" cy="46" r="4" fill="#0F5C53"/><rect x="220" y="6" width="56" height="56" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="2" stroke-dasharray="4 3"/><text x="248" y="40" text-anchor="middle" font-size="22" font-weight="700" fill="#B45309">?</text></svg>',
+          opts: ['6 titik', '7 titik', '8 titik', '9 titik', '10 titik'],
+          ans: 1,
+          exp: 'Pola bilangan ganjil (+2): 1 → 3 → 5 → 7 titik.'
+        },
+        {
+          id: 'tiu39', cat: 'TIU',
+          q: 'Figural (Arsiran Kuadran): Perhatikan kotak 2×2 yang diarsir berikut. Kuadran mana yang diarsir pada kotak keempat (?)?',
+          svg: '<svg viewBox="0 0 280 68" class="w-full max-w-[300px] h-auto mx-auto" role="img" aria-label="Pola arsiran kuadran bergerak searah jarum jam"><rect x="4" y="6" width="56" height="56" rx="4" fill="#FFFFFF" stroke="#0F5C53" stroke-width="2"/><rect x="4" y="6" width="28" height="28" fill="#0F5C53"/><line x1="32" y1="6" x2="32" y2="62" stroke="#0F5C53" stroke-width="1.5"/><line x1="4" y1="34" x2="60" y2="34" stroke="#0F5C53" stroke-width="1.5"/><rect x="76" y="6" width="56" height="56" rx="4" fill="#FFFFFF" stroke="#0F5C53" stroke-width="2"/><rect x="104" y="6" width="28" height="28" fill="#0F5C53"/><line x1="104" y1="6" x2="104" y2="62" stroke="#0F5C53" stroke-width="1.5"/><line x1="76" y1="34" x2="132" y2="34" stroke="#0F5C53" stroke-width="1.5"/><rect x="148" y="6" width="56" height="56" rx="4" fill="#FFFFFF" stroke="#0F5C53" stroke-width="2"/><rect x="176" y="34" width="28" height="28" fill="#0F5C53"/><line x1="176" y1="6" x2="176" y2="62" stroke="#0F5C53" stroke-width="1.5"/><line x1="148" y1="34" x2="204" y2="34" stroke="#0F5C53" stroke-width="1.5"/><rect x="220" y="6" width="56" height="56" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="2" stroke-dasharray="4 3"/><text x="248" y="40" text-anchor="middle" font-size="22" font-weight="700" fill="#B45309">?</text></svg>',
+          opts: ['Kiri atas', 'Kanan atas', 'Kanan bawah', 'Kiri bawah', 'Seluruh kotak'],
+          ans: 3,
+          exp: 'Arsiran berpindah searah jarum jam: kiri atas → kanan atas → kanan bawah → berikutnya kiri bawah.'
+        },
+        {
+          id: 'tiu40', cat: 'TIU',
+          q: 'Figural (Ketidaksamaan): Dari lima bangun berikut, mana yang memiliki sifat berbeda dari empat lainnya?',
+          svg: '<svg viewBox="0 0 300 64" class="w-full max-w-[320px] h-auto mx-auto" role="img" aria-label="Lima bangun: persegi, segitiga, lingkaran, jajargenjang, trapesium"><text x="28" y="14" text-anchor="middle" font-size="11" font-weight="700" fill="#0F5C53">A</text><rect x="14" y="22" width="28" height="28" fill="#EEF8F6" stroke="#0F5C53" stroke-width="2"/><text x="88" y="14" text-anchor="middle" font-size="11" font-weight="700" fill="#0F5C53">B</text><polygon points="88,20 104,50 72,50" fill="#EEF8F6" stroke="#0F5C53" stroke-width="2"/><text x="150" y="14" text-anchor="middle" font-size="11" font-weight="700" fill="#0F5C53">C</text><circle cx="150" cy="36" r="15" fill="#EEF8F6" stroke="#0F5C53" stroke-width="2"/><text x="212" y="14" text-anchor="middle" font-size="11" font-weight="700" fill="#0F5C53">D</text><polygon points="200,24 230,24 222,50 192,50" fill="#EEF8F6" stroke="#0F5C53" stroke-width="2"/><text x="272" y="14" text-anchor="middle" font-size="11" font-weight="700" fill="#0F5C53">E</text><polygon points="260,24 284,24 290,50 254,50" fill="#EEF8F6" stroke="#0F5C53" stroke-width="2"/></svg>',
+          opts: ['A (Persegi)', 'B (Segitiga)', 'C (Lingkaran)', 'D (Jajargenjang)', 'E (Trapesium)'],
+          ans: 2,
+          exp: 'A, B, D, dan E semuanya adalah bangun bersisi garis lurus (poligon), sedangkan C (Lingkaran) hanya memiliki garis lengkung tanpa sudut.'
+        },
 
         // --- +35 TKP (Total 45 TKP) ---
         {
@@ -4140,6 +4181,16 @@
         document.getElementById('cbt-progress-wrap').setAttribute('aria-valuenow', String(pct));
 
         document.getElementById('cbt-question-text').textContent = q.q;
+        const figEl = document.getElementById('cbt-question-figure');
+        if (figEl) {
+          if (q.svg) {
+            figEl.innerHTML = q.svg;
+            figEl.classList.remove('hidden');
+          } else {
+            figEl.innerHTML = '';
+            figEl.classList.add('hidden');
+          }
+        }
 
         const optsEl = document.getElementById('cbt-options-list');
         const chosen = cbt.answers[cbt.currentIdx];
@@ -4223,6 +4274,7 @@
                 <span class="px-2 py-0.5 rounded-lg text-[11px] font-bold tabular whitespace-nowrap ${badgeCls}">+${it.got} / 5</span>
               </div>
               <p class="text-xs sm:text-sm font-semibold text-pine-950 leading-relaxed">${it.q.q}</p>
+              ${it.q.svg ? `<div class="p-2.5 rounded-lg bg-white border border-paper-line overflow-x-auto">${it.q.svg}</div>` : ''}
               <div class="text-xs space-y-1 pt-1">
                 <p class="${it.isBest ? 'text-pine-800' : 'text-rose-800'}"><strong>Jawaban Anda:</strong> ${chosenLabel}</p>
                 ${!it.isBest ? `<p class="text-pine-800"><strong>Jawaban Terbaik (+5):</strong> ${bestLabel}</p>` : ''}
