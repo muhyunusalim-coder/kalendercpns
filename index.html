@@ -200,6 +200,49 @@
       width: 6px;
       height: 6px;
     }
+
+    /* Magical Harry Potter-inspired micro-animations (respects reduced motion) */
+    .magic-sparkle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      width: 10px;
+      height: 10px;
+      background: #F59E0B;
+      clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .owl-float {
+        animation: owlFloat 3.4s ease-in-out infinite;
+      }
+      @keyframes owlFloat {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-5px); }
+      }
+      .owl-hop {
+        animation: owlHop 0.45s ease-out;
+      }
+      @keyframes owlHop {
+        0% { transform: scale(1) rotate(0deg); }
+        35% { transform: scale(1.14) translateY(-10px) rotate(-8deg); }
+        70% { transform: scale(1.06) translateY(-4px) rotate(6deg); }
+        100% { transform: scale(1) rotate(0deg); }
+      }
+      .magic-sparkle {
+        animation: sparkleFly 0.85s ease-out forwards;
+      }
+      @keyframes sparkleFly {
+        0% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); }
+        100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.2) rotate(140deg); }
+      }
+      .wand-shimmer {
+        animation: wandShimmer 0.55s ease-out;
+      }
+      @keyframes wandShimmer {
+        0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55); }
+        100% { box-shadow: 0 0 0 12px rgba(245, 158, 11, 0); }
+      }
+    }
     ::-webkit-scrollbar-track {
       background: transparent;
     }
@@ -1091,6 +1134,38 @@
     </div>
   </footer>
 
+  <!-- Cute Harry Potter-inspired Snowy Owl Study Companion (tappable, pauses in reduced-motion) -->
+  <button id="btn-magic-owl" type="button" aria-label="Ketuk burung hantu kecil untuk pesan penyemangat belajar"
+    title="Ketuk aku untuk mantra semangat!"
+    class="owl-float fixed bottom-[82px] lg:bottom-6 right-3 lg:right-6 z-30 w-12 h-12 rounded-full bg-paper-card border-2 border-sun-200 shadow-md hover:scale-105 active:scale-95 flex items-center justify-center transition-transform">
+    <svg class="w-9 h-9" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <!-- Scarf (maroon + gold Hogwarts vibe) -->
+      <path d="M22 44c4 3 16 3 20 0v6c-4 3-16 3-20 0v-6z" fill="#991B1B"/>
+      <rect x="26" y="45" width="4" height="6" fill="#F59E0B"/>
+      <rect x="34" y="45" width="4" height="6" fill="#F59E0B"/>
+      <!-- Snowy Owl Body -->
+      <ellipse cx="32" cy="36" rx="16" ry="18" fill="#FFFFFF" stroke="#0F5C53" stroke-width="2.2"/>
+      <!-- Tiny Ears/Tufts -->
+      <path d="M19 22l4-6 4 4M45 22l-4-6-4 4" fill="#FFFFFF" stroke="#0F5C53" stroke-width="2" stroke-linejoin="round"/>
+      <!-- Wings -->
+      <path d="M16 35c-2 6 0 11 5 12" stroke="#0F5C53" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M48 35c2 6 0 11-5 12" stroke="#0F5C53" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- Round Glasses -->
+      <circle cx="25" cy="30" r="6" fill="#FEF3C7" stroke="#0F5C53" stroke-width="2"/>
+      <circle cx="39" cy="30" r="6" fill="#FEF3C7" stroke="#0F5C53" stroke-width="2"/>
+      <line x1="31" y1="30" x2="33" y2="30" stroke="#0F5C53" stroke-width="2"/>
+      <!-- Cute Eyes -->
+      <circle cx="25" cy="30" r="2.2" fill="#0A332E"/>
+      <circle cx="39" cy="30" r="2.2" fill="#0A332E"/>
+      <circle cx="25.8" cy="29.2" r="0.8" fill="#FFFFFF"/>
+      <circle cx="39.8" cy="29.2" r="0.8" fill="#FFFFFF"/>
+      <!-- Beak -->
+      <path d="M29.5 35l2.5 3.8 2.5-3.8z" fill="#D97706"/>
+      <!-- Tiny Lightning/Star Mark -->
+      <path d="M32 19l-2 3.5h2.2l-1 3 3-4h-2l1.2-2.5z" fill="#D97706"/>
+    </svg>
+  </button>
+
   <!-- Fixed Bottom Navigation Bar for Mobile & Tablet (< lg) -->
   <nav aria-label="Navigasi Bawah" class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-paper-card border-t border-paper-line shadow-[0_-4px_16px_rgba(0,0,0,0.06)] mobile-bottom-nav">
     <div class="grid grid-cols-5 gap-0.5 px-1.5 pt-1.5 max-w-lg mx-auto">
@@ -1850,7 +1925,8 @@
             renderStats();
             if (isDateCompleted(dateStr)) {
               playGentleChime();
-              showToast('Target Harian Tuntas', 'Streak belajarmu terjaga. Lanjutkan besok dengan tenang.', 'success');
+              castGoldenSparkles(window.innerWidth / 2, window.innerHeight * 0.35, 16);
+              showToast('Target Harian Tuntas', 'Luar biasa! Mantra konsistensimu berhasil menjaga streak hari ini.', 'success');
             }
           });
         });
@@ -4148,11 +4224,14 @@
         document.querySelectorAll('.cbt-filter-btn').forEach(b => {
           const active = b.dataset.filter === 'all';
           b.className = active
-            ? 'cbt-filter-btn min-h-[36px] px-3 rounded-lg text-xs font-bold bg-pine-700 text-white shrink-0'
-            : 'cbt-filter-btn min-h-[36px] px-3 rounded-lg text-xs font-semibold bg-paper-muted text-slate-700 shrink-0';
+            ? 'cbt-filter-btn min-h-[38px] px-3 rounded-lg text-xs font-bold bg-pine-700 text-white'
+            : 'cbt-filter-btn min-h-[38px] px-3 rounded-lg text-xs font-semibold bg-paper-muted text-slate-700';
         });
 
         playGentleChime();
+        if (allPassed) {
+          castGoldenSparkles(window.innerWidth / 2, window.innerHeight * 0.3, 18);
+        }
         showCbtView('result');
         renderCbtReview();
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -4362,6 +4441,60 @@
         const sd = parseDateISO(state.selectedDate);
         const matchedIdx = CALENDAR_MONTHS.findIndex(m => m.year === sd.getFullYear() && m.month === sd.getMonth());
         if (matchedIdx >= 0) state.selectedMonthIdx = matchedIdx;
+      }
+
+      // ==========================================
+      // HARRY POTTER-INSPIRED MAGIC SPARKLES & OWL
+      // ==========================================
+      const WIZARD_QUIPS = [
+        'Wingardium Fokus-a! Cukup 15 soal dulu, nanti istirahat.',
+        'Pesan burung hantu: surat kelulusanmu menunggu usaha kecil hari ini.',
+        'Even the greatest wizards started with one chapter a day.',
+        'Expecto Lulus-um! Napas dulu, lalu kerjakan soal berikutnya pelan-pelan.',
+        'Lumos! Terangi satu topik yang masih gelap hari ini.',
+        'Kopi sudah siap? Burung hantu bangga melihatmu tetap belajar sepulang kerja.'
+      ];
+
+      function castGoldenSparkles(originX, originY, count = 12) {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        for (let i = 0; i < count; i++) {
+          const sp = document.createElement('span');
+          sp.className = 'magic-sparkle';
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+          const dist = 36 + Math.random() * 58;
+          sp.style.left = `${originX}px`;
+          sp.style.top = `${originY}px`;
+          sp.style.setProperty('--dx', `${Math.round(Math.cos(angle) * dist)}px`);
+          sp.style.setProperty('--dy', `${Math.round(Math.sin(angle) * dist - 18)}px`);
+          sp.style.background = i % 3 === 0 ? '#991B1B' : '#F59E0B';
+          document.body.appendChild(sp);
+          setTimeout(() => sp.remove(), 900);
+        }
+      }
+
+      const owlBtn = document.getElementById('btn-magic-owl');
+      let quipIdx = 0;
+      if (owlBtn) {
+        owlBtn.addEventListener('click', () => {
+          const rect = owlBtn.getBoundingClientRect();
+          owlBtn.classList.remove('owl-hop');
+          void owlBtn.offsetWidth;
+          owlBtn.classList.add('owl-hop');
+          castGoldenSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 12);
+          showToast('Pesan Burung Hantu', WIZARD_QUIPS[quipIdx % WIZARD_QUIPS.length], 'info');
+          quipIdx++;
+        });
+      }
+
+      const nextQuoteBtn = document.getElementById('btn-next-quote');
+      if (nextQuoteBtn) {
+        nextQuoteBtn.addEventListener('click', () => {
+          const qCard = document.getElementById('quote-text') && document.getElementById('quote-text').closest('.rounded-2xl');
+          if (!qCard) return;
+          qCard.classList.remove('wand-shimmer');
+          void qCard.offsetWidth;
+          qCard.classList.add('wand-shimmer');
+        });
       }
 
       // Initial Render
