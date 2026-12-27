@@ -1262,18 +1262,20 @@
           ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>'
           : '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>';
 
-        el.className = `pointer-events-auto p-3.5 rounded-2xl border ${accentBorder} bg-paper-card dark:bg-night-card shadow-lg flex items-start gap-3 transition-all duration-200 opacity-0 translate-y-2`;
+        el.className = `pointer-events-auto p-3.5 rounded-2xl border ${accentBorder} bg-white shadow-lg flex items-start gap-3 transition-all duration-200 opacity-0 translate-y-2`;
         el.innerHTML = `
           <div class="w-8 h-8 rounded-xl ${iconColor} flex items-center justify-center shrink-0">${iconSvg}</div>
           <div class="min-w-0 flex-1">
-            <p class="text-xs font-bold text-pine-950 dark:text-white">${title}</p>
-            <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5 leading-relaxed">${message}</p>
+            <p class="text-xs font-bold text-pine-950">${title}</p>
+            <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">${message}</p>
           </div>
-          <button type="button" aria-label="Tutup notifikasi" class="w-8 h-8 rounded-lg text-slate-500 hover:bg-paper-muted dark:hover:bg-night-muted flex items-center justify-center shrink-0">
+          <button type="button" aria-label="Tutup notifikasi" class="w-8 h-8 rounded-lg text-slate-500 hover:bg-paper-muted flex items-center justify-center shrink-0">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
           </button>
         `;
         el.querySelector('button').addEventListener('click', () => el.remove());
+        // Keep only the latest toast so mobile screens stay uncluttered
+        container.innerHTML = '';
         container.appendChild(el);
         requestAnimationFrame(() => el.classList.remove('opacity-0', 'translate-y-2'));
         setTimeout(() => {
@@ -1684,17 +1686,17 @@
           return `
             <tr>
               <td class="py-3 pr-2">
-                <p class="font-semibold text-pine-950 dark:text-white">${t.name}</p>
-                <p class="text-[11px] text-slate-600 dark:text-slate-400 tabular">${t.date}</p>
+                <p class="font-semibold text-pine-950">${t.name}</p>
+                <p class="text-[11px] text-slate-600 tabular whitespace-nowrap">${t.date}</p>
               </td>
-              <td class="py-3 px-1.5 text-center tabular font-semibold ${t.twk >= 65 ? 'text-pine-700 dark:text-pine-200' : 'text-rose-700 dark:text-rose-300'}">${t.twk}</td>
-              <td class="py-3 px-1.5 text-center tabular font-semibold ${t.tiu >= 80 ? 'text-pine-700 dark:text-pine-200' : 'text-rose-700 dark:text-rose-300'}">${t.tiu}</td>
-              <td class="py-3 px-1.5 text-center tabular font-semibold ${t.tkp >= 166 ? 'text-pine-700 dark:text-pine-200' : 'text-rose-700 dark:text-rose-300'}">${t.tkp}</td>
-              <td class="py-3 px-1.5 text-center tabular font-bold text-pine-950 dark:text-white">${total}</td>
-              <td class="py-3 pl-1.5 text-right">
-                <span class="inline-block px-2 py-0.5 rounded-lg text-[11px] font-bold ${passed
-                  ? 'bg-pine-100 text-pine-900 dark:bg-pine-900 dark:text-pine-100'
-                  : 'bg-rose-100 text-rose-900 dark:bg-rose-950 dark:text-rose-200'}">
+              <td class="py-3 px-1.5 text-center tabular font-semibold ${t.twk >= 65 ? 'text-pine-700' : 'text-rose-700'}">${t.twk}</td>
+              <td class="py-3 px-1.5 text-center tabular font-semibold ${t.tiu >= 80 ? 'text-pine-700' : 'text-rose-700'}">${t.tiu}</td>
+              <td class="py-3 px-1.5 text-center tabular font-semibold ${t.tkp >= 166 ? 'text-pine-700' : 'text-rose-700'}">${t.tkp}</td>
+              <td class="py-3 px-1.5 text-center tabular font-bold text-pine-950">${total}</td>
+              <td class="py-3 pl-1.5 text-right whitespace-nowrap">
+                <span class="inline-block whitespace-nowrap px-2 py-0.5 rounded-lg text-[11px] font-bold ${passed
+                  ? 'bg-pine-100 text-pine-900'
+                  : 'bg-rose-100 text-rose-900'}">
                   ${passed ? 'Lulus PG' : 'Belum PG'}
                 </span>
               </td>
@@ -1804,6 +1806,7 @@
         const idx = state.favQuotes.indexOf(state.quoteIdx);
         if (idx >= 0) {
           state.favQuotes.splice(idx, 1);
+          document.getElementById('toast-container').innerHTML = '';
         } else {
           state.favQuotes.push(state.quoteIdx);
           showToast('Kutipan Disimpan', 'Ditambahkan ke daftar kutipan favorit Anda.', 'success');
