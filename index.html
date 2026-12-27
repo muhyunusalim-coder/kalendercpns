@@ -71,17 +71,24 @@
     body {
       font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
       background-color: #FAF8F4;
-      color: #1C2420;
+      color: #0F172A;
       -webkit-tap-highlight-color: transparent;
       -webkit-text-size-adjust: 100%;
       text-size-adjust: 100%;
-      -webkit-font-smoothing: auto;
-      -moz-osx-font-smoothing: auto;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
       text-rendering: optimizeLegibility;
       overflow-x: clip;
     }
 
-    /* Mobile font sharpness: keep micro labels readable & prevent heavy-weight glyph bleeding */
+    /* Global font sharpness across every heading, label, card, button, and table */
+    *, *::before, *::after {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .tracking-tight {
+      letter-spacing: 0 !important;
+    }
     .text-\[10px\],
     .text-\[11px\] {
       font-size: 12px !important;
