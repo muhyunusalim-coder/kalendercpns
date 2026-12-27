@@ -16,11 +16,6 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F5C53'/%3E%3Crect x='14' y='18' width='36' height='32' rx='6' fill='none' stroke='%23FFFFFF' stroke-width='4'/%3E%3Cline x1='24' y1='12' x2='24' y2='22' stroke='%23FFFFFF' stroke-width='4' stroke-linecap='round'/%3E%3Cline x1='40' y1='12' x2='40' y2='22' stroke='%23FFFFFF' stroke-width='4' stroke-linecap='round'/%3E%3Cline x1='14' y1='29' x2='50' y2='29' stroke='%23FFFFFF' stroke-width='4'/%3E%3Ccircle cx='32' cy='40' r='4' fill='%23F59E0B'/%3E%3C/svg%3E" />
   <title>Kalender Belajar CPNS 2026: Khusus Pekerja</title>
 
-  <!-- Google Fonts: Plus Jakarta Sans (clean Indonesian mobile readability) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
   <!-- Supabase JS v2 (non-blocking, simple Email/Password account & cloud sync) -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 
@@ -31,7 +26,7 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            sans: ['system-ui', '-apple-system', '"Segoe UI"', 'Roboto', '"Helvetica Neue"', 'Arial', 'sans-serif'],
           },
           colors: {
             paper: {
@@ -73,7 +68,7 @@
     }
 
     body {
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
       background-color: #FAF8F4;
       color: #1C2420;
       -webkit-tap-highlight-color: transparent;
@@ -83,6 +78,20 @@
       -moz-osx-font-smoothing: auto;
       text-rendering: optimizeLegibility;
       overflow-x: clip;
+    }
+
+    /* Mobile font sharpness: keep micro labels readable & prevent heavy-weight glyph bleeding */
+    .text-\[10px\],
+    .text-\[11px\] {
+      font-size: 12px !important;
+      line-height: 1.35 !important;
+    }
+    .text-slate-500,
+    .text-slate-600 {
+      color: #374151 !important;
+    }
+    .font-extrabold {
+      font-weight: 700 !important;
     }
 
     /* Prevent iOS Safari zoom/blur when focusing inputs */
